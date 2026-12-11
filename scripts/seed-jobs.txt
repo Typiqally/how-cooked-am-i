@@ -100,3 +100,5 @@ Unemployed
 Retired
 Stay-at-home parent
 Goose farmer
+Sommelier
+Tattoo artist
