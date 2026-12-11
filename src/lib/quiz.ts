@@ -224,8 +224,8 @@ export function scoreBreakdown({ exposure, taskCount, answers, level, points }: 
 }
 
 /**
- * The fixed formula: average exposure of tapped chips + modifiers from intern, blame, JSON
- * and level. The fallback when the AI does not judge the answers.
+ * The fixed formula on its own: average exposure of tapped chips + the options' fixed
+ * modifiers and level, with no AI points. scoreBreakdown without `points` gives the same.
  */
 export function cookedScore(chips: Chip[], a: Partial<Answers>, levelMod = 0): number {
   return scoreBreakdown({
