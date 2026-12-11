@@ -2,7 +2,8 @@ import "server-only";
 import { generateObject } from "ai";
 import { z } from "zod";
 import { aiModel, logAiError } from "./ai";
-import { builtInChips, ENGINEER_REFERENCE, genericChips, normalizeJob } from "./chips";
+import { builtInChips, ENGINEER_REFERENCE, genericChips } from "./chips";
+import { normalizeJob } from "./job-key";
 import { GOOSE_CHIP, type ChipSet } from "./quiz";
 import { supabaseAdmin } from "./supabase-admin";
 
