@@ -46,7 +46,7 @@ const TOTAL_STEPS = QUESTIONS.length + 2;
  * Builder Day voting page. Override with NEXT_PUBLIC_VOTE_URL; set it to an empty string
  * to hide the button once voting closes.
  */
-const VOTE_URL = process.env.NEXT_PUBLIC_VOTE_URL ?? "https://supabase.com/builderday/city/san-francisco#ranking";
+const VOTE_URL = process.env.NEXT_PUBLIC_VOTE_URL ?? "https://supabase.com/builderday/city/san-francisco/p/how-cooked-am-i-the-ai-job-roast";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
