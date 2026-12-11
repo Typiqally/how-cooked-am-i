@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { QUESTIONS, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
+
+const chip = (exposure: number, i = 0): Chip => ({ id: `c${i}`, emoji: "🧪", label: `Task ${i}`, exposure });
+const answers: Answers = { beach: "yes", blame: "notme", ai: "some", json: "who", pay: "1" };
+
+// The formula before the breakdown existed: round once, after adding every modifier.
+function previousScore(chips: Chip[], a: Partial<Answers>, levelMod: number): number {
+  const mod = (id: "beach" | "blame" | "json") => QUESTIONS.find((q) => q.id === id)?.options.find((o) => o.id === a[id])?.mod ?? 0;
+  const raw = Math.round(taskExposure(chips) + mod("beach") + mod("blame") + mod("json") + levelMod);
+  return Math.min(100, Math.max(0, raw));
+}
+
+test("cookedScore matches the previous formula, including .5 averages and clamping", () => {
+  const exposures = [0, 1, 33, 50, 64, 85, 99, 100];
+  const levelMods = [-15, -5, 0, 10];
+  const answerSets: Partial<Answers>[] = [
+    {},
+    answers,
+    { beach: "no", blame: "me", json: "format" },
+    { beach: "half", blame: "me", json: "iam" },
+  ];
+  for (const a of answerSets) {
+    for (const levelMod of levelMods) {
+      for (let i = 0; i < exposures.length; i++) {
+        for (let j = i; j < exposures.length; j++) {
+          for (const chips of [[], [chip(exposures[i])], [chip(exposures[i], 0), chip(exposures[j], 1)], [chip(exposures[i], 0), chip(exposures[j], 1), chip(50, 2)]]) {
+            assert.equal(cookedScore(chips, a, levelMod), previousScore(chips, a, levelMod), JSON.stringify({ a, levelMod, chips }));
+          }
+        }
+      }
+    }
+  }
+});
+
+test("parts add up to the raw total, and the score is the raw total clamped", () => {
+  const b = scoreBreakdown({ exposure: 90, taskCount: 3, answers, level: { id: "junior", mod: 10 } });
+  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 90], ["beach", 15], ["blame", 10], ["json", 15], ["level", 10]]);
+  assert.equal(b.raw, 140);
+  assert.equal(b.score, 100);
+
+  const low = scoreBreakdown({ exposure: 0, taskCount: 1, answers: { beach: "no", blame: "me" }, level: null });
+  assert.equal(low.raw, -30);
+  assert.equal(low.score, 0);
+});
+
+test("only answered modifiers and a picked level show up", () => {
+  const b = scoreBreakdown({ exposure: 50, taskCount: 0, answers: { ai: "most", pay: "3", beach: "half" }, level: null });
+  assert.deepEqual(b.parts.map((p) => p.id), ["tasks", "beach"]);
+  assert.equal(b.parts[0].detail, "None tapped, so we guessed");
+  assert.equal(b.parts[1].points, 0);
+});
+
+test("storedBreakdown uses the stored level modifier", () => {
+  const b = storedBreakdown({ exposure: 80, score: 100, taskCount: 4, answers: { ...answers, level: "junior", level_mod: 10 } });
+  assert.equal(b.parts.at(-1)?.points, 10);
+  assert.equal(b.parts.at(-1)?.detail, "Junior");
+  assert.equal(b.raw, 130);
+  assert.equal(b.score, 100);
+});
+
+test("storedBreakdown recovers the level of older entries from the score", () => {
+  // 60 + 15 + 10 + 15 = 100 without level; a staff engineer scored 85.
+  const b = storedBreakdown({ exposure: 60, score: 85, taskCount: 4, answers: { ...answers, level: "staff", specialty: "Backend" } });
+  assert.equal(b.parts.find((p) => p.id === "level")?.points, -15);
+  assert.equal(b.score, 85);
+});
+
+test("storedBreakdown leaves out the level when none was picked, and ignores junk answers", () => {
+  const b = storedBreakdown({ exposure: 40, score: 40, taskCount: 2, answers: { beach: 7, blame: "nope", level: null, specialty: null } });
+  assert.deepEqual(b.parts.map((p) => p.id), ["tasks"]);
+  assert.equal(b.score, 40);
+});

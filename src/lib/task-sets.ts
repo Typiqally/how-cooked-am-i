@@ -1,7 +1,7 @@
 import "server-only";
 import { generateObject } from "ai";
 import { aiModel, logAiError } from "./ai";
-import { AiChipsSchema, CHIP_SYSTEM_PROMPT } from "./chip-prompt";
+import { AiChipsSchema, CHIP_SYSTEM_PROMPT, toChips } from "./chip-prompt";
 import { builtInChips, genericChips, normalizeJob } from "./chips";
 import { GOOSE_CHIP, type ChipSet } from "./quiz";
 import { supabaseAdmin } from "./supabase-admin";
@@ -47,7 +47,7 @@ export async function chipSetFor(job: string, mayGenerate: () => Promise<boolean
     const set: ChipSet = {
       key: `ai:${key}`,
       chips: [
-        ...object.chips.map((ch, i) => ({ id: `t${i}`, emoji: ch.emoji, label: ch.label, exposure: ch.exposure })),
+        ...toChips(object.chips),
         GOOSE_CHIP,
       ],
       rows: [],

@@ -4,11 +4,12 @@ import { z } from "zod";
 import { aiModel, logAiError } from "./ai";
 import { optionFor, type Answers, type Chip } from "./quiz";
 
+// No hard max lengths: a slightly long answer should be trimmed, not thrown away.
 const RoastSchema = z.object({
-  roast: z.string().max(220),
-  intern: z.string().max(140),
-  grass: z.string().max(140),
-  learn: z.string().max(140),
+  roast: z.string().min(1).describe("One or two sentences, under 200 characters."),
+  intern: z.string().min(1).describe("One sentence, under 120 characters."),
+  grass: z.string().min(1).describe("One sentence, under 120 characters."),
+  learn: z.string().min(1).describe("One sentence, under 120 characters."),
 });
 
 export type Roast = z.infer<typeof RoastSchema>;
@@ -47,11 +48,21 @@ export async function roastFor(input: {
       abortSignal: AbortSignal.timeout(AI_TIMEOUT_MS),
       maxOutputTokens: 400,
     });
-    return object;
+    return {
+      roast: trim(object.roast, 240),
+      intern: trim(object.intern, 160),
+      grass: trim(object.grass, 160),
+      learn: trim(object.learn, 160),
+    };
   } catch (err) {
     logAiError("roast_failed", err);
     return null;
   }
+}
+
+function trim(s: string, max: number): string {
+  const t = s.trim();
+  return t.length <= max ? t : `${t.slice(0, max - 1).trimEnd()}…`;
 }
 
 /** Used when no AI is configured or the call fails: the game must never block on AI. */
