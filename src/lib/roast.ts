@@ -1,7 +1,7 @@
 import "server-only";
 import { generateObject } from "ai";
 import { z } from "zod";
-import { aiModel, logAiError } from "./ai";
+import { aiModel, logAiError, QUICK_ANSWER_OPTIONS } from "./ai";
 import { QUESTIONS, optionFor, type Answers, type Chip } from "./quiz";
 
 const UNCOOK_TIPS = 3;
@@ -54,7 +54,9 @@ export async function roastFor(input: {
       system: SYSTEM,
       prompt: `<answers>\nJob: ${input.job}\nTasks: ${tasks || "(none tapped)"}\n${answers}\nScore: ${input.score}% cooked (${input.tier})\n</answers>`,
       abortSignal: AbortSignal.timeout(AI_TIMEOUT_MS),
-      maxOutputTokens: 400,
+      // A roast plus three tips is about 300 tokens; the rest is headroom for a model that thinks anyway.
+      maxOutputTokens: 1200,
+      providerOptions: QUICK_ANSWER_OPTIONS,
     });
     return {
       roast: trim(object.roast, 240),

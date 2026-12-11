@@ -70,7 +70,7 @@ export async function POST(req: Request) {
 
   const score = cookedScore(chips, answers, level?.mod ?? 0);
   const exposure = Math.round(taskExposure(chips));
-  const tag = aiTag(chips, answers);
+  const tag = aiTag(answers);
   const tier = tierFor(score);
   const { pay, hidden } = payLevel(answers, set.typicalPay);
 

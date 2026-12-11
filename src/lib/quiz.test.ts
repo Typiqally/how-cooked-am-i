@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { QUESTIONS, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
+import { QUESTIONS, aiTag, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
 
 const chip = (exposure: number, i = 0): Chip => ({ id: `c${i}`, emoji: "🧪", label: `Task ${i}`, exposure });
-const answers: Answers = { intern: "easily", blame: "notme", ai: "some", json: "who", pay: "1" };
+const answers: Answers = { intern: "easily", blame: "notme", json: "who", pay: "1" };
 
 // The formula before the breakdown existed: round once, after adding every modifier.
 function previousScore(chips: Chip[], a: Partial<Answers>, levelMod: number): number {
@@ -46,7 +46,7 @@ test("parts add up to the raw total, and the score is the raw total clamped", ()
 });
 
 test("only answered modifiers and a picked level show up", () => {
-  const b = scoreBreakdown({ exposure: 50, taskCount: 0, answers: { ai: "most", pay: "3", intern: "crying" }, level: null });
+  const b = scoreBreakdown({ exposure: 50, taskCount: 0, answers: { pay: "3", intern: "crying" }, level: null });
   assert.deepEqual(b.parts.map((p) => p.id), ["tasks", "intern"]);
   assert.equal(b.parts[0].detail, "None tapped, so we guessed");
   assert.equal(b.parts[1].points, 0);
@@ -75,7 +75,7 @@ test("storedBreakdown leaves out the level when none was picked, and ignores jun
 
 test("storedBreakdown still counts the retired beach answer of older entries", () => {
   // Saved before the intern question replaced it: 60 + 15 (beach) + 10 + 15 = 100, staff −15.
-  const old = { beach: "yes", blame: "notme", ai: "some", json: "who", pay: "1", level: "staff" };
+  const old = { beach: "yes", blame: "notme", json: "who", pay: "1", level: "staff" };
   const b = storedBreakdown({ exposure: 60, score: 85, taskCount: 4, answers: old });
   assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 60], ["beach", 15], ["blame", 10], ["json", 15], ["level", -15]]);
   assert.equal(b.raw, 85);
@@ -83,4 +83,10 @@ test("storedBreakdown still counts the retired beach answer of older entries", (
 
 test("the retired beach question is no longer asked", () => {
   assert.equal(QUESTIONS.some((q) => (q.id as string) === "beach"), false);
+});
+
+test("aiTag: only the JSON guy is a meat proxy now the ChatGPT question is gone", () => {
+  assert.equal(QUESTIONS.some((q) => (q.id as string) === "ai"), false);
+  assert.equal(aiTag({ ...answers, json: "guy" }), "meat_proxy");
+  for (const json of ["format", "who", "iam"]) assert.equal(aiTag({ ...answers, json }), "cooking");
 });
