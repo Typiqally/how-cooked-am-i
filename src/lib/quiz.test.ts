@@ -3,12 +3,12 @@ import { test } from "node:test";
 import { QUESTIONS, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
 
 const chip = (exposure: number, i = 0): Chip => ({ id: `c${i}`, emoji: "🧪", label: `Task ${i}`, exposure });
-const answers: Answers = { beach: "yes", blame: "notme", ai: "some", json: "who", pay: "1" };
+const answers: Answers = { intern: "easily", blame: "notme", ai: "some", json: "who", pay: "1" };
 
 // The formula before the breakdown existed: round once, after adding every modifier.
 function previousScore(chips: Chip[], a: Partial<Answers>, levelMod: number): number {
-  const mod = (id: "beach" | "blame" | "json") => QUESTIONS.find((q) => q.id === id)?.options.find((o) => o.id === a[id])?.mod ?? 0;
-  const raw = Math.round(taskExposure(chips) + mod("beach") + mod("blame") + mod("json") + levelMod);
+  const mod = (id: "intern" | "blame" | "json") => QUESTIONS.find((q) => q.id === id)?.options.find((o) => o.id === a[id])?.mod ?? 0;
+  const raw = Math.round(taskExposure(chips) + mod("intern") + mod("blame") + mod("json") + levelMod);
   return Math.min(100, Math.max(0, raw));
 }
 
@@ -18,8 +18,8 @@ test("cookedScore matches the previous formula, including .5 averages and clampi
   const answerSets: Partial<Answers>[] = [
     {},
     answers,
-    { beach: "no", blame: "me", json: "format" },
-    { beach: "half", blame: "me", json: "iam" },
+    { intern: "fire", blame: "me", json: "format" },
+    { intern: "crying", blame: "me", json: "iam" },
   ];
   for (const a of answerSets) {
     for (const levelMod of levelMods) {
@@ -36,18 +36,18 @@ test("cookedScore matches the previous formula, including .5 averages and clampi
 
 test("parts add up to the raw total, and the score is the raw total clamped", () => {
   const b = scoreBreakdown({ exposure: 90, taskCount: 3, answers, level: { id: "junior", mod: 10 } });
-  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 90], ["beach", 15], ["blame", 10], ["json", 15], ["level", 10]]);
+  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 90], ["intern", 15], ["blame", 10], ["json", 15], ["level", 10]]);
   assert.equal(b.raw, 140);
   assert.equal(b.score, 100);
 
-  const low = scoreBreakdown({ exposure: 0, taskCount: 1, answers: { beach: "no", blame: "me" }, level: null });
+  const low = scoreBreakdown({ exposure: 0, taskCount: 1, answers: { intern: "fire", blame: "me" }, level: null });
   assert.equal(low.raw, -30);
   assert.equal(low.score, 0);
 });
 
 test("only answered modifiers and a picked level show up", () => {
-  const b = scoreBreakdown({ exposure: 50, taskCount: 0, answers: { ai: "most", pay: "3", beach: "half" }, level: null });
-  assert.deepEqual(b.parts.map((p) => p.id), ["tasks", "beach"]);
+  const b = scoreBreakdown({ exposure: 50, taskCount: 0, answers: { ai: "most", pay: "3", intern: "crying" }, level: null });
+  assert.deepEqual(b.parts.map((p) => p.id), ["tasks", "intern"]);
   assert.equal(b.parts[0].detail, "None tapped, so we guessed");
   assert.equal(b.parts[1].points, 0);
 });
@@ -68,7 +68,19 @@ test("storedBreakdown recovers the level of older entries from the score", () =>
 });
 
 test("storedBreakdown leaves out the level when none was picked, and ignores junk answers", () => {
-  const b = storedBreakdown({ exposure: 40, score: 40, taskCount: 2, answers: { beach: 7, blame: "nope", level: null, specialty: null } });
+  const b = storedBreakdown({ exposure: 40, score: 40, taskCount: 2, answers: { intern: 7, beach: "sand", blame: "nope", level: null, specialty: null } });
   assert.deepEqual(b.parts.map((p) => p.id), ["tasks"]);
   assert.equal(b.score, 40);
+});
+
+test("storedBreakdown still counts the retired beach answer of older entries", () => {
+  // Saved before the intern question replaced it: 60 + 15 (beach) + 10 + 15 = 100, staff −15.
+  const old = { beach: "yes", blame: "notme", ai: "some", json: "who", pay: "1", level: "staff" };
+  const b = storedBreakdown({ exposure: 60, score: 85, taskCount: 4, answers: old });
+  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 60], ["beach", 15], ["blame", 10], ["json", 15], ["level", -15]]);
+  assert.equal(b.raw, 85);
+});
+
+test("the retired beach question is no longer asked", () => {
+  assert.equal(QUESTIONS.some((q) => (q.id as string) === "beach"), false);
 });

@@ -34,8 +34,12 @@ const AiChips = z.object({
  * Chip set for a job title. Order: built-in keyword set → cached AI set → fresh AI set
  * (then cached) → generic set. Deterministic per job once cached, so the server can
  * recompute scores from chip ids instead of trusting the browser.
+ *
+ * `mayGenerate` runs only on a cache miss, right before the AI call, so rate limits are
+ * charged for AI spend and not for cache hits. When it says no, the generic set is used
+ * and nothing is cached.
  */
-export async function chipSetFor(job: string): Promise<ChipSet> {
+export async function chipSetFor(job: string, mayGenerate: () => Promise<boolean>): Promise<ChipSet> {
   const builtIn = builtInChips(job);
   if (builtIn) return builtIn;
 
@@ -48,6 +52,10 @@ export async function chipSetFor(job: string): Promise<ChipSet> {
 
   const model = aiModel();
   if (!model) return genericChips();
+  if (!(await mayGenerate())) {
+    console.warn(JSON.stringify({ event: "chips_rate_limited" }));
+    return genericChips();
+  }
 
   try {
     const { object } = await generateObject({
