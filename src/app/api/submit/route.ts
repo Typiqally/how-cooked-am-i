@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { PUBLIC_COLUMNS } from "@/lib/supabase";
 import { QUESTIONS, aiTag, cookedScore, isComplete, payLevel, tierFor, JSON_WHO_LINE } from "@/lib/quiz";
+import { aiMissLimits, withinLimits } from "@/lib/rate-limit";
 import { chipSetFor } from "@/lib/task-sets";
 import { fallbackRoast, roastFor } from "@/lib/roast";
 import { clean, visitor, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
@@ -50,7 +51,9 @@ export async function POST(req: Request) {
   if (existing.data) return NextResponse.json({ submission: existing.data, alreadyCooked: true });
 
   // Scores come from the server's own chip set, never from the browser.
-  const set = await chipSetFor(job);
+  // The quiz already fetched this set, so this is normally a cache read; a miss here
+  // shares the same AI budget as /api/tasks.
+  const set = await chipSetFor(job, () => withinLimits(aiMissLimits(req, "tasks")));
   const chips = set.chips.filter((c) => body.chipIds.includes(c.id));
   const levelRow = set.rows.find((r) => r.id === "level");
   const level = levelRow?.options.find((o) => o.id === body.level);
