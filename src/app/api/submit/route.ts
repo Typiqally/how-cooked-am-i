@@ -10,6 +10,7 @@ import { aiMissLimits, withinLimits } from "@/lib/rate-limit";
 import { chipSetFor } from "@/lib/task-sets";
 import { fallbackRoast, roastFor } from "@/lib/roast";
 import { clean } from "@/lib/clean";
+import { entryFor } from "@/lib/entries";
 import { visitor, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
 
 export const maxDuration = 30;
@@ -48,12 +49,15 @@ export async function POST(req: Request) {
 
   const me = await visitor();
   const db = supabaseAdmin();
-  const existing = await db.from("submissions").select(PUBLIC_COLUMNS).eq("visitor_hash", me.hash).maybeSingle();
-  if (existing.error) {
-    console.error(JSON.stringify({ event: "lookup_failed", requestId, message: existing.error.message }));
+  // One entry per player: a replay gets the stored entry back, flagged so the page says so.
+  let existing;
+  try {
+    existing = await entryFor(db, me.hash);
+  } catch (err) {
+    console.error(JSON.stringify({ event: "lookup_failed", requestId, message: err instanceof Error ? err.message : String(err) }));
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
   }
-  if (existing.data) return NextResponse.json({ submission: existing.data, alreadyCooked: true });
+  if (existing) return NextResponse.json({ submission: existing, alreadyCooked: true });
 
   // Scores come from the server's own chip set, never from the browser.
   // The quiz already fetched this set, so this is normally a cache read; a miss here
@@ -118,8 +122,9 @@ export async function POST(req: Request) {
 
   if (insert.error) {
     if (insert.error.code === "23505") {
-      const again = await db.from("submissions").select(PUBLIC_COLUMNS).eq("visitor_hash", me.hash).single();
-      if (again.data) return NextResponse.json({ submission: again.data, alreadyCooked: true });
+      // Lost a race with another tab of the same player: return the entry that won.
+      const again = await entryFor(db, me.hash).catch(() => null);
+      if (again) return NextResponse.json({ submission: again, alreadyCooked: true });
     }
     console.error(JSON.stringify({ event: "insert_failed", requestId, code: insert.error.code, message: insert.error.message }));
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });

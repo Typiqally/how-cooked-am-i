@@ -5,12 +5,14 @@ import styles from "./StickerHero.module.css";
 type Props = {
   /** People on the public board right now; 0 shows the "be the first" line. */
   count: number;
-  /** Starts the quiz. */
+  /** True when this player already has an entry: the action shows it instead of starting the quiz. */
+  returning?: boolean;
+  /** Starts the quiz, or opens the player's result when they already played. */
   onStart: () => void;
 };
 
 /** Landing hero ("Sticker pan"): a cream sticker panel on the charred page, one action into the quiz. */
-export function StickerHero({ count, onStart }: Props) {
+export function StickerHero({ count, returning = false, onStart }: Props) {
   return (
     <section className={`${styles.hero} pop-in`} aria-labelledby="landing-title">
       <div className={styles.top}>
@@ -35,9 +37,9 @@ export function StickerHero({ count, onStart }: Props) {
           <p className={styles.sub}>A few dumb questions about your job (or lack of one). AI rates how replaceable you are, then roasts you.</p>
           <div className={styles.cta}>
             <button type="button" className={styles.button} onClick={onStart}>
-              Find out <span aria-hidden="true">🔥</span>
+              {returning ? "See my result" : "Find out"} <span aria-hidden="true">🔥</span>
             </button>
-            <span className={styles.note}>6 questions · 20 seconds</span>
+            <span className={styles.note}>{returning ? "You already played · one go each" : "6 questions · 20 seconds"}</span>
           </div>
         </div>
         <WorriedEgg />

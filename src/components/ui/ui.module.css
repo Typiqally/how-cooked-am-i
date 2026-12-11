@@ -321,7 +321,7 @@
   cursor: progress;
 }
 
-/* Multi-select checklist: one column, one left edge, a fixed emoji slot and a check slot, so the list scans top to bottom. */
+/* Multi-select checklist: one column, one left edge, a fixed emoji slot and a checkbox slot, so the list scans top to bottom. */
 .taskList {
   display: grid;
   gap: 8px;
@@ -368,7 +368,7 @@
   width: 22px;
   height: 22px;
   border: 2px solid var(--ink);
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--paper);
   color: transparent;
 }
