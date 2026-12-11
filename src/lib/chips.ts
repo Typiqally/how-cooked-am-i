@@ -1,6 +1,6 @@
 // Built-in task chip sets, matched by keywords in the job title. These work without AI,
 // and their scores are the reference the AI is asked to stay consistent with.
-import { GOOSE_CHIP, type Chip, type ChipRow, type ChipSet } from "./quiz.ts";
+import { GOOSE_CHIP, type Chip, type ChipRow, type ChipSet } from "./quiz";
 
 const c = (id: string, emoji: string, label: string, exposure: number): Chip => ({ id, emoji, label, exposure });
 
