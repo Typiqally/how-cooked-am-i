@@ -127,9 +127,51 @@ export function taskExposure(chips: Chip[]): number {
   return chips.reduce((s, c) => s + c.exposure, 0) / chips.length;
 }
 
-export type ScorePart = { id: "tasks" | ScoredQuestionId | "level"; emoji: string; label: string; detail: string; points: number };
+export type ScorePart = {
+  id: "tasks" | ScoredQuestionId | "level";
+  emoji: string;
+  label: string;
+  detail: string;
+  /** Why the AI gave these points, when it judged this answer. */
+  reason?: string;
+  points: number;
+};
 /** `parts` always add up to `raw`; `score` is `raw` clamped to 0..100. */
-export type ScoreBreakdown = { parts: ScorePart[]; raw: number; score: number };
+export type ScoreBreakdown = { parts: ScorePart[]; raw: number; score: number; /** True when the AI set the answer points. */ judged: boolean };
+
+/** The most points the AI may add or take off for one answer. The server enforces it. */
+export const ANSWER_POINTS_LIMIT = 20;
+/** Points the AI gave one answer, and why. */
+export type AnswerPoints = { points: number; reason: string };
+/** AI points per answer, stored as `answers.points`. Entries scored by the formula have none. */
+export type JudgedPoints = Partial<Record<ScoredQuestionId, AnswerPoints>>;
+
+/** Current questions whose answer moves the score. The rest (pay) never do. */
+export const JUDGED_QUESTIONS = QUESTIONS.filter((q) => q.options.some((o) => o.mod !== undefined));
+
+const REASON_MAX = 120;
+
+/**
+ * Validates AI points, from the model or from a stored entry: unknown questions and
+ * malformed values are dropped, points are rounded and clamped to ±ANSWER_POINTS_LIMIT.
+ * The model's output is never trusted as is, because the job title it reads is player
+ * text and the score ranks a public board. Null when nothing usable is left.
+ */
+export function judgedPoints(raw: unknown): JudgedPoints | null {
+  if (!raw || typeof raw !== "object") return null;
+  const out: JudgedPoints = {};
+  for (const { id } of MOD_PARTS) {
+    const v: unknown = (raw as Record<string, unknown>)[id];
+    if (!v || typeof v !== "object") continue;
+    const { points, reason } = v as Record<string, unknown>;
+    if (typeof points !== "number" || !Number.isFinite(points)) continue;
+    out[id] = {
+      points: clamp(Math.round(points), -ANSWER_POINTS_LIMIT, ANSWER_POINTS_LIMIT),
+      reason: typeof reason === "string" ? reason.trim().slice(0, REASON_MAX) : "",
+    };
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
 
 export type BreakdownInput = {
   /** Rounded average exposure of the tapped chips (50 when none). */
@@ -138,6 +180,8 @@ export type BreakdownInput = {
   answers: StoredAnswers;
   /** The level picked on the tasks screen, for jobs that have one. */
   level: { id: string; mod: number } | null;
+  /** AI points per answer; an answer without them gets the option's fixed `mod`. */
+  points?: JudgedPoints | null;
 };
 
 // An entry holds either "intern" or the retired "beach", never both.
@@ -149,11 +193,12 @@ const MOD_PARTS: { id: ScoredQuestionId; emoji: string; label: string }[] = [
 ];
 
 /**
- * The score split into the parts that move it: the tasks set the base, the rest add or
- * subtract. All modifiers are whole numbers, so rounding the base first gives the same
- * total as rounding the sum.
+ * The score split into the parts that move it: the tasks set the base, the answers add or
+ * subtract. Answer points come from the AI when it judged them, else from the fixed
+ * formula. All points are whole numbers, so rounding the base first gives the same total
+ * as rounding the sum.
  */
-export function scoreBreakdown({ exposure, taskCount, answers, level }: BreakdownInput): ScoreBreakdown {
+export function scoreBreakdown({ exposure, taskCount, answers, level, points }: BreakdownInput): ScoreBreakdown {
   const parts: ScorePart[] = [
     {
       id: "tasks",
@@ -163,20 +208,24 @@ export function scoreBreakdown({ exposure, taskCount, answers, level }: Breakdow
       points: exposure,
     },
   ];
+  let judged = false;
   for (const m of MOD_PARTS) {
     const o = optionFor(m.id, answers[m.id]);
-    if (o) parts.push({ ...m, detail: o.label, points: o.mod ?? 0 });
+    if (!o) continue;
+    const ai = points?.[m.id];
+    if (ai) judged = true;
+    parts.push({ ...m, detail: o.label, points: ai ? ai.points : (o.mod ?? 0), ...(ai?.reason ? { reason: ai.reason } : {}) });
   }
   if (level) {
     parts.push({ id: "level", emoji: "🎓", label: "Seniority", detail: titleCase(level.id), points: level.mod });
   }
   const raw = parts.reduce((s, p) => s + p.points, 0);
-  return { parts, raw, score: clamp(raw, 0, 100) };
+  return { parts, raw, score: clamp(raw, 0, 100), judged };
 }
 
 /**
- * Score = average exposure of tapped chips + modifiers from intern, blame, JSON and level.
- * Works on partial answers too, so the live meter uses the same formula as the server.
+ * The fixed formula: average exposure of tapped chips + modifiers from intern, blame, JSON
+ * and level. The fallback when the AI does not judge the answers.
  */
 export function cookedScore(chips: Chip[], a: Partial<Answers>, levelMod = 0): number {
   return scoreBreakdown({
@@ -188,8 +237,9 @@ export function cookedScore(chips: Chip[], a: Partial<Answers>, levelMod = 0): n
 }
 
 /**
- * Rebuilds the breakdown of a stored entry. Entries saved before `level_mod` was stored
- * get the level back from the score, which is exact unless the score was clamped.
+ * Rebuilds the breakdown of a stored entry, with the AI points it was scored with, if any.
+ * Entries saved before `level_mod` was stored get the level back from the score, which is
+ * exact unless the score was clamped.
  */
 export function storedBreakdown(s: {
   exposure: number;
@@ -202,7 +252,7 @@ export function storedBreakdown(s: {
     const v = s.answers[q.id];
     if (typeof v === "string") answers[q.id] = v;
   }
-  const base = { exposure: s.exposure, taskCount: s.taskCount, answers };
+  const base = { exposure: s.exposure, taskCount: s.taskCount, answers, points: judgedPoints(s.answers.points) };
   const levelId = typeof s.answers.level === "string" ? s.answers.level : null;
   if (!levelId) return scoreBreakdown({ ...base, level: null });
   const stored = s.answers.level_mod;

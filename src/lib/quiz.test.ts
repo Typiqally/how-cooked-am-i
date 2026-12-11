@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { QUESTIONS, aiTag, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
+import { ANSWER_POINTS_LIMIT, JUDGED_QUESTIONS, QUESTIONS, judgedPoints, aiTag, cookedScore, scoreBreakdown, storedBreakdown, taskExposure, type Answers, type Chip } from "./quiz.ts";
 
 const chip = (exposure: number, i = 0): Chip => ({ id: `c${i}`, emoji: "🧪", label: `Task ${i}`, exposure });
 const answers: Answers = { intern: "easily", blame: "notme", json: "who", pay: "1" };
@@ -89,4 +89,61 @@ test("aiTag: only the JSON guy is a meat proxy now the ChatGPT question is gone"
   assert.equal(QUESTIONS.some((q) => (q.id as string) === "ai"), false);
   assert.equal(aiTag({ ...answers, json: "guy" }), "meat_proxy");
   for (const json of ["format", "who", "iam"]) assert.equal(aiTag({ ...answers, json }), "cooking");
+});
+
+test("judgedPoints rounds, clamps and keeps only answers that score", () => {
+  const p = judgedPoints({
+    intern: { points: 99, reason: "  An intern could run this with a ring light.  " },
+    blame: { points: -7.6, reason: "x".repeat(300) },
+    json: { points: "12", reason: "strings are not points" },
+    pay: { points: 10, reason: "pay never scores" },
+    hack: { points: -20, reason: "not a question" },
+    beach: { points: -50 },
+  });
+  assert.deepEqual(p, {
+    intern: { points: ANSWER_POINTS_LIMIT, reason: "An intern could run this with a ring light." },
+    blame: { points: -8, reason: "x".repeat(120) },
+    beach: { points: -ANSWER_POINTS_LIMIT, reason: "" },
+  });
+});
+
+test("judgedPoints is null for anything unusable", () => {
+  for (const raw of [null, undefined, 5, "intern", [], {}, { intern: null }, { intern: { points: Number.NaN } }]) {
+    assert.equal(judgedPoints(raw), null, JSON.stringify(raw));
+  }
+});
+
+test("the AI judges every current question that scores, and never pay", () => {
+  assert.deepEqual(JUDGED_QUESTIONS.map((q) => q.id), ["intern", "blame", "json"]);
+});
+
+test("AI points replace the fixed modifiers, and a missed answer falls back to its formula value", () => {
+  const b = scoreBreakdown({
+    exposure: 60,
+    taskCount: 3,
+    answers,
+    level: { id: "senior", mod: -5 },
+    points: { intern: { points: -12, reason: "Interns faint at the sight of blood." }, blame: { points: -20, reason: "Surgeons get sued." } },
+  });
+  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 60], ["intern", -12], ["blame", -20], ["json", 15], ["level", -5]]);
+  assert.equal(b.parts.find((p) => p.id === "intern")?.reason, "Interns faint at the sight of blood.");
+  assert.equal(b.parts.find((p) => p.id === "json")?.reason, undefined);
+  assert.equal(b.raw, 38);
+  assert.equal(b.score, 38);
+  assert.equal(b.judged, true);
+  assert.equal(scoreBreakdown({ exposure: 60, taskCount: 3, answers, level: null }).judged, false);
+});
+
+test("storedBreakdown replays the stored AI points, so its parts add up to the stored score", () => {
+  const points = { intern: { points: 5, reason: "Half the job is vibes." }, blame: { points: 18, reason: "Nobody blames the intern." }, json: { points: -3, reason: "Knows JSON." } };
+  const b = storedBreakdown({ exposure: 70, score: 90, taskCount: 4, answers: { ...answers, level: "junior", level_mod: 0, points } });
+  assert.deepEqual(b.parts.map((p) => [p.id, p.points]), [["tasks", 70], ["intern", 5], ["blame", 18], ["json", -3], ["level", 0]]);
+  assert.equal(b.raw, 90);
+  assert.equal(b.score, 90);
+  assert.equal(b.judged, true);
+});
+
+test("storedBreakdown clamps tampered stored points to the limit", () => {
+  const b = storedBreakdown({ exposure: 50, score: 30, taskCount: 1, answers: { ...answers, points: { intern: { points: -500, reason: "" } } } });
+  assert.equal(b.parts.find((p) => p.id === "intern")?.points, -ANSWER_POINTS_LIMIT);
 });
