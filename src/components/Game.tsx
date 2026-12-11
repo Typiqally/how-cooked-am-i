@@ -291,8 +291,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const tierIndex = Math.max(0, TIERS.findIndex((t) => t.name === me.tier));
-  const tier = TIERS[tierIndex];
+  const tier = TIERS.find((t) => t.name === me.tier) ?? TIERS[0];
   const tag = AI_TAGS[me.ai_tag];
   const percentile = useMemo(() => {
     const others = people.filter((p) => p.id !== me.id);
@@ -328,7 +327,6 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
   return (
     <>
       <FocusCard labelledBy="verdict">
-        <span className={`${ui.mono} ${r.tierPill}`}>{tier.emoji} Tier {tierIndex + 1}: {me.tier}</span>
         <p className={r.who}>{me.display_name}</p>
         <h1 id="verdict" className={`${r.big} ${ui.num}`}>{me.score}% cooked<span aria-hidden="true">.</span></h1>
         <p className={r.roast}>“{me.roast}”</p>
