@@ -73,7 +73,7 @@ export async function POST(req: Request) {
       display_name: `Anonymous ${job}`.slice(0, 40),
       job,
       tasks: chips.map((c) => c.label),
-      answers: { ...answers, level: level?.id ?? null, specialty: specialty?.label ?? null },
+      answers: { ...answers, level: level?.id ?? null, level_mod: level?.mod ?? 0, specialty: specialty?.label ?? null },
       exposure: Math.min(100, Math.max(0, exposure)),
       pay,
       pay_hidden: hidden,

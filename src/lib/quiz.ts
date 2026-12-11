@@ -113,13 +113,89 @@ export function taskExposure(chips: Chip[]): number {
   return chips.reduce((s, c) => s + c.exposure, 0) / chips.length;
 }
 
+export type ScorePart = { id: "tasks" | QuestionId | "level"; emoji: string; label: string; detail: string; points: number };
+/** `parts` always add up to `raw`; `score` is `raw` clamped to 0..100. */
+export type ScoreBreakdown = { parts: ScorePart[]; raw: number; score: number };
+
+export type BreakdownInput = {
+  /** Rounded average exposure of the tapped chips (50 when none). */
+  exposure: number;
+  taskCount: number;
+  answers: Partial<Answers>;
+  /** The level picked on the tasks screen, for jobs that have one. */
+  level: { id: string; mod: number } | null;
+};
+
+const MOD_PARTS: { id: QuestionId; emoji: string; label: string }[] = [
+  { id: "beach", emoji: "🏖️", label: "Laptop job" },
+  { id: "blame", emoji: "⚖️", label: "Blame shield" },
+  { id: "json", emoji: "🤝", label: "JSON" },
+];
+
+/**
+ * The score split into the parts that move it: the tasks set the base, the rest add or
+ * subtract. All modifiers are whole numbers, so rounding the base first gives the same
+ * total as rounding the sum.
+ */
+export function scoreBreakdown({ exposure, taskCount, answers, level }: BreakdownInput): ScoreBreakdown {
+  const parts: ScorePart[] = [
+    {
+      id: "tasks",
+      emoji: "🧠",
+      label: "Your tasks",
+      detail: taskCount === 0 ? "None tapped, so we guessed" : `Average AI exposure of ${taskCount} task${taskCount === 1 ? "" : "s"}`,
+      points: exposure,
+    },
+  ];
+  for (const m of MOD_PARTS) {
+    const o = optionFor(m.id, answers[m.id]);
+    if (o) parts.push({ ...m, detail: o.label, points: o.mod ?? 0 });
+  }
+  if (level) {
+    parts.push({ id: "level", emoji: "🎓", label: "Seniority", detail: titleCase(level.id), points: level.mod });
+  }
+  const raw = parts.reduce((s, p) => s + p.points, 0);
+  return { parts, raw, score: clamp(raw, 0, 100) };
+}
+
 /**
  * Score = average exposure of tapped chips + modifiers from beach, blame, JSON and level.
  * Works on partial answers too, so the live meter uses the same formula as the server.
  */
 export function cookedScore(chips: Chip[], a: Partial<Answers>, levelMod = 0): number {
-  const mods = (["beach", "blame", "json"] as QuestionId[]).reduce((s, q) => s + (optionFor(q, a[q])?.mod ?? 0), 0);
-  return clamp(Math.round(taskExposure(chips) + mods + levelMod), 0, 100);
+  return scoreBreakdown({
+    exposure: Math.round(taskExposure(chips)),
+    taskCount: chips.length,
+    answers: a,
+    level: levelMod ? { id: "level", mod: levelMod } : null,
+  }).score;
+}
+
+/**
+ * Rebuilds the breakdown of a stored entry. Entries saved before `level_mod` was stored
+ * get the level back from the score, which is exact unless the score was clamped.
+ */
+export function storedBreakdown(s: {
+  exposure: number;
+  score: number;
+  taskCount: number;
+  answers: Record<string, unknown>;
+}): ScoreBreakdown {
+  const answers: Partial<Answers> = {};
+  for (const q of QUESTIONS) {
+    const v = s.answers[q.id];
+    if (typeof v === "string") answers[q.id] = v;
+  }
+  const base = { exposure: s.exposure, taskCount: s.taskCount, answers };
+  const levelId = typeof s.answers.level === "string" ? s.answers.level : null;
+  if (!levelId) return scoreBreakdown({ ...base, level: null });
+  const stored = s.answers.level_mod;
+  const mod = typeof stored === "number" ? stored : s.score - scoreBreakdown({ ...base, level: null }).raw;
+  return scoreBreakdown({ ...base, level: { id: levelId, mod } });
+}
+
+function titleCase(id: string): string {
+  return id.charAt(0).toUpperCase() + id.slice(1);
 }
 
 export function aiTag(chips: Chip[], a: Answers): AiTag {
