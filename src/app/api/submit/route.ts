@@ -11,6 +11,7 @@ import { chipSetFor } from "@/lib/task-sets";
 import { fallbackRoast, roastFor } from "@/lib/roast";
 import { clean } from "@/lib/clean";
 import { entryFor } from "@/lib/entries";
+import { RETAKES_PER_HOUR, defaultName, retakeName } from "@/lib/retake";
 import { visitor, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
 
 export const maxDuration = 30;
@@ -26,6 +27,8 @@ const Body = z.object({
   specialty: z.string().max(20).optional(),
   answers: z.record(z.string(), z.string()),
   elapsedMs: z.number().int().nonnegative(),
+  // Set when the player chose to retake: their entry is overwritten instead of returned.
+  retake: z.boolean().default(false),
   website: z.string().max(0).optional(), // honeypot: real people never fill this
 });
 
@@ -49,7 +52,8 @@ export async function POST(req: Request) {
 
   const me = await visitor();
   const db = supabaseAdmin();
-  // One entry per player: a replay gets the stored entry back, flagged so the page says so.
+  // One entry per player. A retake overwrites it; any other replay (a stale tab) gets the
+  // stored entry back, flagged so the page says so.
   let existing;
   try {
     existing = await entryFor(db, me.hash);
@@ -57,7 +61,19 @@ export async function POST(req: Request) {
     console.error(JSON.stringify({ event: "lookup_failed", requestId, message: err instanceof Error ? err.message : String(err) }));
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
   }
-  if (existing) return NextResponse.json({ submission: existing, alreadyCooked: true });
+  if (existing && !body.retake) return NextResponse.json({ submission: existing, alreadyCooked: true });
+  /** The entry this go replaces, or null for a first go. */
+  const retake = body.retake ? existing : null;
+  if (retake) {
+    const allowed = await withinLimits([
+      { key: `retake:visitor:${me.hash}`, windowSeconds: 3600, max: RETAKES_PER_HOUR },
+      ...aiMissLimits(req, "retake"),
+    ]);
+    if (!allowed) {
+      console.warn(JSON.stringify({ event: "retake_limited", requestId }));
+      return NextResponse.json({ error: "Your egg needs to cool down. Try again in a bit." }, { status: 429 });
+    }
+  }
 
   // Scores come from the server's own chip set, never from the browser.
   // The quiz already fetched this set, so this is normally a cache read; a miss here
@@ -91,32 +107,60 @@ export async function POST(req: Request) {
   const roast = ai ?? fallbackRoast(job, score, chips);
   const roastLine = answers.json === "who" ? `${roast.roast} ${JSON_WHO_LINE}` : roast.roast;
 
+  // Every column a result sets, shared by a first go and a retake so the two can't drift.
+  // A retake clears the escape plan and, by replacing answers, any appeal: both were about the old verdict.
+  const result = {
+    job,
+    tasks: chips.map((c) => c.label),
+    answers: {
+      ...answers,
+      level: level?.id ?? null,
+      level_mod: level?.mod ?? 0,
+      specialty: specialty?.label ?? null,
+      // The breakdown on the result page reads these back, so its parts add up to the score.
+      ...(points ? { points } : {}),
+    },
+    exposure: Math.min(100, Math.max(0, exposure)),
+    pay,
+    pay_hidden: hidden,
+    score,
+    tier: tier.name,
+    ai_tag: tag,
+    escape_plan: null,
+    roast: roastLine.slice(0, 300),
+    task_scores: chips.map((c) => ({ task: `${c.emoji} ${c.label}`, exposure: c.exposure, reason: "" })),
+    uncook: roast.uncook,
+  };
+
+  if (retake) {
+    // A claimed name stays and `hidden` is never touched, so a moderated entry stays hidden.
+    // created_at moves to now: the room comparison and the job countdown anchor on it.
+    const updated = await db
+      .from("submissions")
+      .update({
+        ...result,
+        display_name: retakeName(retake.display_name, retake.job, job),
+        created_at: new Date().toISOString(),
+      })
+      .eq("visitor_hash", me.hash)
+      .select(PUBLIC_COLUMNS)
+      .maybeSingle();
+    if (updated.error) {
+      console.error(JSON.stringify({ event: "retake_failed", requestId, code: updated.error.code, message: updated.error.message }));
+      return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
+    }
+    if (updated.data) {
+      console.log(JSON.stringify({ event: "submitted", requestId, retake: true, from: retake.score, score, tier: tier.name, set: set.key, ai: ai !== null, scoredBy: points ? "ai" : "formula", customTasks: custom.chips.length, customAi: custom.ai }));
+      const res = NextResponse.json({ submission: updated.data, alreadyCooked: false });
+      res.cookies.set(VISITOR_COOKIE, me.id, visitorCookieOptions);
+      return res;
+    }
+    // The entry was removed since the lookup: save this go as a new one.
+  }
+
   const insert = await db
     .from("submissions")
-    .insert({
-      visitor_hash: me.hash,
-      display_name: `Anonymous ${job}`.slice(0, 40),
-      job,
-      tasks: chips.map((c) => c.label),
-      answers: {
-        ...answers,
-        level: level?.id ?? null,
-        level_mod: level?.mod ?? 0,
-        specialty: specialty?.label ?? null,
-        // The breakdown on the result page reads these back, so its parts add up to the score.
-        ...(points ? { points } : {}),
-      },
-      exposure: Math.min(100, Math.max(0, exposure)),
-      pay,
-      pay_hidden: hidden,
-      score,
-      tier: tier.name,
-      ai_tag: tag,
-      escape_plan: null,
-      roast: roastLine.slice(0, 300),
-      task_scores: chips.map((c) => ({ task: `${c.emoji} ${c.label}`, exposure: c.exposure, reason: "" })),
-      uncook: roast.uncook,
-    })
+    .insert({ visitor_hash: me.hash, display_name: defaultName(job), ...result })
     .select(PUBLIC_COLUMNS)
     .single();
 
@@ -130,7 +174,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
   }
 
-  console.log(JSON.stringify({ event: "submitted", requestId, score, tier: tier.name, set: set.key, ai: ai !== null, scoredBy: points ? "ai" : "formula", customTasks: custom.chips.length, customAi: custom.ai }));
+  console.log(JSON.stringify({ event: "submitted", requestId, retake: false, score, tier: tier.name, set: set.key, ai: ai !== null, scoredBy: points ? "ai" : "formula", customTasks: custom.chips.length, customAi: custom.ai }));
   const res = NextResponse.json({ submission: insert.data, alreadyCooked: false });
   res.cookies.set(VISITOR_COOKIE, me.id, visitorCookieOptions);
   return res;
