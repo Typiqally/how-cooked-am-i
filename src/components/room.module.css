@@ -1,0 +1,354 @@
+/* "You vs the room" on the result screen. Tokens come from globals.css; shared pieces from ui/ui.module.css. */
+
+.pillLink {
+  min-height: 32px;
+  background: var(--yolk);
+  text-decoration: none;
+}
+
+/* ---------- Group picker ---------- */
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.group[aria-pressed="true"] {
+  background: var(--yolk);
+}
+
+.groupLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Headline ---------- */
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.headlineNum {
+  flex: none;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.headline p {
+  flex: 1 1 14ch;
+  color: var(--ink-soft);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* ---------- Histogram ---------- */
+.hist {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  align-items: end;
+  gap: 4px;
+  height: 150px;
+  margin-top: 40px;
+  padding: 0 2px;
+  border-bottom: var(--border-thick) solid var(--ink);
+}
+
+.bar {
+  display: block;
+  min-height: 3px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--yolk);
+}
+
+.bar.mine {
+  background: var(--flame);
+}
+
+.bar.zero {
+  min-height: 0;
+  border: 0;
+}
+
+/* --shift slides the pill along its arrow so it stays inside the chart at both ends (0% → -12%, 100% → -88%). */
+.flag {
+  position: absolute;
+  transform: translate(var(--shift, -50%), -8px);
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.flag::after {
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--shift, -50%));
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.avg {
+  position: absolute;
+  top: -8px;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed var(--muted);
+}
+
+.avg span {
+  position: absolute;
+  top: -18px;
+  left: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tiers span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 4px;
+  border-left: 2px solid var(--line);
+}
+
+.tiers em {
+  font-size: 16px;
+  font-style: normal;
+}
+
+.tiers b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.summary span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- Alone in a group ---------- */
+.alone {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 8px 0;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.alone b {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.aloneEmoji {
+  font-size: 44px;
+}
+
+.alone button {
+  margin-top: 6px;
+}
+
+.copied {
+  min-height: 1.2em;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Answered like you ---------- */
+.same {
+  margin-top: 18px;
+  padding-top: 4px;
+  border-top: 2px dashed var(--line);
+}
+
+.sameTitle {
+  margin-top: 14px;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 11px 0;
+  border-top: 2px dashed var(--line);
+}
+
+.answer:first-child {
+  border-top: 0;
+}
+
+.answerEmoji {
+  grid-row: span 2;
+  font-size: 22px;
+}
+
+.answer p {
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.answer small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.answer b {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 19px;
+}
+
+.answerBar {
+  grid-column: 2 / -1;
+  height: 8px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.answerBar i {
+  display: block;
+  height: 100%;
+  background: var(--ember);
+}
+
+.rare {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+/* ---------- Loading and error ---------- */
+.loading {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.skelLine,
+.skelChart {
+  display: block;
+  border-radius: 999px;
+  background: var(--skeleton);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skelLine {
+  width: 60%;
+  height: 44px;
+}
+
+.skelChart {
+  height: 190px;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelLine,
+  .skelChart {
+    animation: none;
+  }
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 2px solid var(--rust);
+  border-radius: var(--radius-sm);
+  background: var(--error-bg);
+  color: var(--error-fg);
+  font-weight: 600;
+}
+
+.error button {
+  min-height: 44px;
+  cursor: pointer;
+}
