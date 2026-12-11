@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Chart } from "./Chart";
 import { Leaderboard } from "./Leaderboard";
 import { StickerHero } from "./landing/StickerHero";
-import { Egg, type EggMood } from "./ui/Egg";
+import { Egg } from "./ui/Egg";
 import { DonenessBar, ErrorNote, FocusCard, StepDots, TopBar, ui } from "./ui/Flow";
 import r from "./result.module.css";
 import { browserSupabase, PUBLIC_COLUMNS, type Submission } from "@/lib/supabase";
@@ -47,7 +47,6 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-const moodFor = (score: number): EggMood => (score >= 80 ? "dead" : score < 20 ? "calm" : "worried");
 
 export function Game() {
   const [phase, setPhase] = useState<Phase>("intro");
@@ -333,7 +332,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         <p className={r.who}>{me.display_name}</p>
         <h1 id="verdict" className={`${r.big} ${ui.num}`}>{me.score}% cooked<span aria-hidden="true">.</span></h1>
         <p className={r.roast}>“{me.roast}”</p>
-        <DonenessBar score={me.score} tierName={me.tier} mood={moodFor(me.score)} />
+        <DonenessBar score={me.score} tierName={me.tier} />
         <ul className={r.facts}>
           <li className={ui.pill}>{tag.emoji} {tag.label}</li>
           {percentile !== null && <li className={ui.pill}>more cooked than {percentile}% of the room</li>}

@@ -21,7 +21,8 @@
 .track {
   position: relative;
   height: 22px;
-  margin-top: 14px;
+  /* Headroom for the yolk's smoke and halo. */
+  margin-top: 40px;
   border: var(--border-thick) solid var(--ink);
   border-radius: 999px;
   background: var(--paper);
@@ -38,7 +39,7 @@
   position: absolute;
   top: 50%;
   line-height: 0;
-  transform: translate(-50%, -58%);
+  transform: translate(-50%, -62%);
 }
 
 .ticks {

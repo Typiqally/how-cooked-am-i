@@ -29,9 +29,106 @@
   stroke: var(--ink);
 }
 
+/* ---------- Cooking yolk on the doneness bar ---------- */
 .rider {
-  width: 40px;
-  height: 40px;
+  display: block;
+  width: 58px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.yolkEdge {
+  stroke: var(--ink);
+}
+
+.faceLight {
+  fill: var(--cream);
+  stroke: var(--cream);
+}
+
+.glint {
+  fill: var(--paper);
+}
+
+.spot {
+  fill: var(--ink);
+}
+
+.crack {
+  stroke: var(--cream);
+  opacity: 0.7;
+}
+
+.blush {
+  fill: var(--blush);
+  opacity: 0.75;
+}
+
+.smoke {
+  stroke: var(--placeholder);
+}
+
+.halo {
+  stroke: var(--yolk);
+}
+
+.haloEdge {
+  stroke: var(--ink);
+}
+
+.jiggle {
+  transform-origin: 50% 90%;
+  animation: jiggle 2.8s ease-in-out infinite;
+}
+
+.smoke path {
+  animation: rise 2.4s ease-in-out infinite;
+}
+
+.smoke path:nth-child(2) {
+  animation-delay: -1.2s;
+}
+
+.drip {
+  animation: drip 1.8s ease-in infinite;
+}
+
+@keyframes jiggle {
+  25% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drip {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 @keyframes wobble {
@@ -41,7 +138,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wobble {
+  .wobble,
+  .jiggle,
+  .smoke path,
+  .drip {
     animation: none;
+  }
+
+  .smoke path {
+    opacity: 0.8;
   }
 }
