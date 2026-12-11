@@ -33,11 +33,12 @@ type BuiltInSet = { key: string; match: RegExp; typicalPay: number; rows: ChipRo
 /**
  * For players without a job title. Checked before the job sets, so "retired engineer"
  * or "CS student" gets the life they have now, not the job they had or will have.
+ * Anchored where a real job shares the word ("student advisor", "parent coach").
  */
 const NO_JOB_SETS: BuiltInSet[] = [
   {
     key: "student",
-    match: /\bstudent\b|studying|\bphd\b|undergrad/i,
+    match: /student$|^studying\b|^phd( candidate)?$|^undergrad/i,
     typicalPay: 0,
     rows: [],
     chips: [
@@ -57,7 +58,7 @@ const NO_JOB_SETS: BuiltInSet[] = [
   },
   {
     key: "between-jobs",
-    match: /unemploy|between jobs|job.?(hunt|seek|search)|looking for (a )?(job|work)|laid off|out of work|jobless/i,
+    match: /\bunemployed\b|between jobs|^job.?(hunting|seeking|seeker|searching)$|looking for (a )?(job|work)|^laid off|out of work|jobless/i,
     typicalPay: 0,
     rows: [],
     chips: [
@@ -97,7 +98,7 @@ const NO_JOB_SETS: BuiltInSet[] = [
   },
   {
     key: "parent",
-    match: /\bparent\b|stay.?at.?home|homemaker|house(wife|husband)|full.?time (mom|mum|dad)/i,
+    match: /^parent$|^(stay.?at.?home|full.?time) (parent|mom|mum|dad)$|homemaker|house(wife|husband)/i,
     typicalPay: 0,
     rows: [],
     chips: [
@@ -224,7 +225,8 @@ export function normalizeJob(job: string): string {
 
 /** Built-in set for a job title, or null when no keyword matches. */
 export function builtInChips(job: string): ChipSet | null {
-  const set = [...NO_JOB_SETS, ...JOB_SETS].find((s) => s.match.test(job));
+  const title = job.trim();
+  const set = [...NO_JOB_SETS, ...JOB_SETS].find((s) => s.match.test(title));
   if (!set) return null;
   return { key: set.key, chips: [...set.chips, GOOSE_CHIP], rows: set.rows, typicalPay: set.typicalPay };
 }

@@ -28,7 +28,7 @@ const elapsedSince = (t: number) => Date.now() - t;
 type Phase = "intro" | "job" | "tasks" | "quiz" | "cooking" | "result";
 
 const LOADING_LINES = [
-  "Asking Claude if it could do your job… it said \"easily\".",
+  "Asking Claude if it could replace you… it said \"easily\".",
   "Searching your answers for \"synergy\"…",
   "Measuring your distance to the goose farm…",
   "Preheating the oven…",
