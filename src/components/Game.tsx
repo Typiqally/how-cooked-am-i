@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AppealCard } from "./AppealCard";
 import { Chart } from "./Chart";
+import { GooseParade, MAX_GEESE, type Goose } from "./GooseParade";
+import { JobCountdown } from "./JobCountdown";
 import { Leaderboard } from "./Leaderboard";
 import { RoomPill, useRoomStats, YouVsRoom } from "./YouVsRoom";
 import { StickerHero } from "./landing/StickerHero";
@@ -9,6 +12,7 @@ import { Egg } from "./ui/Egg";
 import { DonenessBar, ErrorNote, FocusCard, StepDots, TopBar, ui } from "./ui/Flow";
 import r from "./result.module.css";
 import { CUSTOM_TASK_EMOJI, CUSTOM_TASK_MAX_LENGTH, MAX_CUSTOM_TASKS, cleanTaskLabel, taskKey } from "@/lib/custom-tasks";
+import { liveEvents } from "@/lib/live-events";
 import { browserSupabase, PUBLIC_COLUMNS, type Submission } from "@/lib/supabase";
 import {
   AI_TAGS,
@@ -66,31 +70,60 @@ export function Game() {
   /** True when `me` is the player's entry from an earlier go, not one they just made. */
   const [returning, setReturning] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [geese, setGeese] = useState<Goose[]>([]);
+  // The last copy of every entry we have seen, to tell what an update changed.
+  const known = useRef(new Map<string, Submission>());
+  const gooseKey = useRef(0);
+
+  const remember = useCallback((rows: Submission[]) => {
+    for (const s of rows) known.current.set(s.id, s);
+  }, []);
+
+  // One path for every changed entry, from Realtime or from this player's own action, so
+  // each change is announced once however it arrives.
+  const applyUpdate = useCallback((s: Submission) => {
+    const events = liveEvents(known.current.get(s.id), s);
+    known.current.set(s.id, s);
+    setPeople((prev) => prev.map((p) => (p.id === s.id ? s : p)));
+    setMe((m) => (m?.id === s.id ? s : m));
+    for (const e of events) {
+      if (e.kind === "goose") {
+        setToast(`🪿 ${e.name} just applied to the goose farm`);
+        setGeese((g) => [...g, { key: ++gooseKey.current, name: e.name }].slice(-MAX_GEESE));
+      } else {
+        setToast(`🧑‍⚖️ ${e.name} appealed their verdict. Denied. +${e.penalty}%`);
+      }
+    }
+  }, []);
+  const goneGoose = useCallback((key: number) => setGeese((g) => g.filter((x) => x.key !== key)), []);
 
   // Live board: initial load + every new or updated entry over Realtime.
   useEffect(() => {
     const sb = browserSupabase();
     let cancelled = false;
     sb.from("submissions").select(PUBLIC_COLUMNS).order("created_at", { ascending: false }).limit(500)
-      .then(({ data }) => { if (!cancelled && data) setPeople(data as unknown as Submission[]); });
+      .then(({ data }) => {
+        if (cancelled || !data) return;
+        const rows = data as unknown as Submission[];
+        remember(rows);
+        setPeople(rows);
+      });
     sb.from("submissions").select("id", { count: "exact", head: true })
       .then(({ count }) => { if (!cancelled && count !== null) setTotal(count); });
     const channel = sb.channel("submissions-live")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "submissions" }, (payload) => {
         const s = payload.new as Submission;
+        remember([s]);
         setPeople((prev) => (prev.some((p) => p.id === s.id) ? prev : [s, ...prev]));
         setTotal((t) => t + 1);
         setToast(`🔥 ${s.display_name} just got ${s.score}% cooked`);
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "submissions" }, (payload) => {
-        const s = payload.new as Submission;
-        setPeople((prev) => prev.map((p) => (p.id === s.id ? s : p)));
-        setMe((m) => (m?.id === s.id ? s : m));
-        if (s.escape_plan === "goose") setToast(`🪿 ${s.display_name} just applied to the goose farm`);
+        applyUpdate(payload.new as Submission);
       })
       .subscribe();
     return () => { cancelled = true; sb.removeChannel(channel); };
-  }, []);
+  }, [applyUpdate, remember]);
 
   // One entry per player: someone who already played goes to their result, not to a quiz
   // whose answers the server would ignore. If this fails, the quiz still works and a
@@ -101,6 +134,7 @@ export function Game() {
       .then((res) => (res.ok ? (res.json() as Promise<{ submission: Submission | null }>) : null))
       .then((data) => {
         if (!data?.submission) return;
+        remember([data.submission]);
         setMe(data.submission);
         setReturning(true);
         // Started before the lookup came back: skip the rest of the quiz.
@@ -108,7 +142,7 @@ export function Game() {
       })
       .catch(() => {});
     return () => ctrl.abort();
-  }, []);
+  }, [remember]);
 
   useEffect(() => {
     if (!toast) return;
@@ -117,6 +151,7 @@ export function Game() {
   }, [toast]);
 
   const onDone = (s: Submission, earlier: boolean) => {
+    remember([s]);
     setMe(s);
     setReturning(earlier);
     setPeople((prev) => (prev.some((p) => p.id === s.id) ? prev : [s, ...prev]));
@@ -126,12 +161,13 @@ export function Game() {
   return (
     <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pb-12 pt-4 sm:pt-8">
       {toast && <div role="status" className={ui.toast}>{toast}</div>}
+      <GooseParade geese={geese} onDone={goneGoose} />
 
       {phase === "intro" ? <StickerHero count={total} returning={returning} onStart={() => setPhase(me ? "result" : "job")} /> : <TopBar total={total} />}
       {(phase === "job" || phase === "tasks" || phase === "quiz" || phase === "cooking") && (
         <Quiz phase={phase} setPhase={setPhase} onDone={onDone} />
       )}
-      {phase === "result" && me && <Result me={me} returning={returning} people={people} onUpdate={setMe} />}
+      {phase === "result" && me && <Result me={me} returning={returning} people={people} onUpdate={applyUpdate} />}
 
       <section id="board" className="mt-10 scroll-mt-4" aria-labelledby="board-title">
         <div className="flex items-center justify-between gap-3">
@@ -393,6 +429,11 @@ function Result({ me, returning, people, onUpdate }: {
     }
   }
 
+  async function appeal(plea: string) {
+    const data = await postJson<{ submission: Submission }>("/api/appeal", { plea });
+    onUpdate(data.submission);
+  }
+
   // The tips are written per player at submit time; quitting is the one option everyone gets.
   const uncook = [...me.uncook, { title: "Quit. 🪿", line: "The nuclear option. Projected score: 0%. Geese: hostile." }];
 
@@ -409,6 +450,7 @@ function Result({ me, returning, people, onUpdate }: {
           <RoomPill state={room.state} me={me} />
           <li className={ui.pill}>🪿 {km} km to the goose farm</li>
           {jason && <li className={ui.pill}>🪪 Jason detected</li>}
+          <JobCountdown score={me.score} createdAt={me.created_at} />
         </ul>
         {me.ai_tag === "meat_proxy" && (
           <p className={r.extra}>
@@ -453,6 +495,8 @@ function Result({ me, returning, people, onUpdate }: {
         </form>
         {error && <ErrorNote>{error}</ErrorNote>}
       </section>
+
+      <AppealCard me={me} appeal={appeal} />
 
       <ScoreBreakdownCard me={me} />
 
