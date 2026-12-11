@@ -1,0 +1,47 @@
+.egg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.wobble {
+  transform-origin: 50% 60%;
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.white {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+.yolk {
+  fill: var(--yolk);
+  stroke: var(--ink);
+}
+
+.face {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.sweat {
+  fill: var(--sweat);
+  stroke: var(--ink);
+}
+
+.rider {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(-3deg) translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wobble {
+    animation: none;
+  }
+}

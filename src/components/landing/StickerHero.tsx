@@ -1,9 +1,6 @@
-import { Bricolage_Grotesque } from "next/font/google";
 import { TIERS } from "@/lib/quiz";
 import { WorriedEgg } from "./WorriedEgg";
 import styles from "./StickerHero.module.css";
-
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "800"], variable: "--font-display" });
 
 type Props = {
   /** People on the public board right now; 0 shows the "be the first" line. */
@@ -15,7 +12,7 @@ type Props = {
 /** Landing hero ("Sticker pan"): a cream sticker panel on the charred page, one action into the quiz. */
 export function StickerHero({ count, onStart }: Props) {
   return (
-    <section className={`${display.variable} ${styles.hero} pop-in`} aria-labelledby="landing-title">
+    <section className={`${styles.hero} pop-in`} aria-labelledby="landing-title">
       <div className={styles.top}>
         <span className={styles.kicker}>The Class of 2026 is cooked</span>
         <span className={styles.live}>
