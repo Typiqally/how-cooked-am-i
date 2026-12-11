@@ -231,4 +231,8 @@ export function genericChips(): ChipSet {
   return { key: "generic", chips: [...GENERIC, GOOSE_CHIP], rows: [], typicalPay: 1 };
 }
 
-export const ENGINEER_REFERENCE = JOB_SETS[0].chips.map((x) => `${x.label} ${x.exposure}`).join(", ");
+const ENGINEER_REFERENCE = JOB_SETS[0].chips.map((x) => `${x.label} ${x.exposure}`).join(", ");
+
+/** How every AI prompt scores a task, so AI-written and typed tasks share one scale. */
+export const EXPOSURE_SCALE = `Exposure scale: 90-100 AI does it fully today; 60-89 AI does it with a human reviewing; 30-59 AI helps; 0-29 AI can't (physical, in-person, accountability).
+Calibrate against this reference for software engineers: ${ENGINEER_REFERENCE}.`;

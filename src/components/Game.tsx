@@ -8,6 +8,7 @@ import { StickerHero } from "./landing/StickerHero";
 import { Egg } from "./ui/Egg";
 import { DonenessBar, ErrorNote, FocusCard, StepDots, TopBar, ui } from "./ui/Flow";
 import r from "./result.module.css";
+import { CUSTOM_TASK_EMOJI, CUSTOM_TASK_MAX_LENGTH, MAX_CUSTOM_TASKS, cleanTaskLabel, taskKey } from "@/lib/custom-tasks";
 import { browserSupabase, PUBLIC_COLUMNS, type Submission } from "@/lib/supabase";
 import {
   AI_TAGS,
@@ -137,6 +138,8 @@ function Quiz({ phase, setPhase, onDone }: {
   const [set, setSet] = useState<ChipSet | null>(null);
   const [setFor, setSetFor] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
+  const [custom, setCustom] = useState<string[]>([]);
+  const [draft, setDraft] = useState("");
   const [row, setRow] = useState<Record<string, string>>({});
   const [answers, setAnswers] = useState<Partial<Answers>>({});
   const [step, setStep] = useState(0);
@@ -171,6 +174,17 @@ function Quiz({ phase, setPhase, onDone }: {
     }
   }
 
+  /** Adds a typed task. One that is already on the checklist gets tapped instead. */
+  function addTask() {
+    const label = cleanTaskLabel(draft);
+    const key = taskKey(label);
+    if (!key) return;
+    const chip = set?.chips.find((c) => taskKey(c.label) === key);
+    if (chip) setPicked((p) => (p.includes(chip.id) ? p : [...p, chip.id]));
+    else if (!custom.some((t) => taskKey(t) === key) && custom.length < MAX_CUSTOM_TASKS) setCustom((c) => [...c, label]);
+    setDraft("");
+  }
+
   async function submit(final: Partial<Answers>) {
     setPhase("cooking");
     setError(null);
@@ -178,6 +192,7 @@ function Quiz({ phase, setPhase, onDone }: {
       const data = await postJson<{ submission: Submission }>("/api/submit", {
         job: job.trim(),
         chipIds: picked,
+        customTasks: custom,
         level: row.level,
         specialty: row.specialty,
         answers: final,
@@ -221,11 +236,12 @@ function Quiz({ phase, setPhase, onDone }: {
   }
 
   if (phase === "tasks") {
+    const count = picked.length + custom.length;
     return (
       <FocusCard labelledBy="q-tasks">
         <StepDots current={2} total={TOTAL_STEPS} label="Step" />
         <h1 id="q-tasks" className={ui.question}>What do you actually do all day?</h1>
-        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for "${job}"…`}</p>
+        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies, or add your own." : `Writing tasks for "${job}"…`}</p>
         {!set ? (
           <div className={`${ui.taskList} ${ui.skeleton}`} aria-hidden="true">
             {Array.from({ length: 8 }, (_, i) => <i key={i} />)}
@@ -246,7 +262,7 @@ function Quiz({ phase, setPhase, onDone }: {
               </div>
             ))}
             <div className={ui.group} role="group" aria-labelledby="row-tasks">
-              <span id="row-tasks" className={`${ui.mono} ${ui.groupLabel}`}>Tasks{picked.length > 0 && ` · ${picked.length} picked`}</span>
+              <span id="row-tasks" className={`${ui.mono} ${ui.groupLabel}`}>Tasks{count > 0 && ` · ${count} picked`}</span>
               <div className={ui.taskList}>
                 {set.chips.map((ch) => {
                   const on = picked.includes(ch.id);
@@ -263,13 +279,33 @@ function Quiz({ phase, setPhase, onDone }: {
                     </button>
                   );
                 })}
+                {custom.map((t) => (
+                  <button key={t} type="button" aria-pressed="true" aria-label={`Remove ${t}`} className={ui.task}
+                    onClick={() => setCustom((c) => c.filter((x) => x !== t))}>
+                    <span className={ui.taskEmoji} aria-hidden="true">{CUSTOM_TASK_EMOJI}</span>
+                    <span>{t}</span>
+                    <span className={ui.taskCheck} aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </button>
+                ))}
               </div>
+              <form className={ui.addTask} onSubmit={(e) => { e.preventDefault(); addTask(); }}>
+                <label htmlFor="add-task" className="sr-only">Add a task of your own</label>
+                <input id="add-task" value={draft} maxLength={CUSTOM_TASK_MAX_LENGTH} onChange={(e) => setDraft(e.target.value)}
+                  disabled={custom.length >= MAX_CUSTOM_TASKS} autoComplete="off" enterKeyHint="done"
+                  placeholder={custom.length >= MAX_CUSTOM_TASKS ? `That's ${MAX_CUSTOM_TASKS}, plenty` : "Add your own task"}
+                  className={`${ui.input} ${ui.inputSmall} min-w-0 flex-1`} />
+                <button disabled={!taskKey(draft) || custom.length >= MAX_CUSTOM_TASKS} className={`${ui.button} ${ui.buttonAuto}`}>Add</button>
+              </form>
             </div>
           </>
         )}
         <div className={ui.dock}>
-          <button disabled={!set || picked.length === 0} onClick={() => { setStep(0); setPhase("quiz"); }} className={ui.button}>
-            That&apos;s me{picked.length > 0 && ` (${picked.length})`} →
+          <button disabled={!set || count === 0} onClick={() => { setStep(0); setPhase("quiz"); }} className={ui.button}>
+            That&apos;s me{count > 0 && ` (${count})`} →
           </button>
         </div>
         <button type="button" onClick={() => setPhase("job")} className={ui.back}>← Back</button>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { firstGrapheme } from "./grapheme.ts";
 import { GOOSE_CHIP, type ChipSet } from "./quiz.ts";
 
 export const MIN_AI_CHIPS = 6;
@@ -22,13 +23,6 @@ export const AiChips = z.object({
   typicalPay: z.number().describe("0, 1, 2 or 3."),
 });
 export type AiChips = z.infer<typeof AiChips>;
-
-const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-
-/** First user-visible character, so multi-codepoint emoji like 🧑‍🍳 stay whole. */
-function firstGrapheme(s: string): string | undefined {
-  return graphemes.segment(s.trim())[Symbol.iterator]().next().value?.segment;
-}
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(n)));
 
