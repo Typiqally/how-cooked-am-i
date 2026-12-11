@@ -28,7 +28,12 @@ test("storedAppeal clamps a tampered penalty and over-long text", () => {
 
 test("fallbackRuling always answers, and trimRuling caps the length", () => {
   for (const plea of ["", "a", "please", "x".repeat(140)]) assert.ok(fallbackRuling(plea).length > 0);
-  assert.equal(trimRuling("  Denied.\n\nObviously. "), "Denied. Obviously.");
+  assert.equal(trimRuling("  Nice try.\n\nObviously. "), "Nice try. Obviously.");
+  assert.equal(trimRuling("“Nice try.”"), "Nice try.");
+  assert.equal(trimRuling('"Nice try."'), "Nice try.");
+  assert.equal(trimRuling("**Nice try.**"), "Nice try.");
+  assert.equal(trimRuling("Your \"people skills\" are a prompt."), "Your \"people skills\" are a prompt.");
+  assert.equal(trimRuling('"People" and "skills"'), '"People" and "skills"');
   assert.ok(trimRuling("x".repeat(400)).length <= 240);
 });
 

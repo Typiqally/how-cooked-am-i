@@ -37,7 +37,13 @@ export function fallbackRuling(plea: string): string {
   return FALLBACK_RULINGS[plea.length % FALLBACK_RULINGS.length];
 }
 
+/** Tidies a model reply: one line, no wrapping quotes or bold, capped in length. */
 export function trimRuling(s: string): string {
-  const t = s.trim().replace(/\s+/g, " ");
+  const t = s
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^\*\*(.*)\*\*$/, "$1")
+    .replace(/^["“]([^"“”]*)["”]$/, "$1")
+    .trim();
   return t.length <= RULING_MAX_LENGTH ? t : `${t.slice(0, RULING_MAX_LENGTH - 1).trimEnd()}…`;
 }

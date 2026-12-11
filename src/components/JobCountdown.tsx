@@ -21,11 +21,12 @@ export function JobCountdown({ score, createdAt }: { score: number; createdAt: s
   const left = formatCountdown(expiresAt - clock);
   return (
     <li className={ui.pill}>
+      {/* One span, so the pill's flex gap doesn't split the sentence into columns on a phone. */}
       {left ? (
         // The visible clock ticks every second; screen readers get no live updates from it.
-        <>⏳ Your job expires in <b className={ui.num}>{left}</b></>
+        <span>⏳ Your job expires in <b className={`${ui.num} whitespace-nowrap`}>{left}</b></span>
       ) : (
-        <>⏳ Your job has expired. Nobody told you.</>
+        <span>⏳ Your job has expired. Nobody told you.</span>
       )}
     </li>
   );
