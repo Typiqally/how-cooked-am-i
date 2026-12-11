@@ -2,7 +2,7 @@ import "server-only";
 import { generateObject } from "ai";
 import { z } from "zod";
 import { aiModel, logAiError } from "./ai";
-import { optionFor, type Answers, type Chip } from "./quiz";
+import { QUESTIONS, optionFor, type Answers, type Chip } from "./quiz";
 
 // No hard max lengths: a slightly long answer should be trimmed, not thrown away.
 const RoastSchema = z.object({
@@ -34,9 +34,9 @@ export async function roastFor(input: {
   const model = aiModel();
   if (!model) return null;
 
-  const answers = (Object.keys(input.answers) as (keyof Answers)[])
-    .map((k) => `${k}: ${optionFor(k, input.answers[k])?.label ?? input.answers[k]}`)
-    .join("\n");
+  // Each answer under its full question, so the model reads "intern" as the question,
+  // not as its own "intern" output field.
+  const answers = QUESTIONS.map((q) => `${q.prompt} ${optionFor(q.id, input.answers[q.id])?.label ?? input.answers[q.id]}`).join("\n");
   const tasks = input.chips.map((c) => `${c.label} (${c.exposure}% AI-exposed)`).join("; ");
 
   try {

@@ -2,9 +2,13 @@
 // so the server recomputes the score instead of trusting the client.
 
 export type Option = { id: string; emoji: string; label: string; mod?: number };
-export type QuestionId = "beach" | "blame" | "ai" | "json" | "pay";
-export type Question = { id: QuestionId; prompt: string; options: Option[] };
+export type QuestionId = "intern" | "blame" | "ai" | "json" | "pay";
+/** Questions no longer asked whose answers still sit in stored entries. */
+export type RetiredQuestionId = "beach";
+type ScoredQuestionId = QuestionId | RetiredQuestionId;
+export type Question<Id extends string = QuestionId> = { id: Id; prompt: string; options: Option[] };
 export type Answers = Record<QuestionId, string>;
+type StoredAnswers = Partial<Record<ScoredQuestionId, string>>;
 
 export type Chip = { id: string; emoji: string; label: string; exposure: number };
 export type ChipRow = { id: "level" | "specialty"; prompt: string; options: Option[] };
@@ -12,12 +16,12 @@ export type ChipSet = { key: string; chips: Chip[]; rows: ChipRow[]; typicalPay:
 
 export const QUESTIONS: Question[] = [
   {
-    id: "beach",
-    prompt: "Could you do your job from a beach with a laptop?",
+    id: "intern",
+    prompt: "Could an intern do your job after a week of watching you?",
     options: [
-      { id: "yes", emoji: "🏖️", label: "Yes", mod: 15 },
-      { id: "half", emoji: "🤷", label: "Half", mod: 0 },
-      { id: "no", emoji: "🔧", label: "No, I touch real things", mod: -15 },
+      { id: "easily", emoji: "🫠", label: "Easily", mod: 15 },
+      { id: "crying", emoji: "😭", label: "With a lot of crying", mod: 0 },
+      { id: "fire", emoji: "🔥", label: "They'd burn the place down", mod: -15 },
     ],
   },
   {
@@ -60,6 +64,24 @@ export const QUESTIONS: Question[] = [
   },
 ];
 
+/**
+ * Retired questions, never asked again. Kept so breakdowns of entries answered back then
+ * still add up to their stored score. Remove only once no stored entry carries their id.
+ */
+const RETIRED_QUESTIONS: Question<RetiredQuestionId>[] = [
+  {
+    id: "beach",
+    prompt: "Could you do your job from a beach with a laptop?",
+    options: [
+      { id: "yes", emoji: "🏖️", label: "Yes", mod: 15 },
+      { id: "half", emoji: "🤷", label: "Half", mod: 0 },
+      { id: "no", emoji: "🔧", label: "No, I touch real things", mod: -15 },
+    ],
+  },
+];
+
+const SCORED_QUESTIONS: Question<ScoredQuestionId>[] = [...QUESTIONS, ...RETIRED_QUESTIONS];
+
 export const ESCAPE_PLANS: Option[] = [
   { id: "goose", emoji: "🪿", label: "Goose farm" },
   { id: "plumb", emoji: "🔧", label: "Learn to plumb" },
@@ -95,8 +117,8 @@ export const GOOSE_CHIP: Chip = { id: "goose", emoji: "🪿", label: "Researchin
 
 export const JSON_WHO_LINE = "JSON is not coming to save you.";
 
-export function optionFor(q: QuestionId, id: string | null | undefined): Option | undefined {
-  return QUESTIONS.find((x) => x.id === q)?.options.find((o) => o.id === id);
+export function optionFor(q: ScoredQuestionId, id: string | null | undefined): Option | undefined {
+  return SCORED_QUESTIONS.find((x) => x.id === q)?.options.find((o) => o.id === id);
 }
 
 export function escapeFor(id: string | null | undefined): Option | undefined {
@@ -113,7 +135,7 @@ export function taskExposure(chips: Chip[]): number {
   return chips.reduce((s, c) => s + c.exposure, 0) / chips.length;
 }
 
-export type ScorePart = { id: "tasks" | QuestionId | "level"; emoji: string; label: string; detail: string; points: number };
+export type ScorePart = { id: "tasks" | ScoredQuestionId | "level"; emoji: string; label: string; detail: string; points: number };
 /** `parts` always add up to `raw`; `score` is `raw` clamped to 0..100. */
 export type ScoreBreakdown = { parts: ScorePart[]; raw: number; score: number };
 
@@ -121,12 +143,14 @@ export type BreakdownInput = {
   /** Rounded average exposure of the tapped chips (50 when none). */
   exposure: number;
   taskCount: number;
-  answers: Partial<Answers>;
+  answers: StoredAnswers;
   /** The level picked on the tasks screen, for jobs that have one. */
   level: { id: string; mod: number } | null;
 };
 
-const MOD_PARTS: { id: QuestionId; emoji: string; label: string }[] = [
+// An entry holds either "intern" or the retired "beach", never both.
+const MOD_PARTS: { id: ScoredQuestionId; emoji: string; label: string }[] = [
+  { id: "intern", emoji: "🧑‍🎓", label: "Intern test" },
   { id: "beach", emoji: "🏖️", label: "Laptop job" },
   { id: "blame", emoji: "⚖️", label: "Blame shield" },
   { id: "json", emoji: "🤝", label: "JSON" },
@@ -159,7 +183,7 @@ export function scoreBreakdown({ exposure, taskCount, answers, level }: Breakdow
 }
 
 /**
- * Score = average exposure of tapped chips + modifiers from beach, blame, JSON and level.
+ * Score = average exposure of tapped chips + modifiers from intern, blame, JSON and level.
  * Works on partial answers too, so the live meter uses the same formula as the server.
  */
 export function cookedScore(chips: Chip[], a: Partial<Answers>, levelMod = 0): number {
@@ -181,8 +205,8 @@ export function storedBreakdown(s: {
   taskCount: number;
   answers: Record<string, unknown>;
 }): ScoreBreakdown {
-  const answers: Partial<Answers> = {};
-  for (const q of QUESTIONS) {
+  const answers: StoredAnswers = {};
+  for (const q of SCORED_QUESTIONS) {
     const v = s.answers[q.id];
     if (typeof v === "string") answers[q.id] = v;
   }
