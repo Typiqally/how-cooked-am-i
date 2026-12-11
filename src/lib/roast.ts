@@ -1,7 +1,7 @@
 import "server-only";
 import { generateObject, type LanguageModel } from "ai";
 import { z } from "zod";
-import { aiModel, logAiError } from "./ai";
+import { aiModel, logAiError, QUICK_ANSWER_OPTIONS } from "./ai";
 import { ANSWER_POINTS_LIMIT, JUDGED_QUESTIONS, QUESTIONS, judgedPoints, optionFor, type Answers, type Chip, type JudgedPoints } from "./quiz";
 
 const UNCOOK_TIPS = 3;
@@ -87,8 +87,10 @@ export async function roastFor(input: {
       system: SYSTEM,
       prompt: `<answers>\nJob: ${input.job}${input.level ? `\nLevel: ${input.level}` : ""}\nTasks: ${tasks || "(none tapped)"}\nBase score from the tasks: ${input.exposure}\n${answers}\n</answers>`,
       abortSignal: AbortSignal.timeout(AI_TIMEOUT_MS),
-      // Headroom: thinking tokens count against this cap, and the reasons add output.
+      // A roast, three tips and three short reasons is about 400 tokens; the rest is
+      // headroom for a model that thinks anyway.
       maxOutputTokens: 1200,
+      providerOptions: QUICK_ANSWER_OPTIONS,
     });
     return {
       points: judgedPoints(object.points),
