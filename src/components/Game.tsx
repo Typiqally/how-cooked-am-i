@@ -326,11 +326,8 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
     }
   }
 
-  const uncook = [
-    ...me.uncook,
-    { title: "Quit. 🪿", line: "The nuclear option. Projected score: 0%. Geese: hostile." },
-    ...(me.tier === "Permanent Underclass" ? [{ title: "Start the podcast.", line: "You have two years." }] : []),
-  ];
+  // The tips are written per player at submit time; quitting is the one option everyone gets.
+  const uncook = [...me.uncook, { title: "Quit. 🪿", line: "The nuclear option. Projected score: 0%. Geese: hostile." }];
 
   return (
     <>
@@ -404,7 +401,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         <h2 id="uncook-title" className={ui.panelTitle}>Uncook yourself</h2>
         <ol className="mt-2">
           {uncook.map((u, i) => (
-            <li key={u.title} className={r.uncook}>
+            <li key={`${i}-${u.title}`} className={r.uncook}>
               <span className={r.uncookNum} aria-hidden="true">{i + 1}</span>
               <b>{u.title}</b>
               <span>{u.line}</span>
