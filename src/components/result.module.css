@@ -73,6 +73,12 @@
   gap: 10px;
 }
 
+.retakeNote {
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .task {
   display: grid;
   grid-template-columns: 1fr auto;

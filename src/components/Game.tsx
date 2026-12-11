@@ -90,8 +90,10 @@ export function Game() {
       if (e.kind === "goose") {
         setToast(`🪿 ${e.name} just applied to the goose farm`);
         setGeese((g) => [...g, { key: ++gooseKey.current, name: e.name }].slice(-MAX_GEESE));
-      } else {
+      } else if (e.kind === "appeal") {
         setToast(`🧑‍⚖️ ${e.name} appealed their verdict. Denied. +${e.penalty}%`);
+      } else if (e.kind === "retake") {
+        setToast(`🔁 ${e.name} went back in the pan: ${e.score}% cooked`);
       }
     }
   }, []);
@@ -125,9 +127,8 @@ export function Game() {
     return () => { cancelled = true; sb.removeChannel(channel); };
   }, [applyUpdate, remember]);
 
-  // One entry per player: someone who already played goes to their result, not to a quiz
-  // whose answers the server would ignore. If this fails, the quiz still works and a
-  // submit returns the stored entry anyway.
+  // One entry per player: someone who already played goes to their result, and retakes from
+  // there. If this fails, the quiz still works and a submit returns the stored entry anyway.
   useEffect(() => {
     const ctrl = new AbortController();
     fetch("/api/me", { signal: ctrl.signal })
@@ -154,8 +155,15 @@ export function Game() {
     remember([s]);
     setMe(s);
     setReturning(earlier);
-    setPeople((prev) => (prev.some((p) => p.id === s.id) ? prev : [s, ...prev]));
+    // A retake comes back with the same id: replace that row so the board shows the new result.
+    setPeople((prev) => (prev.some((p) => p.id === s.id) ? prev.map((p) => (p.id === s.id ? s : p)) : [s, ...prev]));
     setPhase("result");
+  };
+
+  // The quiz starts at the top of the page, wherever on the result the player was.
+  const retake = () => {
+    setPhase("job");
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -165,9 +173,9 @@ export function Game() {
 
       {phase === "intro" ? <StickerHero count={total} returning={returning} onStart={() => setPhase(me ? "result" : "job")} /> : <TopBar total={total} />}
       {(phase === "job" || phase === "tasks" || phase === "quiz" || phase === "cooking") && (
-        <Quiz phase={phase} setPhase={setPhase} onDone={onDone} />
+        <Quiz phase={phase} setPhase={setPhase} onDone={onDone} onCancel={me ? () => setPhase("result") : undefined} />
       )}
-      {phase === "result" && me && <Result me={me} returning={returning} people={people} onUpdate={applyUpdate} />}
+      {phase === "result" && me && <Result me={me} returning={returning} people={people} onUpdate={applyUpdate} onRetake={retake} />}
 
       <section id="board" className="mt-10 scroll-mt-4" aria-labelledby="board-title">
         <div className="flex items-center justify-between gap-3">
@@ -185,10 +193,12 @@ export function Game() {
   );
 }
 
-function Quiz({ phase, setPhase, onDone }: {
+function Quiz({ phase, setPhase, onDone, onCancel }: {
   phase: Phase;
   setPhase: (p: Phase) => void;
   onDone: (s: Submission, earlier: boolean) => void;
+  /** Set when retaking: leaves the quiz for the player's current result, which stays as it is. */
+  onCancel?: () => void;
 }) {
   const [job, setJob] = useState("");
   const [example, setExample] = useState(0);
@@ -254,6 +264,7 @@ function Quiz({ phase, setPhase, onDone }: {
         specialty: row.specialty,
         answers: final,
         elapsedMs: elapsedSince(startedAt.current),
+        retake: Boolean(onCancel),
         website: honeypot.current?.value ?? "",
       });
       onDone(data.submission, data.alreadyCooked);
@@ -288,6 +299,7 @@ function Quiz({ phase, setPhase, onDone }: {
           </div>
           <button disabled={!job.trim()} className={ui.button}>Next →</button>
         </form>
+        {onCancel && <button type="button" onClick={onCancel} className={ui.back}>← Keep my old result</button>}
       </FocusCard>
     );
   }
@@ -391,15 +403,17 @@ function Quiz({ phase, setPhase, onDone }: {
       </div>
       {error && <ErrorNote>{error}</ErrorNote>}
       <button type="button" onClick={() => (step > 0 ? setStep(step - 1) : setPhase("tasks"))} className={ui.back}>← Back</button>
+      {error && onCancel && <button type="button" onClick={onCancel} className={ui.back}>Keep my old result</button>}
     </FocusCard>
   );
 }
 
-function Result({ me, returning, people, onUpdate }: {
+function Result({ me, returning, people, onUpdate, onRetake }: {
   me: Submission;
   returning: boolean;
   people: Submission[];
   onUpdate: (s: Submission) => void;
+  onRetake: () => void;
 }) {
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
@@ -441,7 +455,7 @@ function Result({ me, returning, people, onUpdate }: {
     <>
       <FocusCard labelledBy="verdict">
         <p className={r.who}>{me.display_name}</p>
-        {returning && <p className={r.again}>You already played. One go per player, so this is your first result.</p>}
+        {returning && <p className={r.again}>Welcome back. This is your result from last time.</p>}
         <h1 id="verdict" className={`${r.big} ${ui.num}`}>{me.score}% cooked<span aria-hidden="true">.</span></h1>
         <p className={r.roast}>“{me.roast}”</p>
         <DonenessBar score={me.score} tierName={me.tier} />
@@ -469,6 +483,8 @@ function Result({ me, returning, people, onUpdate }: {
             <a href="#escape" className={`${ui.button} ${ui.buttonGhost}`}>🪿 Escape plan</a>
             <a href="#board" className={`${ui.button} ${ui.buttonGhost}`}>The board ↓</a>
           </div>
+          <button type="button" onClick={onRetake} className={`${ui.button} ${ui.buttonGhost}`}>🔁 Retake the quiz</button>
+          <p className={r.retakeNote}>Your new result replaces this one on the board.</p>
         </div>
       </FocusCard>
 

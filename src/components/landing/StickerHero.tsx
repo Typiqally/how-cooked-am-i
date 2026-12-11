@@ -7,7 +7,7 @@ type Props = {
   count: number;
   /** True when this player already has an entry: the action shows it instead of starting the quiz. */
   returning?: boolean;
-  /** Starts the quiz, or opens the player's result when they already played. */
+  /** Starts the quiz, or opens the player's result (where they can retake) when they already played. */
   onStart: () => void;
 };
 
@@ -39,7 +39,7 @@ export function StickerHero({ count, returning = false, onStart }: Props) {
             <button type="button" className={styles.button} onClick={onStart}>
               {returning ? "See my result" : "Find out"} <span aria-hidden="true">🔥</span>
             </button>
-            <span className={styles.note}>{returning ? "You already played · one go each" : "6 questions · 20 seconds"}</span>
+            <span className={styles.note}>{returning ? "You already played · retake it from there" : "6 questions · 20 seconds"}</span>
           </div>
         </div>
         <WorriedEgg />
