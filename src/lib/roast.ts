@@ -31,7 +31,9 @@ function model(): LanguageModel | null {
       process.env.ANTHROPIC_MODEL ?? "claude-haiku-5-5",
     );
   }
-  if (process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN) {
+  // On Vercel the gateway authenticates with the deployment's OIDC token, which is
+  // injected per request, so "running on Vercel" is the signal, not an env var we set.
+  if (process.env.AI_GATEWAY_API_KEY || process.env.VERCEL) {
     return process.env.AI_GATEWAY_MODEL ?? "anthropic/claude-haiku-5.5";
   }
   return null;
