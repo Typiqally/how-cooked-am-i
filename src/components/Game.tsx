@@ -63,6 +63,8 @@ export function Game() {
   const [people, setPeople] = useState<Submission[]>([]);
   const [total, setTotal] = useState(0);
   const [me, setMe] = useState<Submission | null>(null);
+  /** True when `me` is the player's entry from an earlier go, not one they just made. */
+  const [returning, setReturning] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   // Live board: initial load + every new or updated entry over Realtime.
@@ -90,14 +92,33 @@ export function Game() {
     return () => { cancelled = true; sb.removeChannel(channel); };
   }, []);
 
+  // One entry per player: someone who already played goes to their result, not to a quiz
+  // whose answers the server would ignore. If this fails, the quiz still works and a
+  // submit returns the stored entry anyway.
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("/api/me", { signal: ctrl.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<{ submission: Submission | null }>) : null))
+      .then((data) => {
+        if (!data?.submission) return;
+        setMe(data.submission);
+        setReturning(true);
+        // Started before the lookup came back: skip the rest of the quiz.
+        setPhase((p) => (p === "intro" ? p : "result"));
+      })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, []);
+
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(t);
   }, [toast]);
 
-  const onDone = (s: Submission) => {
+  const onDone = (s: Submission, earlier: boolean) => {
     setMe(s);
+    setReturning(earlier);
     setPeople((prev) => (prev.some((p) => p.id === s.id) ? prev : [s, ...prev]));
     setPhase("result");
   };
@@ -106,11 +127,11 @@ export function Game() {
     <main className="mx-auto w-full max-w-[680px] flex-1 px-4 pb-12 pt-4 sm:pt-8">
       {toast && <div role="status" className={ui.toast}>{toast}</div>}
 
-      {phase === "intro" ? <StickerHero count={total} onStart={() => setPhase("job")} /> : <TopBar total={total} />}
+      {phase === "intro" ? <StickerHero count={total} returning={returning} onStart={() => setPhase(me ? "result" : "job")} /> : <TopBar total={total} />}
       {(phase === "job" || phase === "tasks" || phase === "quiz" || phase === "cooking") && (
         <Quiz phase={phase} setPhase={setPhase} onDone={onDone} />
       )}
-      {phase === "result" && me && <Result me={me} people={people} onUpdate={setMe} />}
+      {phase === "result" && me && <Result me={me} returning={returning} people={people} onUpdate={setMe} />}
 
       <section id="board" className="mt-10 scroll-mt-4" aria-labelledby="board-title">
         <div className="flex items-center justify-between gap-3">
@@ -131,7 +152,7 @@ export function Game() {
 function Quiz({ phase, setPhase, onDone }: {
   phase: Phase;
   setPhase: (p: Phase) => void;
-  onDone: (s: Submission) => void;
+  onDone: (s: Submission, earlier: boolean) => void;
 }) {
   const [job, setJob] = useState("");
   const [example, setExample] = useState(0);
@@ -189,7 +210,7 @@ function Quiz({ phase, setPhase, onDone }: {
     setPhase("cooking");
     setError(null);
     try {
-      const data = await postJson<{ submission: Submission }>("/api/submit", {
+      const data = await postJson<{ submission: Submission; alreadyCooked: boolean }>("/api/submit", {
         job: job.trim(),
         chipIds: picked,
         customTasks: custom,
@@ -199,7 +220,7 @@ function Quiz({ phase, setPhase, onDone }: {
         elapsedMs: elapsedSince(startedAt.current),
         website: honeypot.current?.value ?? "",
       });
-      onDone(data.submission);
+      onDone(data.submission, data.alreadyCooked);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something burned.");
       setPhase("quiz");
@@ -338,7 +359,12 @@ function Quiz({ phase, setPhase, onDone }: {
   );
 }
 
-function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]; onUpdate: (s: Submission) => void }) {
+function Result({ me, returning, people, onUpdate }: {
+  me: Submission;
+  returning: boolean;
+  people: Submission[];
+  onUpdate: (s: Submission) => void;
+}) {
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -374,6 +400,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
     <>
       <FocusCard labelledBy="verdict">
         <p className={r.who}>{me.display_name}</p>
+        {returning && <p className={r.again}>You already played. One go per player, so this is your first result.</p>}
         <h1 id="verdict" className={`${r.big} ${ui.num}`}>{me.score}% cooked<span aria-hidden="true">.</span></h1>
         <p className={r.roast}>“{me.roast}”</p>
         <DonenessBar score={me.score} tierName={me.tier} />
