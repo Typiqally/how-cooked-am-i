@@ -1,0 +1,7030 @@
+[
+  {
+    "chips": [
+      {
+        "emoji": "📧",
+        "label": "Drafting prospect follow-ups",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Researching a target account",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Logging calls in the CRM",
+        "exposure": 85
+      },
+      {
+        "emoji": "📈",
+        "label": "Forecasting the quarter's pipeline",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Building a tailored proposal",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧪",
+        "label": "Practicing answers to objections",
+        "exposure": 70
+      },
+      {
+        "emoji": "🎤",
+        "label": "Running a live product demo",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧠",
+        "label": "Spotting the real decision-maker",
+        "exposure": 30
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating a complex contract",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧯",
+        "label": "Unblocking a deal stuck in legal",
+        "exposure": 25
+      },
+      {
+        "emoji": "✈️",
+        "label": "Showing up for an onsite meeting",
+        "exposure": 15
+      },
+      {
+        "emoji": "✅",
+        "label": "Owning the number at quarter end",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Account executive",
+    "aliases": [
+      "AE",
+      "sales executive",
+      "enterprise AE",
+      "account exec"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧾",
+        "label": "Categorizing expenses",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔢",
+        "label": "Reconciling bank accounts",
+        "exposure": 85
+      },
+      {
+        "emoji": "📅",
+        "label": "Closing monthly books",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧮",
+        "label": "Calculating tax liability",
+        "exposure": 80
+      },
+      {
+        "emoji": "📥",
+        "label": "Chasing missing receipts",
+        "exposure": 30
+      },
+      {
+        "emoji": "📊",
+        "label": "Preparing financial statements",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spotting suspicious entries",
+        "exposure": 55
+      },
+      {
+        "emoji": "🖊️",
+        "label": "Signing audit opinions",
+        "exposure": 15
+      },
+      {
+        "emoji": "📞",
+        "label": "Explaining the tax bill",
+        "exposure": 25
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Filing compliance forms",
+        "exposure": 85
+      },
+      {
+        "emoji": "💸",
+        "label": "Finding deductible expenses",
+        "exposure": 70
+      },
+      {
+        "emoji": "⏰",
+        "label": "Surviving tax season",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Accountant",
+    "aliases": [
+      "accountancy",
+      "CPA",
+      "bookkeeper",
+      "accountants"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📝",
+        "label": "Turn a script into a beat-by-beat storyboard",
+        "exposure": 60
+      },
+      {
+        "emoji": "🕺",
+        "label": "Make a character move with believable timing",
+        "exposure": 70
+      },
+      {
+        "emoji": "🎭",
+        "label": "Shape poses that sell a feeling",
+        "exposure": 45
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Sync mouths to dialogue and fix the weird bits",
+        "exposure": 75
+      },
+      {
+        "emoji": "🦴",
+        "label": "Rig a character so elbows bend like elbows",
+        "exposure": 60
+      },
+      {
+        "emoji": "🎨",
+        "label": "Polish frames and clean up stray lines",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎥",
+        "label": "Set cameras and stage a scene",
+        "exposure": 55
+      },
+      {
+        "emoji": "🔁",
+        "label": "Revise shots after notes from the whole room",
+        "exposure": 65
+      },
+      {
+        "emoji": "📂",
+        "label": "Organize assets and keep versions straight",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧠",
+        "label": "Invent a visual gag that actually lands",
+        "exposure": 20
+      },
+      {
+        "emoji": "🤝",
+        "label": "Match the director's vision through revisions",
+        "exposure": 25
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Fix broken rigs, renders, or scene files",
+        "exposure": 45
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Animator",
+    "aliases": [
+      "2D animator",
+      "3D animator",
+      "animation artist",
+      "animators"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📐",
+        "label": "Drafting floor plans",
+        "exposure": 75
+      },
+      {
+        "emoji": "🏢",
+        "label": "Turning a brief into a building concept",
+        "exposure": 50
+      },
+      {
+        "emoji": "🧱",
+        "label": "Checking a design fits the site",
+        "exposure": 55
+      },
+      {
+        "emoji": "📄",
+        "label": "Preparing permit documents",
+        "exposure": 80
+      },
+      {
+        "emoji": "💻",
+        "label": "Making a quick 3D model",
+        "exposure": 80
+      },
+      {
+        "emoji": "📏",
+        "label": "Measuring a stubborn existing building",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Getting a client to pick a door",
+        "exposure": 15
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Balancing code, budget, and aesthetics",
+        "exposure": 30
+      },
+      {
+        "emoji": "🏗️",
+        "label": "Resolving a surprise on the job site",
+        "exposure": 10
+      },
+      {
+        "emoji": "📧",
+        "label": "Coordinating engineers and consultants",
+        "exposure": 55
+      },
+      {
+        "emoji": "✅",
+        "label": "Stamping drawings and taking responsibility",
+        "exposure": 5
+      },
+      {
+        "emoji": "🌦️",
+        "label": "Explaining why the window moved",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Architect",
+    "aliases": [
+      "building architect",
+      "licensed architect",
+      "architectural designer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📋",
+        "label": "Requesting evidence and sending follow-up lists",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔎",
+        "label": "Sampling transactions for suspicious patterns",
+        "exposure": 70
+      },
+      {
+        "emoji": "📊",
+        "label": "Analyzing data for outliers and odd trends",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Documenting control tests and findings",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Tracing numbers back to source documents",
+        "exposure": 65
+      },
+      {
+        "emoji": "🤝",
+        "label": "Interviewing staff about how work really happens",
+        "exposure": 20
+      },
+      {
+        "emoji": "🚶",
+        "label": "Walking a site to see the process firsthand",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Judging whether evidence is actually sufficient",
+        "exposure": 30
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Standing behind the audit opinion",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧯",
+        "label": "Explaining a finding nobody wanted to hear",
+        "exposure": 20
+      },
+      {
+        "emoji": "🔐",
+        "label": "Checking access controls and approval trails",
+        "exposure": 60
+      },
+      {
+        "emoji": "🗃️",
+        "label": "Chasing a missing document through six folders",
+        "exposure": 75
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Auditor",
+    "aliases": [
+      "audit professional",
+      "internal auditor",
+      "external auditor"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💵",
+        "label": "Counting cash deposits",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧾",
+        "label": "Processing check deposits",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔐",
+        "label": "Verifying customer identities",
+        "exposure": 50
+      },
+      {
+        "emoji": "💳",
+        "label": "Issuing debit cards",
+        "exposure": 80
+      },
+      {
+        "emoji": "📞",
+        "label": "Explaining account fees",
+        "exposure": 40
+      },
+      {
+        "emoji": "🪙",
+        "label": "Balancing the cash drawer",
+        "exposure": 60
+      },
+      {
+        "emoji": "🕵️",
+        "label": "Flagging suspicious activity",
+        "exposure": 50
+      },
+      {
+        "emoji": "🧍",
+        "label": "Helping confused customers",
+        "exposure": 15
+      },
+      {
+        "emoji": "📦",
+        "label": "Ordering more cash",
+        "exposure": 65
+      },
+      {
+        "emoji": "🖊️",
+        "label": "Witnessing signatures",
+        "exposure": 15
+      },
+      {
+        "emoji": "🏧",
+        "label": "Untangling ATM problems",
+        "exposure": 35
+      },
+      {
+        "emoji": "🙂",
+        "label": "Remembering regulars' names",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Bank teller",
+    "aliases": [
+      "teller",
+      "bank clerk",
+      "bank cashier",
+      "bank tellers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "☕",
+        "label": "Pulling espresso shots",
+        "exposure": 5
+      },
+      {
+        "emoji": "🥛",
+        "label": "Steaming silky milk",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧾",
+        "label": "Taking custom drink orders",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧋",
+        "label": "Building iced drinks",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧼",
+        "label": "Cleaning the espresso machine",
+        "exposure": 5
+      },
+      {
+        "emoji": "📦",
+        "label": "Restocking cups and beans",
+        "exposure": 20
+      },
+      {
+        "emoji": "💳",
+        "label": "Processing card payments",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Remembering regulars' orders",
+        "exposure": 20
+      },
+      {
+        "emoji": "🍪",
+        "label": "Warming pastries for guests",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Counting the cash drawer",
+        "exposure": 55
+      },
+      {
+        "emoji": "🚨",
+        "label": "Untangling rush-hour orders",
+        "exposure": 15
+      },
+      {
+        "emoji": "🤝",
+        "label": "Making grumpy mornings nicer",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Barista",
+    "aliases": [
+      "coffee barista",
+      "café barista",
+      "coffee shop worker"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🍸",
+        "label": "Mixing a cocktail from a half-remembered request",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧊",
+        "label": "Cracking ice and keeping the well stocked",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Learning the new cocktail list",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Closing out tabs and balancing the till",
+        "exposure": 90
+      },
+      {
+        "emoji": "📦",
+        "label": "Counting bottles before ordering",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Making small talk with someone at the bar",
+        "exposure": 5
+      },
+      {
+        "emoji": "🍋",
+        "label": "Garnishing drinks during a rush",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spotting when a guest has had enough",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎉",
+        "label": "Remembering regulars and their usuals",
+        "exposure": 10
+      },
+      {
+        "emoji": "📊",
+        "label": "Checking which drinks are selling",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧼",
+        "label": "Cleaning sticky counters after last call",
+        "exposure": 5
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Refusing service when it matters",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Bartender",
+    "aliases": [
+      "bar staff",
+      "mixologist",
+      "bar tender",
+      "cocktail bartender"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🗣️",
+        "label": "Interviewing busy stakeholders",
+        "exposure": 20
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing acceptance criteria",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Mapping the process maze",
+        "exposure": 55
+      },
+      {
+        "emoji": "📋",
+        "label": "Gathering requirements again",
+        "exposure": 35
+      },
+      {
+        "emoji": "📊",
+        "label": "Making status dashboards",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔍",
+        "label": "Finding gaps in workflows",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧩",
+        "label": "Turning needs into tickets",
+        "exposure": 65
+      },
+      {
+        "emoji": "📨",
+        "label": "Chasing sign-off emails",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧪",
+        "label": "Checking if changes work",
+        "exposure": 45
+      },
+      {
+        "emoji": "🤝",
+        "label": "Untangling team disagreements",
+        "exposure": 15
+      },
+      {
+        "emoji": "📑",
+        "label": "Documenting the current chaos",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎤",
+        "label": "Presenting findings to leaders",
+        "exposure": 35
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Business analyst",
+    "aliases": [
+      "BA",
+      "Business systems analyst",
+      "Process analyst",
+      "Requirements analyst"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📞",
+        "label": "Answering common account questions",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔐",
+        "label": "Walking through a password reset",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Typing call notes into a system",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔀",
+        "label": "Routing callers to the right team",
+        "exposure": 85
+      },
+      {
+        "emoji": "💳",
+        "label": "Explaining a routine billing charge",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎧",
+        "label": "Reading the approved call script",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Understanding a rushed or muffled caller",
+        "exposure": 35
+      },
+      {
+        "emoji": "😡",
+        "label": "De-escalating an angry person",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧠",
+        "label": "Handling a request the script missed",
+        "exposure": 35
+      },
+      {
+        "emoji": "🛑",
+        "label": "Verifying identity before account changes",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧑‍🦽",
+        "label": "Helping someone who needs extra patience",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Taking responsibility for a wrong transfer",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Call center agent",
+    "aliases": [
+      "contact center agent",
+      "phone support agent",
+      "call centre agent",
+      "telephone operator"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📐",
+        "label": "Measuring a wonky corner",
+        "exposure": 5
+      },
+      {
+        "emoji": "🪚",
+        "label": "Cutting lumber to fit on site",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Turning plans into a materials list",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Writing a bid for a small job",
+        "exposure": 75
+      },
+      {
+        "emoji": "📧",
+        "label": "Sending a project update",
+        "exposure": 90
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Planning the day's work sequence",
+        "exposure": 55
+      },
+      {
+        "emoji": "🪵",
+        "label": "Framing a wall that is somehow not square",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚪",
+        "label": "Hanging a door so it actually closes",
+        "exposure": 10
+      },
+      {
+        "emoji": "🪛",
+        "label": "Installing cabinets and trim",
+        "exposure": 5
+      },
+      {
+        "emoji": "📚",
+        "label": "Checking a code or manufacturer spec",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Sorting out a change with the client",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Checking that a structure is sound",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Carpenter",
+    "aliases": [
+      "carpentry worker",
+      "finish carpenter",
+      "rough carpenter",
+      "woodworker"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🛒",
+        "label": "Scanning a cart of groceries",
+        "exposure": 90
+      },
+      {
+        "emoji": "💳",
+        "label": "Taking card payments",
+        "exposure": 90
+      },
+      {
+        "emoji": "💵",
+        "label": "Making change correctly",
+        "exposure": 80
+      },
+      {
+        "emoji": "🏷️",
+        "label": "Checking coupons and discounts",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Handling returns and receipts",
+        "exposure": 65
+      },
+      {
+        "emoji": "📦",
+        "label": "Bagging fragile groceries",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Answering aisle questions",
+        "exposure": 15
+      },
+      {
+        "emoji": "🔐",
+        "label": "Balancing the cash drawer",
+        "exposure": 55
+      },
+      {
+        "emoji": "🚨",
+        "label": "Calling a manager for overrides",
+        "exposure": 35
+      },
+      {
+        "emoji": "🛍️",
+        "label": "Untangling loyalty accounts",
+        "exposure": 70
+      },
+      {
+        "emoji": "🤝",
+        "label": "Helping a rushed customer",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧹",
+        "label": "Clearing the checkout lane",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Cashier",
+    "aliases": [
+      "checkout clerk",
+      "till operator",
+      "sales cashier"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔪",
+        "label": "Chopping mountains of onions",
+        "exposure": 0
+      },
+      {
+        "emoji": "🍳",
+        "label": "Cooking dishes to order",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧾",
+        "label": "Planning daily menus",
+        "exposure": 55
+      },
+      {
+        "emoji": "📦",
+        "label": "Ordering kitchen supplies",
+        "exposure": 65
+      },
+      {
+        "emoji": "🌡️",
+        "label": "Checking food temperatures",
+        "exposure": 30
+      },
+      {
+        "emoji": "👃",
+        "label": "Tasting and fixing sauces",
+        "exposure": 0
+      },
+      {
+        "emoji": "🧼",
+        "label": "Keeping stations spotless",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧮",
+        "label": "Calculating food costs",
+        "exposure": 70
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing prep lists",
+        "exposure": 75
+      },
+      {
+        "emoji": "🤝",
+        "label": "Coaching the kitchen crew",
+        "exposure": 10
+      },
+      {
+        "emoji": "🚨",
+        "label": "Salvaging a dinner rush",
+        "exposure": 5
+      },
+      {
+        "emoji": "🍽️",
+        "label": "Plating fussy dishes",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Chef",
+    "aliases": [
+      "cook",
+      "head chef",
+      "kitchen chef"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📄",
+        "label": "Processing permit applications",
+        "exposure": 85
+      },
+      {
+        "emoji": "📧",
+        "label": "Replying to routine inquiries",
+        "exposure": 90
+      },
+      {
+        "emoji": "📊",
+        "label": "Updating spreadsheets",
+        "exposure": 90
+      },
+      {
+        "emoji": "📝",
+        "label": "Drafting policy briefings",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking forms for missing boxes",
+        "exposure": 80
+      },
+      {
+        "emoji": "📚",
+        "label": "Looking up regulations",
+        "exposure": 85
+      },
+      {
+        "emoji": "📞",
+        "label": "Helping a confused caller",
+        "exposure": 25
+      },
+      {
+        "emoji": "🤝",
+        "label": "Coordinating across departments",
+        "exposure": 35
+      },
+      {
+        "emoji": "🏢",
+        "label": "Inspecting a public building",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Making an accountable case decision",
+        "exposure": 25
+      },
+      {
+        "emoji": "📋",
+        "label": "Taking meeting minutes",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧑‍💻",
+        "label": "Explaining the new form again",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Civil servant",
+    "aliases": [
+      "public servant",
+      "government worker",
+      "bureaucrat",
+      "civil service officer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧹",
+        "label": "Sweep floors around everyone's crumbs",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧽",
+        "label": "Scrub sinks and grimy surfaces",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧴",
+        "label": "Restock soap and paper towels",
+        "exposure": 20
+      },
+      {
+        "emoji": "🗑️",
+        "label": "Empty bins before they become science projects",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧼",
+        "label": "Clean bathrooms and dodge awkward timing",
+        "exposure": 0
+      },
+      {
+        "emoji": "🪟",
+        "label": "Wipe fingerprints off glass",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧹",
+        "label": "Vacuum rugs and move chairs",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Follow a room-by-room checklist",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧴",
+        "label": "Mix the right cleaner for each mess",
+        "exposure": 30
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spot spills and hazards before someone slips",
+        "exposure": 10
+      },
+      {
+        "emoji": "📦",
+        "label": "Keep track of cleaning supplies",
+        "exposure": 55
+      },
+      {
+        "emoji": "🤝",
+        "label": "Work around people without interrupting them",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Cleaner",
+    "aliases": [
+      "janitor",
+      "housekeeper",
+      "cleaning staff",
+      "custodian"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📣",
+        "label": "Scheduling social posts",
+        "exposure": 90
+      },
+      {
+        "emoji": "✍️",
+        "label": "Drafting community updates",
+        "exposure": 80
+      },
+      {
+        "emoji": "💬",
+        "label": "Replying to everyday questions",
+        "exposure": 70
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Removing spam and obvious abuse",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧯",
+        "label": "De-escalating an angry thread",
+        "exposure": 25
+      },
+      {
+        "emoji": "📊",
+        "label": "Summarizing sentiment and trends",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎉",
+        "label": "Welcoming new members",
+        "exposure": 35
+      },
+      {
+        "emoji": "🗓️",
+        "label": "Planning community events",
+        "exposure": 55
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spotting a rumor before it spreads",
+        "exposure": 30
+      },
+      {
+        "emoji": "🤝",
+        "label": "Getting members to trust the team",
+        "exposure": 15
+      },
+      {
+        "emoji": "📨",
+        "label": "Routing feedback to the right people",
+        "exposure": 65
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling a public crisis",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Community manager",
+    "aliases": [
+      "community lead",
+      "online community manager",
+      "CM",
+      "community coordinator"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧱",
+        "label": "Moving materials where the crane can't reach",
+        "exposure": 5
+      },
+      {
+        "emoji": "📏",
+        "label": "Checking measurements against the plan",
+        "exposure": 35
+      },
+      {
+        "emoji": "🦺",
+        "label": "Setting up barriers and signs",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧹",
+        "label": "Cleaning up the site before someone trips",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Logging daily progress",
+        "exposure": 80
+      },
+      {
+        "emoji": "📸",
+        "label": "Taking photos for the site report",
+        "exposure": 75
+      },
+      {
+        "emoji": "📦",
+        "label": "Counting and ordering supplies",
+        "exposure": 80
+      },
+      {
+        "emoji": "🪜",
+        "label": "Setting up a ladder safely on uneven ground",
+        "exposure": 5
+      },
+      {
+        "emoji": "🔨",
+        "label": "Helping frame or pour a section",
+        "exposure": 5
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Checking which crew goes where next",
+        "exposure": 50
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Coordinating with the crew over the noise",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Spotting a hazard before it becomes a story",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Construction worker",
+    "aliases": [
+      "construction laborer",
+      "construction labor",
+      "site worker",
+      "builder"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💡",
+        "label": "Dreaming up video concepts",
+        "exposure": 45
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing a rough script",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎥",
+        "label": "Filming yourself in public",
+        "exposure": 15
+      },
+      {
+        "emoji": "✂️",
+        "label": "Cutting clips into reels",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Recording a clean voiceover",
+        "exposure": 45
+      },
+      {
+        "emoji": "🖼️",
+        "label": "Making thumbnail options",
+        "exposure": 90
+      },
+      {
+        "emoji": "📅",
+        "label": "Planning a posting schedule",
+        "exposure": 85
+      },
+      {
+        "emoji": "💬",
+        "label": "Answering follower questions",
+        "exposure": 35
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking facts before posting",
+        "exposure": 55
+      },
+      {
+        "emoji": "📊",
+        "label": "Seeing what actually performed",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Pitching brands for deals",
+        "exposure": 20
+      },
+      {
+        "emoji": "😬",
+        "label": "Posting through a flop",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Content creator",
+    "aliases": [
+      "Digital creator",
+      "Video creator",
+      "Online creator",
+      "Content producer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "✍️",
+        "label": "Writing punchy ad headlines",
+        "exposure": 95
+      },
+      {
+        "emoji": "📧",
+        "label": "Drafting welcome emails",
+        "exposure": 95
+      },
+      {
+        "emoji": "🛍️",
+        "label": "Naming a new product",
+        "exposure": 60
+      },
+      {
+        "emoji": "🔎",
+        "label": "Researching customer language",
+        "exposure": 50
+      },
+      {
+        "emoji": "🧠",
+        "label": "Finding a fresh angle",
+        "exposure": 50
+      },
+      {
+        "emoji": "📝",
+        "label": "Rewriting a clunky brief",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎯",
+        "label": "Matching brand voice",
+        "exposure": 65
+      },
+      {
+        "emoji": "🛒",
+        "label": "Writing product page copy",
+        "exposure": 95
+      },
+      {
+        "emoji": "🤝",
+        "label": "Getting legal to approve",
+        "exposure": 15
+      },
+      {
+        "emoji": "🔁",
+        "label": "Making twelve tiny variations",
+        "exposure": 95
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Pitching copy to a client",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧹",
+        "label": "Catching awkward phrasing",
+        "exposure": 80
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Copywriter",
+    "aliases": [
+      "Marketing writer",
+      "Ad copywriter",
+      "Brand copywriter",
+      "Copy writer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📝",
+        "label": "Summarizing customer calls",
+        "exposure": 90
+      },
+      {
+        "emoji": "📊",
+        "label": "Spotting accounts with falling usage",
+        "exposure": 80
+      },
+      {
+        "emoji": "📧",
+        "label": "Drafting check-in emails",
+        "exposure": 90
+      },
+      {
+        "emoji": "📚",
+        "label": "Making a customer training guide",
+        "exposure": 75
+      },
+      {
+        "emoji": "📈",
+        "label": "Preparing a renewal health report",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧭",
+        "label": "Building a success plan",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎓",
+        "label": "Teaching a team to use the product",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧠",
+        "label": "Figuring out what the customer really needs",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧯",
+        "label": "De-escalating an unhappy account",
+        "exposure": 25
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating a renewal",
+        "exposure": 25
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling before a customer quietly churns",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Owning the relationship when things break",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Customer success manager",
+    "aliases": [
+      "CSM",
+      "client success manager",
+      "customer success lead",
+      "client success lead"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💬",
+        "label": "Answering routine FAQs",
+        "exposure": 95
+      },
+      {
+        "emoji": "🔎",
+        "label": "Searching the help center for answers",
+        "exposure": 90
+      },
+      {
+        "emoji": "📝",
+        "label": "Summarizing a long support thread",
+        "exposure": 90
+      },
+      {
+        "emoji": "📨",
+        "label": "Drafting a polite reply",
+        "exposure": 90
+      },
+      {
+        "emoji": "🏷️",
+        "label": "Tagging and routing tickets",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔁",
+        "label": "Walking someone through a password reset",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧩",
+        "label": "Troubleshooting a weird edge case",
+        "exposure": 60
+      },
+      {
+        "emoji": "😤",
+        "label": "Calming down a furious customer",
+        "exposure": 30
+      },
+      {
+        "emoji": "🪄",
+        "label": "Explaining a confusing product simply",
+        "exposure": 45
+      },
+      {
+        "emoji": "🚨",
+        "label": "Escalating a safety or billing issue",
+        "exposure": 35
+      },
+      {
+        "emoji": "☎️",
+        "label": "Handling a call that needs a human",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Owning the answer when the bot is wrong",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Customer support agent",
+    "aliases": [
+      "support agent",
+      "customer service representative",
+      "support specialist",
+      "help desk agent"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📊",
+        "label": "Cleaning messy spreadsheets",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔎",
+        "label": "Finding weird outliers",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧮",
+        "label": "Writing SQL queries",
+        "exposure": 85
+      },
+      {
+        "emoji": "📈",
+        "label": "Building dashboard charts",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Explaining what numbers mean",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧹",
+        "label": "Fixing broken data pipelines",
+        "exposure": 60
+      },
+      {
+        "emoji": "🎯",
+        "label": "Defining success metrics",
+        "exposure": 40
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Chasing teams for context",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧪",
+        "label": "Checking experiment results",
+        "exposure": 65
+      },
+      {
+        "emoji": "📋",
+        "label": "Making weekly reports",
+        "exposure": 90
+      },
+      {
+        "emoji": "🤔",
+        "label": "Spotting misleading charts",
+        "exposure": 35
+      },
+      {
+        "emoji": "🙋",
+        "label": "Answering surprise questions",
+        "exposure": 25
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Data analyst",
+    "aliases": [
+      "Data analytics analyst",
+      "BI analyst",
+      "Data reporting analyst"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "⌨️",
+        "label": "Typing details into forms",
+        "exposure": 95
+      },
+      {
+        "emoji": "📄",
+        "label": "Copying numbers from documents",
+        "exposure": 95
+      },
+      {
+        "emoji": "🔎",
+        "label": "Checking fields for typos",
+        "exposure": 85
+      },
+      {
+        "emoji": "📊",
+        "label": "Updating spreadsheets",
+        "exposure": 90
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Sorting digital records",
+        "exposure": 85
+      },
+      {
+        "emoji": "📨",
+        "label": "Opening and routing incoming forms",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔁",
+        "label": "Matching duplicate records",
+        "exposure": 90
+      },
+      {
+        "emoji": "☎️",
+        "label": "Calling about a missing detail",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧾",
+        "label": "Handling a smudged receipt",
+        "exposure": 35
+      },
+      {
+        "emoji": "🔐",
+        "label": "Keeping private data confidential",
+        "exposure": 15
+      },
+      {
+        "emoji": "📦",
+        "label": "Sorting paper files by hand",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Catching a suspicious mismatch",
+        "exposure": 35
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Data entry clerk",
+    "aliases": [
+      "data entry operator",
+      "data processing clerk",
+      "data capture clerk",
+      "data entry specialist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📊",
+        "label": "Cleaning mystery CSVs",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧪",
+        "label": "Trying five models, keeping one",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧹",
+        "label": "Chasing missing values",
+        "exposure": 85
+      },
+      {
+        "emoji": "📈",
+        "label": "Building dashboards for a question nobody asked",
+        "exposure": 80
+      },
+      {
+        "emoji": "📝",
+        "label": "Explaining why correlation isn't causation",
+        "exposure": 50
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Translating model output for executives",
+        "exposure": 40
+      },
+      {
+        "emoji": "🧩",
+        "label": "Defining what success means",
+        "exposure": 35
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking whether the data is lying",
+        "exposure": 45
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Reviewing bias and model risk",
+        "exposure": 35
+      },
+      {
+        "emoji": "🤝",
+        "label": "Getting teams to use the model",
+        "exposure": 25
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Deploying and monitoring models",
+        "exposure": 65
+      },
+      {
+        "emoji": "🤖",
+        "label": "Prompting AI and checking its analysis",
+        "exposure": 95
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Data scientist",
+    "aliases": [
+      "Data Sci",
+      "Data Science Scientist",
+      "Data scientists"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📦",
+        "label": "Sorting parcels by route",
+        "exposure": 35
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Finding the right doorstep",
+        "exposure": 40
+      },
+      {
+        "emoji": "🚗",
+        "label": "Driving stop to stop",
+        "exposure": 15
+      },
+      {
+        "emoji": "📸",
+        "label": "Snapping proof of delivery",
+        "exposure": 85
+      },
+      {
+        "emoji": "📲",
+        "label": "Scanning barcodes",
+        "exposure": 90
+      },
+      {
+        "emoji": "🚪",
+        "label": "Dodging locked entryways",
+        "exposure": 10
+      },
+      {
+        "emoji": "📝",
+        "label": "Logging delivery exceptions",
+        "exposure": 75
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling about missing addresses",
+        "exposure": 55
+      },
+      {
+        "emoji": "📦",
+        "label": "Lifting awkward boxes",
+        "exposure": 5
+      },
+      {
+        "emoji": "⏱️",
+        "label": "Juggling delivery windows",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧾",
+        "label": "Collecting signatures",
+        "exposure": 35
+      },
+      {
+        "emoji": "🐕",
+        "label": "Negotiating with porch dogs",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Delivery driver",
+    "aliases": [
+      "Delivery courier",
+      "Parcel driver",
+      "Package delivery driver",
+      "Delivery drivers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🦷",
+        "label": "Checking teeth for decay",
+        "exposure": 15
+      },
+      {
+        "emoji": "🩻",
+        "label": "Reading dental X-rays",
+        "exposure": 55
+      },
+      {
+        "emoji": "🪥",
+        "label": "Cleaning stubborn plaque",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Filling cavities by hand",
+        "exposure": 5
+      },
+      {
+        "emoji": "💉",
+        "label": "Numbing a sore tooth",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing treatment plans",
+        "exposure": 55
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining flossing again",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧾",
+        "label": "Billing insurance claims",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔩",
+        "label": "Fitting crowns and bridges",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Managing treatment risks",
+        "exposure": 20
+      },
+      {
+        "emoji": "📅",
+        "label": "Scheduling follow-up visits",
+        "exposure": 75
+      },
+      {
+        "emoji": "🤝",
+        "label": "Calming nervous patients",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Dentist",
+    "aliases": [
+      "DDS",
+      "DMD",
+      "dental surgeon"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🎧",
+        "label": "Pick the next track for this exact room",
+        "exposure": 20
+      },
+      {
+        "emoji": "🎚️",
+        "label": "Beat-match and blend tracks smoothly",
+        "exposure": 55
+      },
+      {
+        "emoji": "🔊",
+        "label": "Set levels before the speakers get angry",
+        "exposure": 15
+      },
+      {
+        "emoji": "🎤",
+        "label": "Work the mic without making it weird",
+        "exposure": 10
+      },
+      {
+        "emoji": "📂",
+        "label": "Tag tracks and build crates for the gig",
+        "exposure": 75
+      },
+      {
+        "emoji": "🕺",
+        "label": "Read the dance floor and rescue a flat patch",
+        "exposure": 10
+      },
+      {
+        "emoji": "🎛️",
+        "label": "Prep cue points and transitions",
+        "exposure": 70
+      },
+      {
+        "emoji": "📅",
+        "label": "Coordinate timings and requests with a venue",
+        "exposure": 70
+      },
+      {
+        "emoji": "🔌",
+        "label": "Connect gear and troubleshoot a mystery cable",
+        "exposure": 5
+      },
+      {
+        "emoji": "📣",
+        "label": "Promote sets and post clips",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Handle playlists and special requests",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧠",
+        "label": "Keep the night flowing when plans change",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "DJ",
+    "aliases": [
+      "disc jockey",
+      "club DJ",
+      "mobile DJ",
+      "deejay"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔎",
+        "label": "Fixing typos and grammar",
+        "exposure": 95
+      },
+      {
+        "emoji": "🧹",
+        "label": "Trimming wordy sentences",
+        "exposure": 90
+      },
+      {
+        "emoji": "📚",
+        "label": "Checking style guide rules",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Fact-checking names and dates",
+        "exposure": 70
+      },
+      {
+        "emoji": "📰",
+        "label": "Writing headlines and captions",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧩",
+        "label": "Restructuring a messy draft",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Keeping an author's voice intact",
+        "exposure": 50
+      },
+      {
+        "emoji": "🤝",
+        "label": "Giving delicate feedback",
+        "exposure": 35
+      },
+      {
+        "emoji": "📅",
+        "label": "Juggling deadlines and revisions",
+        "exposure": 45
+      },
+      {
+        "emoji": "🛑",
+        "label": "Catching risky or libelous claims",
+        "exposure": 40
+      },
+      {
+        "emoji": "🖋️",
+        "label": "Getting final sign-off",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧑‍💻",
+        "label": "Chasing a missing author bio",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Editor",
+    "aliases": [
+      "copy editor",
+      "content editor",
+      "manuscript editor",
+      "proofreader"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔌",
+        "label": "Tracing a circuit that keeps tripping",
+        "exposure": 5
+      },
+      {
+        "emoji": "🪛",
+        "label": "Wiring an outlet in a cramped corner",
+        "exposure": 0
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing up a job estimate",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧰",
+        "label": "Finding the right breaker in a full panel",
+        "exposure": 10
+      },
+      {
+        "emoji": "📐",
+        "label": "Reading electrical plans",
+        "exposure": 45
+      },
+      {
+        "emoji": "⚡",
+        "label": "Diagnosing a mystery power loss",
+        "exposure": 20
+      },
+      {
+        "emoji": "🏠",
+        "label": "Explaining the repair to a homeowner",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧾",
+        "label": "Ordering parts and tracking receipts",
+        "exposure": 80
+      },
+      {
+        "emoji": "🦺",
+        "label": "Keeping a job site safe",
+        "exposure": 5
+      },
+      {
+        "emoji": "🔍",
+        "label": "Testing a circuit before calling it done",
+        "exposure": 20
+      },
+      {
+        "emoji": "📞",
+        "label": "Scheduling the next service call",
+        "exposure": 85
+      },
+      {
+        "emoji": "✅",
+        "label": "Signing off that the work meets code",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Electrician",
+    "aliases": [
+      "electrical contractor",
+      "wireman",
+      "electrical technician"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💡",
+        "label": "Coming up with a theme",
+        "exposure": 45
+      },
+      {
+        "emoji": "📋",
+        "label": "Building a run-of-show",
+        "exposure": 75
+      },
+      {
+        "emoji": "📨",
+        "label": "Sending invites and reminders",
+        "exposure": 90
+      },
+      {
+        "emoji": "🪑",
+        "label": "Figuring out room layouts",
+        "exposure": 45
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating with vendors",
+        "exposure": 25
+      },
+      {
+        "emoji": "🍽️",
+        "label": "Managing dietary requests",
+        "exposure": 45
+      },
+      {
+        "emoji": "💸",
+        "label": "Tracking the event budget",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎤",
+        "label": "Briefing speakers and hosts",
+        "exposure": 20
+      },
+      {
+        "emoji": "📍",
+        "label": "Checking the venue in person",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧯",
+        "label": "Fixing a last-minute disaster",
+        "exposure": 10
+      },
+      {
+        "emoji": "📸",
+        "label": "Collecting feedback after the event",
+        "exposure": 75
+      },
+      {
+        "emoji": "🚦",
+        "label": "Keeping the schedule moving live",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Event planner",
+    "aliases": [
+      "event coordinator",
+      "meeting planner",
+      "special events planner",
+      "event organizer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📅",
+        "label": "Finding a meeting slot across calendars",
+        "exposure": 90
+      },
+      {
+        "emoji": "✉️",
+        "label": "Drafting routine executive replies",
+        "exposure": 90
+      },
+      {
+        "emoji": "📝",
+        "label": "Turning meeting notes into action items",
+        "exposure": 90
+      },
+      {
+        "emoji": "✈️",
+        "label": "Comparing flight and hotel options",
+        "exposure": 85
+      },
+      {
+        "emoji": "📊",
+        "label": "Formatting a spreadsheet for a meeting",
+        "exposure": 80
+      },
+      {
+        "emoji": "📂",
+        "label": "Finding the right file before the boss asks",
+        "exposure": 75
+      },
+      {
+        "emoji": "🚪",
+        "label": "Managing who gets time on the calendar",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧠",
+        "label": "Knowing which interruption can wait",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧯",
+        "label": "Rescheduling when plans combust",
+        "exposure": 30
+      },
+      {
+        "emoji": "🤫",
+        "label": "Handling sensitive information discreetly",
+        "exposure": 20
+      },
+      {
+        "emoji": "🤝",
+        "label": "Making a guest feel welcome in person",
+        "exposure": 15
+      },
+      {
+        "emoji": "✅",
+        "label": "Being trusted with the executive's day",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Executive assistant",
+    "aliases": [
+      "EA",
+      "personal assistant",
+      "executive secretary",
+      "administrative assistant"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🌱",
+        "label": "Checking whether the soil is ready to plant",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚜",
+        "label": "Driving a tractor across a muddy field",
+        "exposure": 15
+      },
+      {
+        "emoji": "📡",
+        "label": "Reviewing crop and weather data",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧾",
+        "label": "Keeping records for inputs and yields",
+        "exposure": 85
+      },
+      {
+        "emoji": "🛒",
+        "label": "Ordering seed, feed, and supplies",
+        "exposure": 80
+      },
+      {
+        "emoji": "🌦️",
+        "label": "Deciding whether rain is worth waiting for",
+        "exposure": 20
+      },
+      {
+        "emoji": "🐄",
+        "label": "Checking an animal that seems off",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔧",
+        "label": "Fixing a machine that broke during harvest",
+        "exposure": 5
+      },
+      {
+        "emoji": "🌿",
+        "label": "Spotting pests or disease in a crop",
+        "exposure": 25
+      },
+      {
+        "emoji": "📦",
+        "label": "Sorting and packing produce",
+        "exposure": 15
+      },
+      {
+        "emoji": "📞",
+        "label": "Negotiating with a buyer or supplier",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Choosing when to harvest before the weather turns",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Farmer",
+    "aliases": [
+      "agricultural worker",
+      "farm operator",
+      "grower",
+      "rancher"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📈",
+        "label": "Updating forecast models",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧮",
+        "label": "Building spreadsheet models",
+        "exposure": 85
+      },
+      {
+        "emoji": "📰",
+        "label": "Summarizing market news",
+        "exposure": 90
+      },
+      {
+        "emoji": "📊",
+        "label": "Explaining budget variances",
+        "exposure": 65
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking source data",
+        "exposure": 55
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Chasing budget owners",
+        "exposure": 20
+      },
+      {
+        "emoji": "💹",
+        "label": "Running valuation scenarios",
+        "exposure": 75
+      },
+      {
+        "emoji": "📑",
+        "label": "Drafting earnings commentary",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎯",
+        "label": "Recommending where to invest",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧹",
+        "label": "Cleaning ugly spreadsheets",
+        "exposure": 70
+      },
+      {
+        "emoji": "🤝",
+        "label": "Defending the forecast",
+        "exposure": 20
+      },
+      {
+        "emoji": "⏳",
+        "label": "Refreshing slides at midnight",
+        "exposure": 65
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Financial analyst",
+    "aliases": [
+      "finance analyst",
+      "FP&A analyst",
+      "financial analysts"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🚒",
+        "label": "Driving the engine through traffic",
+        "exposure": 0
+      },
+      {
+        "emoji": "🔥",
+        "label": "Reading a fire's behavior",
+        "exposure": 5
+      },
+      {
+        "emoji": "🪓",
+        "label": "Forcing entry through doors",
+        "exposure": 0
+      },
+      {
+        "emoji": "🧯",
+        "label": "Operating hoses and equipment",
+        "exposure": 0
+      },
+      {
+        "emoji": "🫁",
+        "label": "Checking victims' breathing",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛟",
+        "label": "Rescuing people from danger",
+        "exposure": 0
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing incident reports",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Studying building floor plans",
+        "exposure": 45
+      },
+      {
+        "emoji": "🧼",
+        "label": "Cleaning gear after calls",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔧",
+        "label": "Inspecting tools and hoses",
+        "exposure": 15
+      },
+      {
+        "emoji": "📞",
+        "label": "Giving fire safety advice",
+        "exposure": 35
+      },
+      {
+        "emoji": "🚨",
+        "label": "Deciding where crews deploy",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Firefighter",
+    "aliases": [
+      "Fire fighter",
+      "Firefighters",
+      "Fire crew",
+      "Fire department firefighter"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🛟",
+        "label": "Demonstrating safety procedures",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧳",
+        "label": "Taming overhead-bin luggage",
+        "exposure": 0
+      },
+      {
+        "emoji": "🥤",
+        "label": "Serving drinks at altitude",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎫",
+        "label": "Checking boarding passes",
+        "exposure": 90
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Announcing cabin updates",
+        "exposure": 60
+      },
+      {
+        "emoji": "🧍",
+        "label": "Managing aisle traffic",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚨",
+        "label": "Responding to medical emergencies",
+        "exposure": 0
+      },
+      {
+        "emoji": "🍽️",
+        "label": "Tracking special meal requests",
+        "exposure": 70
+      },
+      {
+        "emoji": "😬",
+        "label": "Calming nervous flyers",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧼",
+        "label": "Resetting the cabin",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing safety reports",
+        "exposure": 75
+      },
+      {
+        "emoji": "👶",
+        "label": "Helping families get settled",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Flight attendant",
+    "aliases": [
+      "Cabin crew",
+      "Air hostess",
+      "Steward",
+      "Stewardess"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🎮",
+        "label": "Repeating the same level 40 times",
+        "exposure": 35
+      },
+      {
+        "emoji": "🐛",
+        "label": "Reporting a clipping bug",
+        "exposure": 80
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing steps to reproduce a crash",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤖",
+        "label": "Running automated test suites",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧪",
+        "label": "Checking a new build",
+        "exposure": 70
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Trying to break the tutorial",
+        "exposure": 45
+      },
+      {
+        "emoji": "👂",
+        "label": "Checking dialogue sounds right",
+        "exposure": 30
+      },
+      {
+        "emoji": "📸",
+        "label": "Capturing bug screenshots",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧩",
+        "label": "Finding a weird edge case",
+        "exposure": 50
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining why the boss feels unfair",
+        "exposure": 15
+      },
+      {
+        "emoji": "🎛️",
+        "label": "Testing on an old controller",
+        "exposure": 20
+      },
+      {
+        "emoji": "📋",
+        "label": "Updating the bug tracker",
+        "exposure": 90
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Game tester",
+    "aliases": [
+      "QA game tester",
+      "video game tester",
+      "game QA tester",
+      "quality assurance tester"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🌾",
+        "label": "Scattering feed before the honking starts",
+        "exposure": 10
+      },
+      {
+        "emoji": "🥚",
+        "label": "Collecting eggs from the nest",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧹",
+        "label": "Cleaning the goose shed",
+        "exposure": 5
+      },
+      {
+        "emoji": "🩺",
+        "label": "Checking birds for signs of illness",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚜",
+        "label": "Repairing a muddy fence line",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Logging feed and egg counts",
+        "exposure": 85
+      },
+      {
+        "emoji": "🛒",
+        "label": "Ordering feed and bedding",
+        "exposure": 85
+      },
+      {
+        "emoji": "🪶",
+        "label": "Sorting feathers for sale",
+        "exposure": 20
+      },
+      {
+        "emoji": "🌧️",
+        "label": "Moving the flock before a storm",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧺",
+        "label": "Packing eggs for delivery",
+        "exposure": 20
+      },
+      {
+        "emoji": "🪿",
+        "label": "Separating two extremely opinionated geese",
+        "exposure": 0
+      },
+      {
+        "emoji": "💰",
+        "label": "Tracking farm expenses",
+        "exposure": 90
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Goose farmer",
+    "aliases": [
+      "goose rancher",
+      "goose keeper",
+      "waterfowl farmer",
+      "goose breeder"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧪",
+        "label": "Testing landing page headlines",
+        "exposure": 80
+      },
+      {
+        "emoji": "📊",
+        "label": "Reading funnel drop-offs",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎯",
+        "label": "Picking an audience segment",
+        "exposure": 65
+      },
+      {
+        "emoji": "📣",
+        "label": "Launching paid campaigns",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧮",
+        "label": "Calculating customer payback",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧲",
+        "label": "Building referral loops",
+        "exposure": 50
+      },
+      {
+        "emoji": "✍️",
+        "label": "Writing lifecycle emails",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔧",
+        "label": "Fixing tracking pixels",
+        "exposure": 50
+      },
+      {
+        "emoji": "🤝",
+        "label": "Pitching experiments to product",
+        "exposure": 20
+      },
+      {
+        "emoji": "📉",
+        "label": "Explaining the week's dip",
+        "exposure": 45
+      },
+      {
+        "emoji": "🕵️",
+        "label": "Finding a sneaky growth lever",
+        "exposure": 35
+      },
+      {
+        "emoji": "🔁",
+        "label": "Pausing ads that flop",
+        "exposure": 30
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Growth marketer",
+    "aliases": [
+      "Growth marketing manager",
+      "Growth lead",
+      "Growth hacker",
+      "Performance marketer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💬",
+        "label": "Figure out what “just a trim” means",
+        "exposure": 10
+      },
+      {
+        "emoji": "✂️",
+        "label": "Cut hair to suit the person in the chair",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎨",
+        "label": "Mix color and apply it evenly",
+        "exposure": 10
+      },
+      {
+        "emoji": "🪞",
+        "label": "Check the shape from every angle",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧴",
+        "label": "Wash, condition, and detangle hair",
+        "exposure": 5
+      },
+      {
+        "emoji": "💨",
+        "label": "Blow-dry while steering a round brush",
+        "exposure": 5
+      },
+      {
+        "emoji": "📅",
+        "label": "Book appointments and manage the day's chaos",
+        "exposure": 75
+      },
+      {
+        "emoji": "📱",
+        "label": "Post fresh styles to social media",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Ring up services and products",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧼",
+        "label": "Sanitize tools between clients",
+        "exposure": 10
+      },
+      {
+        "emoji": "🛍️",
+        "label": "Recommend products without sounding like a shelf",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧠",
+        "label": "Fix a color surprise with the client watching",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Hairdresser",
+    "aliases": [
+      "hairstylist",
+      "stylist",
+      "barber",
+      "hair stylist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📄",
+        "label": "Drafting policy updates",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Keeping employee records tidy",
+        "exposure": 85
+      },
+      {
+        "emoji": "📊",
+        "label": "Summarizing headcount and turnover",
+        "exposure": 80
+      },
+      {
+        "emoji": "📨",
+        "label": "Answering routine benefits questions",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Preparing performance review forms",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎓",
+        "label": "Building manager training materials",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧯",
+        "label": "Mediating a workplace conflict",
+        "exposure": 25
+      },
+      {
+        "emoji": "🫶",
+        "label": "Supporting an employee in crisis",
+        "exposure": 15
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Handling a sensitive investigation",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧠",
+        "label": "Advising a manager on a hard people call",
+        "exposure": 25
+      },
+      {
+        "emoji": "🔒",
+        "label": "Protecting confidential employee details",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Taking accountability for a termination",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "HR manager",
+    "aliases": [
+      "human resources manager",
+      "people manager",
+      "HR lead",
+      "people operations manager"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💡",
+        "label": "Brainstorming viral hooks",
+        "exposure": 80
+      },
+      {
+        "emoji": "✍️",
+        "label": "Writing captions that slap",
+        "exposure": 90
+      },
+      {
+        "emoji": "🎬",
+        "label": "Editing short-form videos",
+        "exposure": 85
+      },
+      {
+        "emoji": "📸",
+        "label": "Posing for sponsored shots",
+        "exposure": 10
+      },
+      {
+        "emoji": "📊",
+        "label": "Checking engagement numbers",
+        "exposure": 95
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating brand deals",
+        "exposure": 45
+      },
+      {
+        "emoji": "📅",
+        "label": "Planning a posting calendar",
+        "exposure": 90
+      },
+      {
+        "emoji": "💬",
+        "label": "Replying to spicy comments",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎤",
+        "label": "Filming unscripted takes",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧾",
+        "label": "Sending invoices to brands",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Checking product claims",
+        "exposure": 35
+      },
+      {
+        "emoji": "🫠",
+        "label": "Staying relevant this week",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Influencer",
+    "aliases": [
+      "Content creator",
+      "Social media creator",
+      "Online creator",
+      "Influencers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📋",
+        "label": "Quoting policy options",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧾",
+        "label": "Explaining coverage gaps",
+        "exposure": 35
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling new prospects",
+        "exposure": 30
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Renewing customer policies",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔍",
+        "label": "Gathering risk details",
+        "exposure": 55
+      },
+      {
+        "emoji": "🤝",
+        "label": "Closing nervous buyers",
+        "exposure": 20
+      },
+      {
+        "emoji": "📝",
+        "label": "Filing policy paperwork",
+        "exposure": 85
+      },
+      {
+        "emoji": "🚗",
+        "label": "Inspecting damaged property",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Recommending the right cover",
+        "exposure": 35
+      },
+      {
+        "emoji": "💸",
+        "label": "Chasing late premiums",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧯",
+        "label": "Calming claim-time panic",
+        "exposure": 15
+      },
+      {
+        "emoji": "🎯",
+        "label": "Finding coverage exclusions",
+        "exposure": 65
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Insurance agent",
+    "aliases": [
+      "insurance broker",
+      "insurance sales agent",
+      "insurer agent",
+      "insurance agents"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📊",
+        "label": "Building deal models",
+        "exposure": 80
+      },
+      {
+        "emoji": "📑",
+        "label": "Drafting pitch books",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Screening acquisition targets",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧮",
+        "label": "Running valuation comps",
+        "exposure": 85
+      },
+      {
+        "emoji": "📬",
+        "label": "Managing diligence requests",
+        "exposure": 55
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing deal teasers",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating deal terms",
+        "exposure": 20
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling clients after hours",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗞️",
+        "label": "Tracking market moves",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔐",
+        "label": "Keeping deal details secret",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧯",
+        "label": "Fixing last-minute numbers",
+        "exposure": 60
+      },
+      {
+        "emoji": "✈️",
+        "label": "Flying to client meetings",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Investment banker",
+    "aliases": [
+      "IB",
+      "investment banking",
+      "deal banker",
+      "investment bankers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "☎️",
+        "label": "Calling reluctant sources",
+        "exposure": 15
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking a claim twice",
+        "exposure": 35
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing a breaking news brief",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Recording an interview",
+        "exposure": 20
+      },
+      {
+        "emoji": "📨",
+        "label": "Pitching editors story ideas",
+        "exposure": 25
+      },
+      {
+        "emoji": "📚",
+        "label": "Reading old court filings",
+        "exposure": 70
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Getting legal review",
+        "exposure": 25
+      },
+      {
+        "emoji": "✂️",
+        "label": "Trimming a draft to length",
+        "exposure": 85
+      },
+      {
+        "emoji": "🚗",
+        "label": "Showing up at the scene",
+        "exposure": 5
+      },
+      {
+        "emoji": "📰",
+        "label": "Writing a headline fast",
+        "exposure": 90
+      },
+      {
+        "emoji": "🤝",
+        "label": "Building source trust",
+        "exposure": 10
+      },
+      {
+        "emoji": "📸",
+        "label": "Captioning the photo correctly",
+        "exposure": 75
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Journalist",
+    "aliases": [
+      "Reporter",
+      "News writer",
+      "Correspondent",
+      "Staff writer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Researching case law",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Reviewing contract clauses",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Drafting legal documents",
+        "exposure": 80
+      },
+      {
+        "emoji": "📂",
+        "label": "Sorting evidence exhibits",
+        "exposure": 85
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Building courtroom arguments",
+        "exposure": 35
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Cross-examining witnesses",
+        "exposure": 10
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating settlements",
+        "exposure": 20
+      },
+      {
+        "emoji": "📞",
+        "label": "Explaining legal options",
+        "exposure": 25
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Advising on legal risk",
+        "exposure": 40
+      },
+      {
+        "emoji": "✍️",
+        "label": "Signing off on filings",
+        "exposure": 20
+      },
+      {
+        "emoji": "⏰",
+        "label": "Chasing deadline extensions",
+        "exposure": 60
+      },
+      {
+        "emoji": "🧑‍⚖️",
+        "label": "Answering a judge's questions",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Lawyer",
+    "aliases": [
+      "attorney",
+      "counsel",
+      "solicitor",
+      "lawyers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔎",
+        "label": "Helping someone find a source",
+        "exposure": 30
+      },
+      {
+        "emoji": "📚",
+        "label": "Cataloging new books",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Sorting and labeling materials",
+        "exposure": 65
+      },
+      {
+        "emoji": "💻",
+        "label": "Answering routine account questions",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧑‍🏫",
+        "label": "Teaching a research skill",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧒",
+        "label": "Running story time for kids",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Helping with a printer jam",
+        "exposure": 10
+      },
+      {
+        "emoji": "📅",
+        "label": "Planning a library program",
+        "exposure": 45
+      },
+      {
+        "emoji": "🧹",
+        "label": "Keeping shelves and spaces usable",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Protecting patron privacy",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Handling a challenge to a book",
+        "exposure": 15
+      },
+      {
+        "emoji": "📖",
+        "label": "Choosing what the community needs",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Librarian",
+    "aliases": [
+      "library librarian",
+      "librarian assistant",
+      "public librarian",
+      "academic librarian"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔪",
+        "label": "Chopping onions until the tears stop",
+        "exposure": 5
+      },
+      {
+        "emoji": "🔥",
+        "label": "Cooking three tickets at once",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Reading the prep list",
+        "exposure": 80
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Portioning ingredients consistently",
+        "exposure": 20
+      },
+      {
+        "emoji": "🥘",
+        "label": "Tasting a sauce and fixing it on the fly",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧼",
+        "label": "Cleaning the station between rushes",
+        "exposure": 5
+      },
+      {
+        "emoji": "📦",
+        "label": "Restocking before the dinner rush",
+        "exposure": 20
+      },
+      {
+        "emoji": "🍳",
+        "label": "Plating a dish to match the chef's standard",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧾",
+        "label": "Checking a recipe or station spec",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Calling orders across a loud kitchen",
+        "exposure": 5
+      },
+      {
+        "emoji": "🌡️",
+        "label": "Checking food temperatures",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Catching an allergy note before the plate goes out",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Line cook",
+    "aliases": [
+      "line chef",
+      "station cook",
+      "restaurant cook",
+      "short-order cook"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📊",
+        "label": "Building slide decks",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔎",
+        "label": "Benchmarking competitors",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧮",
+        "label": "Modeling cost savings",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Interviewing client teams",
+        "exposure": 35
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing recommendations",
+        "exposure": 75
+      },
+      {
+        "emoji": "📈",
+        "label": "Making charts behave",
+        "exposure": 90
+      },
+      {
+        "emoji": "🤝",
+        "label": "Winning stakeholder buy-in",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧭",
+        "label": "Untangling messy operations",
+        "exposure": 35
+      },
+      {
+        "emoji": "📚",
+        "label": "Summarizing research",
+        "exposure": 90
+      },
+      {
+        "emoji": "🚗",
+        "label": "Living in airports",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎤",
+        "label": "Presenting the big reveal",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧯",
+        "label": "Managing client fire drills",
+        "exposure": 30
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Management consultant",
+    "aliases": [
+      "management consulting",
+      "consultant",
+      "strategy consultant"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📅",
+        "label": "Planning the campaign calendar",
+        "exposure": 60
+      },
+      {
+        "emoji": "📣",
+        "label": "Writing campaign briefs",
+        "exposure": 75
+      },
+      {
+        "emoji": "📊",
+        "label": "Checking campaign performance",
+        "exposure": 80
+      },
+      {
+        "emoji": "💸",
+        "label": "Dividing up ad budgets",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧑‍🤝‍🧑",
+        "label": "Wrangling creative approvals",
+        "exposure": 20
+      },
+      {
+        "emoji": "✍️",
+        "label": "Reviewing launch copy",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎯",
+        "label": "Picking the target audience",
+        "exposure": 45
+      },
+      {
+        "emoji": "📧",
+        "label": "Sending launch emails",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Aligning sales and product",
+        "exposure": 15
+      },
+      {
+        "emoji": "📈",
+        "label": "Reporting marketing wins",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧠",
+        "label": "Coming up with campaign angles",
+        "exposure": 40
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling a brand fire",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Marketing manager",
+    "aliases": [
+      "Marketing lead",
+      "Marketing director",
+      "Marketing team manager"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔍",
+        "label": "Diagnosing a noise that only happens on Tuesdays",
+        "exposure": 35
+      },
+      {
+        "emoji": "💻",
+        "label": "Reading diagnostic trouble codes",
+        "exposure": 85
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing up a repair estimate",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Closing out the work order",
+        "exposure": 90
+      },
+      {
+        "emoji": "📞",
+        "label": "Explaining a repair to a customer",
+        "exposure": 20
+      },
+      {
+        "emoji": "🛞",
+        "label": "Rotating tires",
+        "exposure": 10
+      },
+      {
+        "emoji": "🛢️",
+        "label": "Changing oil and filters",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔩",
+        "label": "Replacing a worn suspension part",
+        "exposure": 5
+      },
+      {
+        "emoji": "📚",
+        "label": "Finding the right service procedure",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧰",
+        "label": "Tracking down an intermittent electrical fault",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚗",
+        "label": "Road-testing a car after repairs",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Deciding whether the vehicle is safe to drive",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Mechanic",
+    "aliases": [
+      "auto mechanic",
+      "automotive technician",
+      "car tech",
+      "automotive mechanic"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🎸",
+        "label": "Practice the hard part until fingers cooperate",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎼",
+        "label": "Write melodies and lyrics people remember",
+        "exposure": 40
+      },
+      {
+        "emoji": "🎹",
+        "label": "Arrange parts so the song has somewhere to go",
+        "exposure": 55
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Record takes and pick the least cursed one",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎚️",
+        "label": "Edit timing, tune, and mix tracks",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎤",
+        "label": "Perform live while the monitor mix betrays you",
+        "exposure": 5
+      },
+      {
+        "emoji": "🤝",
+        "label": "Rehearse with bandmates and follow the room",
+        "exposure": 10
+      },
+      {
+        "emoji": "📣",
+        "label": "Post clips and promote upcoming shows",
+        "exposure": 80
+      },
+      {
+        "emoji": "📄",
+        "label": "Track rights, splits, and set lists",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧠",
+        "label": "Read the crowd and change the set on the fly",
+        "exposure": 10
+      },
+      {
+        "emoji": "📅",
+        "label": "Book gigs and coordinate logistics",
+        "exposure": 65
+      },
+      {
+        "emoji": "💡",
+        "label": "Come up with a distinct sound and point of view",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Musician",
+    "aliases": [
+      "music artist",
+      "performer",
+      "instrumentalist",
+      "musicians"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🩺",
+        "label": "Checking patient vitals",
+        "exposure": 15
+      },
+      {
+        "emoji": "💊",
+        "label": "Administering medications",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Updating patient charts",
+        "exposure": 65
+      },
+      {
+        "emoji": "🩹",
+        "label": "Changing wound dressings",
+        "exposure": 5
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining care plans",
+        "exposure": 20
+      },
+      {
+        "emoji": "🚨",
+        "label": "Responding to emergencies",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧪",
+        "label": "Collecting lab samples",
+        "exposure": 10
+      },
+      {
+        "emoji": "📞",
+        "label": "Coordinating with doctors",
+        "exposure": 25
+      },
+      {
+        "emoji": "🛏️",
+        "label": "Helping patients move",
+        "exposure": 0
+      },
+      {
+        "emoji": "🧮",
+        "label": "Checking medication doses",
+        "exposure": 45
+      },
+      {
+        "emoji": "🧼",
+        "label": "Preventing infection spread",
+        "exposure": 10
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing shift handoffs",
+        "exposure": 60
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Nurse",
+    "aliases": [
+      "RN",
+      "registered nurse",
+      "nursing staff"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📅",
+        "label": "Scheduling meetings and untangling calendars",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧾",
+        "label": "Ordering supplies before the good pens vanish",
+        "exposure": 75
+      },
+      {
+        "emoji": "📊",
+        "label": "Updating spreadsheets and office trackers",
+        "exposure": 90
+      },
+      {
+        "emoji": "✉️",
+        "label": "Sorting inboxes and routing requests",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing routine announcements and procedures",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧰",
+        "label": "Coordinating repairs and service visits",
+        "exposure": 45
+      },
+      {
+        "emoji": "🤝",
+        "label": "Greeting vendors and smoothing awkward arrivals",
+        "exposure": 20
+      },
+      {
+        "emoji": "🔑",
+        "label": "Handling keys, badges, and access hiccups",
+        "exposure": 25
+      },
+      {
+        "emoji": "🎉",
+        "label": "Planning the office party people pretend to enjoy",
+        "exposure": 55
+      },
+      {
+        "emoji": "🪑",
+        "label": "Rearranging desks when the org chart changes",
+        "exposure": 15
+      },
+      {
+        "emoji": "💸",
+        "label": "Tracking invoices and chasing approvals",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧯",
+        "label": "Calming a printer jam during a deadline",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Office manager",
+    "aliases": [
+      "office administrator",
+      "admin manager",
+      "workplace manager"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📊",
+        "label": "Watching dashboards for numbers going sideways",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔄",
+        "label": "Documenting and improving repeatable workflows",
+        "exposure": 70
+      },
+      {
+        "emoji": "🗓️",
+        "label": "Coordinating schedules across busy teams",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧾",
+        "label": "Reconciling invoices, orders, and missing details",
+        "exposure": 75
+      },
+      {
+        "emoji": "🚚",
+        "label": "Unblocking a late shipment or supplier snag",
+        "exposure": 35
+      },
+      {
+        "emoji": "📈",
+        "label": "Building reports nobody asked for until Monday",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Getting teams to agree on who owns the mess",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧯",
+        "label": "Handling the exception that broke the process",
+        "exposure": 25
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing SOPs and process updates",
+        "exposure": 85
+      },
+      {
+        "emoji": "💸",
+        "label": "Tracking budgets and explaining the overage",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎯",
+        "label": "Setting targets and negotiating priorities",
+        "exposure": 30
+      },
+      {
+        "emoji": "👀",
+        "label": "Checking whether the new process works in practice",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Operations manager",
+    "aliases": [
+      "ops manager",
+      "operations lead",
+      "business operations manager"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔎",
+        "label": "Finding case law",
+        "exposure": 85
+      },
+      {
+        "emoji": "📄",
+        "label": "Drafting routine motions",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Sorting discovery files",
+        "exposure": 90
+      },
+      {
+        "emoji": "✍️",
+        "label": "Summarizing depositions",
+        "exposure": 85
+      },
+      {
+        "emoji": "📅",
+        "label": "Tracking court deadlines",
+        "exposure": 75
+      },
+      {
+        "emoji": "📬",
+        "label": "Filing court documents",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧾",
+        "label": "Preparing billable time",
+        "exposure": 85
+      },
+      {
+        "emoji": "📞",
+        "label": "Chasing client documents",
+        "exposure": 35
+      },
+      {
+        "emoji": "🤝",
+        "label": "Coordinating with attorneys",
+        "exposure": 25
+      },
+      {
+        "emoji": "📝",
+        "label": "Checking citations by hand",
+        "exposure": 55
+      },
+      {
+        "emoji": "🏛️",
+        "label": "Delivering papers in person",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔐",
+        "label": "Handling confidential files",
+        "exposure": 30
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Paralegal",
+    "aliases": [
+      "legal assistant",
+      "litigation assistant",
+      "law clerk"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🚑",
+        "label": "Racing to an emergency",
+        "exposure": 5
+      },
+      {
+        "emoji": "🩺",
+        "label": "Checking vitals on scene",
+        "exposure": 20
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing patient care reports",
+        "exposure": 80
+      },
+      {
+        "emoji": "📍",
+        "label": "Finding the fastest route",
+        "exposure": 85
+      },
+      {
+        "emoji": "💉",
+        "label": "Starting an IV in a moving ambulance",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧠",
+        "label": "Sorting symptoms under pressure",
+        "exposure": 35
+      },
+      {
+        "emoji": "📻",
+        "label": "Radioing the hospital",
+        "exposure": 45
+      },
+      {
+        "emoji": "🩸",
+        "label": "Stopping a bleed",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧍",
+        "label": "Keeping a patient calm",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧰",
+        "label": "Restocking the rig",
+        "exposure": 15
+      },
+      {
+        "emoji": "📋",
+        "label": "Checking protocols and dosages",
+        "exposure": 65
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Making the call when seconds count",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Paramedic",
+    "aliases": [
+      "EMT",
+      "emergency medical technician",
+      "ambulance medic"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🏋️",
+        "label": "Coach a lift without letting form go rogue",
+        "exposure": 5
+      },
+      {
+        "emoji": "📝",
+        "label": "Build workouts around someone's goals and limits",
+        "exposure": 40
+      },
+      {
+        "emoji": "👀",
+        "label": "Watch technique and catch risky form",
+        "exposure": 5
+      },
+      {
+        "emoji": "📈",
+        "label": "Log weights, reps, and progress",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Talk someone through the last two reps",
+        "exposure": 5
+      },
+      {
+        "emoji": "📅",
+        "label": "Schedule sessions and handle reschedules",
+        "exposure": 80
+      },
+      {
+        "emoji": "🥗",
+        "label": "Give general food and habit guidance",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧠",
+        "label": "Adapt the plan when energy or pain changes",
+        "exposure": 25
+      },
+      {
+        "emoji": "📱",
+        "label": "Send reminders and check-in messages",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧼",
+        "label": "Wipe down equipment between clients",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎯",
+        "label": "Keep a client motivated through a plateau",
+        "exposure": 10
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Set safe boundaries around injuries and health",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Personal trainer",
+    "aliases": [
+      "fitness trainer",
+      "PT",
+      "strength coach",
+      "personal fitness trainer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💊",
+        "label": "Checking drug interactions",
+        "exposure": 75
+      },
+      {
+        "emoji": "📋",
+        "label": "Reviewing prescriptions",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧾",
+        "label": "Processing insurance claims",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Counseling patients on meds",
+        "exposure": 20
+      },
+      {
+        "emoji": "📦",
+        "label": "Restocking medication shelves",
+        "exposure": 25
+      },
+      {
+        "emoji": "🔍",
+        "label": "Catching dispensing errors",
+        "exposure": 50
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling prescribers for fixes",
+        "exposure": 30
+      },
+      {
+        "emoji": "🧴",
+        "label": "Preparing custom compounds",
+        "exposure": 15
+      },
+      {
+        "emoji": "💉",
+        "label": "Giving vaccines",
+        "exposure": 5
+      },
+      {
+        "emoji": "📚",
+        "label": "Answering drug questions",
+        "exposure": 60
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Signing off on safe doses",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧮",
+        "label": "Managing pharmacy inventory",
+        "exposure": 55
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Pharmacist",
+    "aliases": [
+      "PharmD",
+      "community pharmacist",
+      "retail pharmacist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Summarizing a mountain of papers",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔎",
+        "label": "Finding the one paper everyone missed",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧪",
+        "label": "Running an experiment that might work",
+        "exposure": 25
+      },
+      {
+        "emoji": "📊",
+        "label": "Cleaning data with suspicious columns",
+        "exposure": 75
+      },
+      {
+        "emoji": "✍️",
+        "label": "Drafting a literature review",
+        "exposure": 80
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing the same paragraph again",
+        "exposure": 85
+      },
+      {
+        "emoji": "📧",
+        "label": "Emailing a committee for a meeting",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧑‍🏫",
+        "label": "Teaching a room of sleepy undergrads",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧠",
+        "label": "Deciding what the result means",
+        "exposure": 35
+      },
+      {
+        "emoji": "🎤",
+        "label": "Defending a very specific claim",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧰",
+        "label": "Fixing the lab setup by hand",
+        "exposure": 5
+      },
+      {
+        "emoji": "⏳",
+        "label": "Waiting for an advisor’s feedback",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 0,
+    "job": "PhD student",
+    "aliases": [
+      "doctoral student",
+      "PhD candidate",
+      "doctoral candidate"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📸",
+        "label": "Catch the moment before it vanishes",
+        "exposure": 5
+      },
+      {
+        "emoji": "💡",
+        "label": "Set lights so nobody looks haunted",
+        "exposure": 20
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Direct people who don't know what to do with hands",
+        "exposure": 10
+      },
+      {
+        "emoji": "🎛️",
+        "label": "Adjust exposure, focus, and white balance",
+        "exposure": 30
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Cull a thousand near-identical shots",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎨",
+        "label": "Retouch skin without making it plastic",
+        "exposure": 80
+      },
+      {
+        "emoji": "📤",
+        "label": "Export and deliver files in the right sizes",
+        "exposure": 90
+      },
+      {
+        "emoji": "📅",
+        "label": "Coordinate dates, locations, and shot lists",
+        "exposure": 65
+      },
+      {
+        "emoji": "🔋",
+        "label": "Charge batteries and clear memory cards",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧾",
+        "label": "Send estimates, invoices, and usage terms",
+        "exposure": 85
+      },
+      {
+        "emoji": "🌦️",
+        "label": "Adapt when weather ruins the location plan",
+        "exposure": 10
+      },
+      {
+        "emoji": "🤝",
+        "label": "Make a nervous client feel comfortable on camera",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Photographer",
+    "aliases": [
+      "photojournalist",
+      "portrait photographer",
+      "event photographer",
+      "photog"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🛫",
+        "label": "Flying the aircraft through takeoff and landing",
+        "exposure": 15
+      },
+      {
+        "emoji": "📋",
+        "label": "Reviewing weather, routing, and flight plans",
+        "exposure": 60
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking aircraft systems before departure",
+        "exposure": 25
+      },
+      {
+        "emoji": "🎛️",
+        "label": "Monitoring instruments and automation in flight",
+        "exposure": 40
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Coordinating with air traffic control",
+        "exposure": 25
+      },
+      {
+        "emoji": "🤝",
+        "label": "Sharing decisions and checks with the other pilot",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Responding when an alert does not explain itself",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧭",
+        "label": "Managing diversions when weather changes the plan",
+        "exposure": 20
+      },
+      {
+        "emoji": "📑",
+        "label": "Completing flight and safety records",
+        "exposure": 75
+      },
+      {
+        "emoji": "👥",
+        "label": "Briefing cabin crew and passengers",
+        "exposure": 10
+      },
+      {
+        "emoji": "🛬",
+        "label": "Making the final call on a safe approach",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧠",
+        "label": "Staying sharp through delays, fatigue, and routine",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Pilot",
+    "aliases": [
+      "Airline pilot",
+      "Commercial pilot",
+      "Captain",
+      "First officer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔧",
+        "label": "Unclogging a stubborn drain",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚿",
+        "label": "Finding a leak behind a wall",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing an estimate from job notes",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Sending an invoice",
+        "exposure": 90
+      },
+      {
+        "emoji": "📞",
+        "label": "Scheduling a service visit",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Planning the route between jobs",
+        "exposure": 80
+      },
+      {
+        "emoji": "📚",
+        "label": "Looking up a pipe fitting spec",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧰",
+        "label": "Choosing the right tool in a cramped crawlspace",
+        "exposure": 5
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Replacing a water heater",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧪",
+        "label": "Pressure-testing a new line",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining the repair to a worried homeowner",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Signing off that the work is safe",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Plumber",
+    "aliases": [
+      "plumbing technician",
+      "pipefitter",
+      "service plumber",
+      " сантехник"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📻",
+        "label": "Answering dispatch calls",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚗",
+        "label": "Patrolling assigned streets",
+        "exposure": 5
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing incident reports",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎥",
+        "label": "Reviewing bodycam footage",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Mapping repeat call locations",
+        "exposure": 70
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Interviewing witnesses",
+        "exposure": 15
+      },
+      {
+        "emoji": "🚧",
+        "label": "Managing a traffic scene",
+        "exposure": 0
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Deciding when to use force",
+        "exposure": 0
+      },
+      {
+        "emoji": "🔍",
+        "label": "Collecting evidence carefully",
+        "exposure": 10
+      },
+      {
+        "emoji": "📄",
+        "label": "Preparing court paperwork",
+        "exposure": 75
+      },
+      {
+        "emoji": "🤝",
+        "label": "Defusing neighborhood disputes",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚨",
+        "label": "Making split-second calls",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Police officer",
+    "aliases": [
+      "Cop",
+      "Law enforcement officer",
+      "Police",
+      "Police officers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "✍️",
+        "label": "Drafting speech lines",
+        "exposure": 75
+      },
+      {
+        "emoji": "📊",
+        "label": "Reading polling numbers",
+        "exposure": 85
+      },
+      {
+        "emoji": "📨",
+        "label": "Sorting constituent mail",
+        "exposure": 90
+      },
+      {
+        "emoji": "📣",
+        "label": "Posting campaign updates",
+        "exposure": 90
+      },
+      {
+        "emoji": "🤝",
+        "label": "Cutting deals in hallways",
+        "exposure": 15
+      },
+      {
+        "emoji": "🎤",
+        "label": "Working a town hall",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗳️",
+        "label": "Knocking on voters' doors",
+        "exposure": 5
+      },
+      {
+        "emoji": "📰",
+        "label": "Answering a hostile reporter",
+        "exposure": 10
+      },
+      {
+        "emoji": "📜",
+        "label": "Reviewing proposed laws",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧮",
+        "label": "Planning a campaign budget",
+        "exposure": 75
+      },
+      {
+        "emoji": "🏛️",
+        "label": "Taking a committee vote",
+        "exposure": 10
+      },
+      {
+        "emoji": "😬",
+        "label": "Explaining a broken promise",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Politician",
+    "aliases": [
+      "elected official",
+      "public official",
+      "MP",
+      "lawmaker"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Preparing lecture slides",
+        "exposure": 80
+      },
+      {
+        "emoji": "📝",
+        "label": "Grading short-answer work",
+        "exposure": 75
+      },
+      {
+        "emoji": "📖",
+        "label": "Reviewing journal papers",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔬",
+        "label": "Designing a research study",
+        "exposure": 45
+      },
+      {
+        "emoji": "🎤",
+        "label": "Answering the same office-hours question",
+        "exposure": 20
+      },
+      {
+        "emoji": "📧",
+        "label": "Writing recommendation letters",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧾",
+        "label": "Filing grant paperwork",
+        "exposure": 80
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating department politics",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧑‍🎓",
+        "label": "Mentoring a grad student",
+        "exposure": 20
+      },
+      {
+        "emoji": "📊",
+        "label": "Making sense of messy results",
+        "exposure": 50
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Defending an idea at a conference",
+        "exposure": 15
+      },
+      {
+        "emoji": "✅",
+        "label": "Signing off on a degree",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Professor",
+    "aliases": [
+      "university professor",
+      "lecturer",
+      "faculty member"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📅",
+        "label": "Scheduling meetings across calendars",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Taking and sharing meeting notes",
+        "exposure": 90
+      },
+      {
+        "emoji": "✅",
+        "label": "Chasing people for status updates",
+        "exposure": 65
+      },
+      {
+        "emoji": "📊",
+        "label": "Updating project trackers",
+        "exposure": 85
+      },
+      {
+        "emoji": "📨",
+        "label": "Sending reminders no one requested",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔀",
+        "label": "Keeping handoffs from vanishing",
+        "exposure": 45
+      },
+      {
+        "emoji": "🚧",
+        "label": "Flagging a slipping deadline",
+        "exposure": 55
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Keeping project files organized",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Smoothing over a team mix-up",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧭",
+        "label": "Spotting who needs a decision",
+        "exposure": 35
+      },
+      {
+        "emoji": "📣",
+        "label": "Explaining a plan to stakeholders",
+        "exposure": 30
+      },
+      {
+        "emoji": "🚨",
+        "label": "Replanning when the launch moves",
+        "exposure": 35
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Project coordinator",
+    "aliases": [
+      "project coordinator",
+      "project admin",
+      "project support coordinator",
+      "project assistant"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧪",
+        "label": "Running repeatable regression tests",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤖",
+        "label": "Writing test scripts",
+        "exposure": 85
+      },
+      {
+        "emoji": "🐛",
+        "label": "Reproducing a reported bug",
+        "exposure": 55
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing clear bug reports",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔍",
+        "label": "Exploring odd user flows",
+        "exposure": 45
+      },
+      {
+        "emoji": "📱",
+        "label": "Checking layouts on real devices",
+        "exposure": 30
+      },
+      {
+        "emoji": "🔌",
+        "label": "Testing flaky integrations",
+        "exposure": 50
+      },
+      {
+        "emoji": "📊",
+        "label": "Sorting failures from test runs",
+        "exposure": 75
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining risk to a release team",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚦",
+        "label": "Deciding what blocks a release",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧩",
+        "label": "Finding the weird edge case",
+        "exposure": 40
+      },
+      {
+        "emoji": "📦",
+        "label": "Checking a build on actual hardware",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "QA tester",
+    "aliases": [
+      "quality assurance tester",
+      "software tester",
+      "QA analyst",
+      "test engineer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🏠",
+        "label": "Writing property listings",
+        "exposure": 85
+      },
+      {
+        "emoji": "📸",
+        "label": "Scheduling listing photos",
+        "exposure": 70
+      },
+      {
+        "emoji": "🗝️",
+        "label": "Showing homes in person",
+        "exposure": 5
+      },
+      {
+        "emoji": "📍",
+        "label": "Researching neighborhood prices",
+        "exposure": 75
+      },
+      {
+        "emoji": "📞",
+        "label": "Following up with leads",
+        "exposure": 60
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating offer terms",
+        "exposure": 20
+      },
+      {
+        "emoji": "📝",
+        "label": "Drafting purchase paperwork",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧹",
+        "label": "Staging awkward rooms",
+        "exposure": 10
+      },
+      {
+        "emoji": "📊",
+        "label": "Pricing a weird house",
+        "exposure": 35
+      },
+      {
+        "emoji": "🚪",
+        "label": "Hosting open houses",
+        "exposure": 5
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spotting buyer hesitation",
+        "exposure": 15
+      },
+      {
+        "emoji": "📦",
+        "label": "Juggling closing details",
+        "exposure": 60
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Real estate agent",
+    "aliases": [
+      "realtor",
+      "property agent",
+      "real estate broker",
+      "real estate agents"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📞",
+        "label": "Answering the ringing phone",
+        "exposure": 20
+      },
+      {
+        "emoji": "👋",
+        "label": "Greeting people at the desk",
+        "exposure": 5
+      },
+      {
+        "emoji": "📅",
+        "label": "Booking meeting rooms",
+        "exposure": 80
+      },
+      {
+        "emoji": "📦",
+        "label": "Signing for mystery packages",
+        "exposure": 10
+      },
+      {
+        "emoji": "🪪",
+        "label": "Checking visitor IDs",
+        "exposure": 20
+      },
+      {
+        "emoji": "📨",
+        "label": "Forwarding calls and messages",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧾",
+        "label": "Sorting incoming mail",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧭",
+        "label": "Pointing lost guests upstairs",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling an upset visitor",
+        "exposure": 5
+      },
+      {
+        "emoji": "🖨️",
+        "label": "Rescuing the jammed printer",
+        "exposure": 15
+      },
+      {
+        "emoji": "🔑",
+        "label": "Handing out access badges",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining office rules politely",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Receptionist",
+    "aliases": [
+      "Front desk receptionist",
+      "Front desk clerk",
+      "Reception clerk",
+      "Desk receptionist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📄",
+        "label": "Drafting a job description",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Searching profiles for matching skills",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧹",
+        "label": "Sorting resumes into a shortlist",
+        "exposure": 75
+      },
+      {
+        "emoji": "📧",
+        "label": "Writing candidate outreach",
+        "exposure": 90
+      },
+      {
+        "emoji": "📅",
+        "label": "Scheduling interviews across calendars",
+        "exposure": 90
+      },
+      {
+        "emoji": "📝",
+        "label": "Summarizing interview feedback",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎤",
+        "label": "Running a screening call",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧠",
+        "label": "Reading motivation between the lines",
+        "exposure": 30
+      },
+      {
+        "emoji": "🤝",
+        "label": "Keeping a strong candidate interested",
+        "exposure": 25
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Spotting bias in a hiring decision",
+        "exposure": 30
+      },
+      {
+        "emoji": "📞",
+        "label": "Delivering a disappointing update kindly",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Owning the quality of a hire",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Recruiter",
+    "aliases": [
+      "talent recruiter",
+      "recruitment consultant",
+      "talent acquisition specialist",
+      "headhunter"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔍",
+        "label": "Finding relevant papers",
+        "exposure": 85
+      },
+      {
+        "emoji": "📚",
+        "label": "Summarizing prior work",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧪",
+        "label": "Running a finicky experiment",
+        "exposure": 20
+      },
+      {
+        "emoji": "📊",
+        "label": "Cleaning a messy dataset",
+        "exposure": 75
+      },
+      {
+        "emoji": "📈",
+        "label": "Checking whether the result holds",
+        "exposure": 55
+      },
+      {
+        "emoji": "✍️",
+        "label": "Drafting a research report",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Interviewing a reluctant participant",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧠",
+        "label": "Coming up with the next question",
+        "exposure": 30
+      },
+      {
+        "emoji": "🧾",
+        "label": "Applying for grant money",
+        "exposure": 80
+      },
+      {
+        "emoji": "🤝",
+        "label": "Explaining findings to stakeholders",
+        "exposure": 25
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Protecting participant privacy",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Keeping the study on protocol",
+        "exposure": 35
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Researcher",
+    "aliases": [
+      "research scientist",
+      "research analyst",
+      "investigator"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📦",
+        "label": "Unpacking new arrivals",
+        "exposure": 10
+      },
+      {
+        "emoji": "🏷️",
+        "label": "Tagging items for sale",
+        "exposure": 35
+      },
+      {
+        "emoji": "🛍️",
+        "label": "Helping shoppers find sizes",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Checking stock levels",
+        "exposure": 60
+      },
+      {
+        "emoji": "🧾",
+        "label": "Processing returns and exchanges",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧹",
+        "label": "Tidying messy displays",
+        "exposure": 5
+      },
+      {
+        "emoji": "💳",
+        "label": "Ringing up purchases",
+        "exposure": 85
+      },
+      {
+        "emoji": "👗",
+        "label": "Building outfit suggestions",
+        "exposure": 25
+      },
+      {
+        "emoji": "📦",
+        "label": "Finding missing items in back",
+        "exposure": 5
+      },
+      {
+        "emoji": "📊",
+        "label": "Reporting daily sales numbers",
+        "exposure": 85
+      },
+      {
+        "emoji": "🤝",
+        "label": "Calming an unhappy shopper",
+        "exposure": 5
+      },
+      {
+        "emoji": "🔒",
+        "label": "Watching for shoplifting",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Retail worker",
+    "aliases": [
+      "retail associate",
+      "sales associate",
+      "shop assistant",
+      "store worker"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧾",
+        "label": "Sorting pension paperwork",
+        "exposure": 85
+      },
+      {
+        "emoji": "📅",
+        "label": "Keeping track of appointments",
+        "exposure": 90
+      },
+      {
+        "emoji": "📞",
+        "label": "Waiting on hold with the clinic",
+        "exposure": 15
+      },
+      {
+        "emoji": "🛒",
+        "label": "Doing the grocery run",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧰",
+        "label": "Fixing the thing nobody else will fix",
+        "exposure": 10
+      },
+      {
+        "emoji": "🌱",
+        "label": "Watering the garden",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧠",
+        "label": "Remembering where the glasses went",
+        "exposure": 10
+      },
+      {
+        "emoji": "📺",
+        "label": "Finding something decent to watch",
+        "exposure": 85
+      },
+      {
+        "emoji": "👨‍👩‍👧",
+        "label": "Giving unsolicited family advice",
+        "exposure": 5
+      },
+      {
+        "emoji": "💻",
+        "label": "Video-calling the grandkids",
+        "exposure": 55
+      },
+      {
+        "emoji": "🏦",
+        "label": "Checking account balances",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧑‍🤝‍🧑",
+        "label": "Showing up for a community group",
+        "exposure": 5
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Retired",
+    "aliases": [
+      "retiree",
+      "pensioner",
+      "senior citizen",
+      "retired person"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📧",
+        "label": "Writing first-draft outreach emails",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔎",
+        "label": "Finding leads from a target list",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Updating CRM notes",
+        "exposure": 85
+      },
+      {
+        "emoji": "📊",
+        "label": "Summarizing pipeline numbers",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧾",
+        "label": "Preparing quotes and proposals",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎯",
+        "label": "Personalizing a pitch to a prospect",
+        "exposure": 65
+      },
+      {
+        "emoji": "📞",
+        "label": "Making a cold call feel warm",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧠",
+        "label": "Reading the room on a sales call",
+        "exposure": 30
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating price and terms",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚗",
+        "label": "Visiting a customer in person",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧯",
+        "label": "Saving a deal that's going sideways",
+        "exposure": 25
+      },
+      {
+        "emoji": "💸",
+        "label": "Getting paid when the deal closes",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Sales rep",
+    "aliases": [
+      "sales representative",
+      "salesperson",
+      "sales associate",
+      "sales agent"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧪",
+        "label": "Pipetting samples one drop at a time",
+        "exposure": 5
+      },
+      {
+        "emoji": "📊",
+        "label": "Analyzing a dataset",
+        "exposure": 70
+      },
+      {
+        "emoji": "🔬",
+        "label": "Adjusting a finicky instrument",
+        "exposure": 15
+      },
+      {
+        "emoji": "📚",
+        "label": "Searching the literature",
+        "exposure": 80
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing up results",
+        "exposure": 80
+      },
+      {
+        "emoji": "📈",
+        "label": "Making graphs reviewers can read",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧠",
+        "label": "Figuring out why the result is weird",
+        "exposure": 40
+      },
+      {
+        "emoji": "🧴",
+        "label": "Labeling samples before coffee wears off",
+        "exposure": 10
+      },
+      {
+        "emoji": "📋",
+        "label": "Following lab safety procedures",
+        "exposure": 15
+      },
+      {
+        "emoji": "🤝",
+        "label": "Explaining the work to a funder",
+        "exposure": 25
+      },
+      {
+        "emoji": "✅",
+        "label": "Checking if the data support the claim",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧰",
+        "label": "Fixing the experiment mid-run",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Scientist",
+    "aliases": [
+      "lab scientist",
+      "research scientist",
+      "experimentalist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "👀",
+        "label": "Watching the camera wall",
+        "exposure": 55
+      },
+      {
+        "emoji": "🚪",
+        "label": "Checking badges at the door",
+        "exposure": 15
+      },
+      {
+        "emoji": "🚶",
+        "label": "Patrolling a quiet hallway",
+        "exposure": 10
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing incident reports",
+        "exposure": 85
+      },
+      {
+        "emoji": "📻",
+        "label": "Answering radio calls",
+        "exposure": 30
+      },
+      {
+        "emoji": "🚨",
+        "label": "Responding to an alarm",
+        "exposure": 15
+      },
+      {
+        "emoji": "🤝",
+        "label": "Calming an angry visitor",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧾",
+        "label": "Logging deliveries",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔑",
+        "label": "Handing out visitor passes",
+        "exposure": 30
+      },
+      {
+        "emoji": "🧭",
+        "label": "Escorting someone to their car",
+        "exposure": 5
+      },
+      {
+        "emoji": "🎥",
+        "label": "Reviewing yesterday's footage",
+        "exposure": 75
+      },
+      {
+        "emoji": "🧠",
+        "label": "Deciding when to call for backup",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Security guard",
+    "aliases": [
+      "security officer",
+      "guard",
+      "protective services officer",
+      "security"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📅",
+        "label": "Scheduling next week's posts",
+        "exposure": 90
+      },
+      {
+        "emoji": "✍️",
+        "label": "Writing captions with hooks",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎨",
+        "label": "Briefing a designer fast",
+        "exposure": 45
+      },
+      {
+        "emoji": "💬",
+        "label": "Replying to spicy comments",
+        "exposure": 40
+      },
+      {
+        "emoji": "📈",
+        "label": "Reporting which posts popped",
+        "exposure": 85
+      },
+      {
+        "emoji": "📹",
+        "label": "Filming a quick trend video",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧠",
+        "label": "Brainstorming timely post ideas",
+        "exposure": 55
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling a brand pile-on",
+        "exposure": 15
+      },
+      {
+        "emoji": "🔎",
+        "label": "Checking tomorrow's trending topics",
+        "exposure": 55
+      },
+      {
+        "emoji": "🤝",
+        "label": "Getting approvals from three people",
+        "exposure": 20
+      },
+      {
+        "emoji": "📝",
+        "label": "Rewriting posts for platforms",
+        "exposure": 85
+      },
+      {
+        "emoji": "📬",
+        "label": "Sending posts for approval",
+        "exposure": 75
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Social media manager",
+    "aliases": [
+      "Social media lead",
+      "Social media marketer",
+      "Social media coordinator",
+      "SMM"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📝",
+        "label": "Writing case notes",
+        "exposure": 75
+      },
+      {
+        "emoji": "📋",
+        "label": "Filling out service paperwork",
+        "exposure": 80
+      },
+      {
+        "emoji": "🔎",
+        "label": "Finding benefits and local services",
+        "exposure": 65
+      },
+      {
+        "emoji": "📞",
+        "label": "Checking in with a client",
+        "exposure": 20
+      },
+      {
+        "emoji": "🏠",
+        "label": "Visiting a client at home",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧭",
+        "label": "Making a safety plan together",
+        "exposure": 15
+      },
+      {
+        "emoji": "🫂",
+        "label": "Listening when things fall apart",
+        "exposure": 5
+      },
+      {
+        "emoji": "🚨",
+        "label": "Responding to a crisis",
+        "exposure": 5
+      },
+      {
+        "emoji": "🤝",
+        "label": "Coordinating with schools and clinics",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Making a mandated report",
+        "exposure": 10
+      },
+      {
+        "emoji": "📊",
+        "label": "Tracking caseload and outcomes",
+        "exposure": 75
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Advocating in a tense meeting",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Social worker",
+    "aliases": [
+      "caseworker",
+      "social services worker",
+      "clinical social worker",
+      "family support worker"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🪖",
+        "label": "Patrol a route and watch for trouble",
+        "exposure": 10
+      },
+      {
+        "emoji": "🎯",
+        "label": "Train on drills and weapons",
+        "exposure": 15
+      },
+      {
+        "emoji": "📻",
+        "label": "Pass updates over the radio",
+        "exposure": 65
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Study maps and plan a route",
+        "exposure": 60
+      },
+      {
+        "emoji": "📋",
+        "label": "Write incident and mission reports",
+        "exposure": 85
+      },
+      {
+        "emoji": "📦",
+        "label": "Track gear, ammo, and supplies",
+        "exposure": 70
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Check and clean equipment",
+        "exposure": 10
+      },
+      {
+        "emoji": "🤝",
+        "label": "Coordinate with the rest of the squad",
+        "exposure": 10
+      },
+      {
+        "emoji": "🚑",
+        "label": "Give first aid under pressure",
+        "exposure": 15
+      },
+      {
+        "emoji": "🧠",
+        "label": "Make fast calls when plans change",
+        "exposure": 20
+      },
+      {
+        "emoji": "🔒",
+        "label": "Handle sensitive information carefully",
+        "exposure": 25
+      },
+      {
+        "emoji": "📚",
+        "label": "Review training notes and procedures",
+        "exposure": 80
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Soldier",
+    "aliases": [
+      "military personnel",
+      "service member",
+      "army soldier"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🍳",
+        "label": "Making breakfast before anyone melts down",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧺",
+        "label": "Running laundry on an endless loop",
+        "exposure": 10
+      },
+      {
+        "emoji": "📅",
+        "label": "Managing the family calendar",
+        "exposure": 85
+      },
+      {
+        "emoji": "🛒",
+        "label": "Planning the grocery list",
+        "exposure": 90
+      },
+      {
+        "emoji": "🚗",
+        "label": "Driving kids to school and practice",
+        "exposure": 5
+      },
+      {
+        "emoji": "🩹",
+        "label": "Finding the lost bandage at 2 a.m.",
+        "exposure": 5
+      },
+      {
+        "emoji": "📚",
+        "label": "Helping with homework",
+        "exposure": 45
+      },
+      {
+        "emoji": "🍝",
+        "label": "Turning leftovers into dinner",
+        "exposure": 45
+      },
+      {
+        "emoji": "🧹",
+        "label": "Cleaning up a fresh mystery spill",
+        "exposure": 5
+      },
+      {
+        "emoji": "💬",
+        "label": "Negotiating one more bedtime story",
+        "exposure": 10
+      },
+      {
+        "emoji": "📝",
+        "label": "Filling out school forms",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧠",
+        "label": "Remembering everyone's snack preferences",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 0,
+    "job": "Stay-at-home parent",
+    "aliases": [
+      "SAHP",
+      "full-time parent",
+      "household parent",
+      "stay at home mom or dad"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🎮",
+        "label": "Playing games live",
+        "exposure": 10
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Talking through quiet moments",
+        "exposure": 20
+      },
+      {
+        "emoji": "💬",
+        "label": "Reading chat at warp speed",
+        "exposure": 45
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Moderating chat and bans",
+        "exposure": 55
+      },
+      {
+        "emoji": "📅",
+        "label": "Planning a stream schedule",
+        "exposure": 70
+      },
+      {
+        "emoji": "📣",
+        "label": "Writing stream titles and alerts",
+        "exposure": 85
+      },
+      {
+        "emoji": "✂️",
+        "label": "Turning VODs into highlights",
+        "exposure": 85
+      },
+      {
+        "emoji": "📊",
+        "label": "Checking viewer and drop-off stats",
+        "exposure": 75
+      },
+      {
+        "emoji": "🤝",
+        "label": "Pitching sponsors between raids",
+        "exposure": 30
+      },
+      {
+        "emoji": "🎛️",
+        "label": "Fixing audio and scene glitches live",
+        "exposure": 15
+      },
+      {
+        "emoji": "🫂",
+        "label": "Making regulars feel welcome",
+        "exposure": 20
+      },
+      {
+        "emoji": "🚨",
+        "label": "Keeping a stream calm during a pile-on",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Streamer",
+    "aliases": [
+      "live streamer",
+      "livestreamer",
+      "game streamer",
+      "content streamer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Summarizing a chapter",
+        "exposure": 90
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing a first draft",
+        "exposure": 85
+      },
+      {
+        "emoji": "🧮",
+        "label": "Checking homework answers",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔍",
+        "label": "Finding sources that actually exist",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧠",
+        "label": "Studying for tomorrow’s exam",
+        "exposure": 45
+      },
+      {
+        "emoji": "👥",
+        "label": "Carrying the group project",
+        "exposure": 20
+      },
+      {
+        "emoji": "📅",
+        "label": "Remembering three deadlines at once",
+        "exposure": 70
+      },
+      {
+        "emoji": "🎤",
+        "label": "Presenting while the slides lag",
+        "exposure": 10
+      },
+      {
+        "emoji": "✍️",
+        "label": "Taking notes during a fast lecture",
+        "exposure": 75
+      },
+      {
+        "emoji": "💬",
+        "label": "Asking the professor for an extension",
+        "exposure": 10
+      },
+      {
+        "emoji": "🍜",
+        "label": "Finding dinner on a student budget",
+        "exposure": 30
+      },
+      {
+        "emoji": "🎓",
+        "label": "Actually learning the material",
+        "exposure": 25
+      }
+    ],
+    "typicalPay": 0,
+    "job": "Student",
+    "aliases": [
+      "learner",
+      "pupil",
+      "college student"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🧾",
+        "label": "Collecting client documents before the deadline",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧮",
+        "label": "Preparing routine tax calculations and returns",
+        "exposure": 90
+      },
+      {
+        "emoji": "📚",
+        "label": "Checking current rules for a tricky deduction",
+        "exposure": 65
+      },
+      {
+        "emoji": "🔍",
+        "label": "Spotting inconsistencies in client records",
+        "exposure": 55
+      },
+      {
+        "emoji": "✉️",
+        "label": "Asking for one more receipt, again",
+        "exposure": 75
+      },
+      {
+        "emoji": "📊",
+        "label": "Comparing tax outcomes across scenarios",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining a tax bill without ruining lunch",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Judging whether a position is defensible",
+        "exposure": 25
+      },
+      {
+        "emoji": "📝",
+        "label": "Drafting advice memos and client summaries",
+        "exposure": 85
+      },
+      {
+        "emoji": "🏛️",
+        "label": "Handling questions from a tax authority",
+        "exposure": 30
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Taking responsibility for advice given",
+        "exposure": 10
+      },
+      {
+        "emoji": "🧩",
+        "label": "Structuring a complex deal around the rules",
+        "exposure": 40
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Tax advisor",
+    "aliases": [
+      "tax consultant",
+      "tax preparer",
+      "tax adviser"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Planning tomorrow’s lesson",
+        "exposure": 75
+      },
+      {
+        "emoji": "📝",
+        "label": "Grading multiple-choice quizzes",
+        "exposure": 95
+      },
+      {
+        "emoji": "✍️",
+        "label": "Giving useful essay feedback",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎤",
+        "label": "Explaining fractions three ways",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧑‍🏫",
+        "label": "Keeping a restless class focused",
+        "exposure": 10
+      },
+      {
+        "emoji": "📨",
+        "label": "Writing parent emails",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Making seating charts",
+        "exposure": 70
+      },
+      {
+        "emoji": "🩹",
+        "label": "Handling the playground drama",
+        "exposure": 5
+      },
+      {
+        "emoji": "📊",
+        "label": "Tracking who’s falling behind",
+        "exposure": 65
+      },
+      {
+        "emoji": "🎨",
+        "label": "Making a worksheet less boring",
+        "exposure": 80
+      },
+      {
+        "emoji": "🤝",
+        "label": "Talking a student through a rough day",
+        "exposure": 10
+      },
+      {
+        "emoji": "🔒",
+        "label": "Safeguarding students",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Teacher",
+    "aliases": [
+      "educator",
+      "schoolteacher",
+      "K–12 teacher"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📚",
+        "label": "Drafting setup instructions",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧭",
+        "label": "Finding the right product expert",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧪",
+        "label": "Trying the steps yourself",
+        "exposure": 45
+      },
+      {
+        "emoji": "📝",
+        "label": "Updating API reference pages",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔍",
+        "label": "Checking commands still work",
+        "exposure": 55
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Organizing a docs site",
+        "exposure": 80
+      },
+      {
+        "emoji": "🎤",
+        "label": "Interviewing engineers for details",
+        "exposure": 20
+      },
+      {
+        "emoji": "🔄",
+        "label": "Chasing changes before release",
+        "exposure": 25
+      },
+      {
+        "emoji": "💬",
+        "label": "Explaining jargon in plain English",
+        "exposure": 75
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Capturing screenshots and steps",
+        "exposure": 30
+      },
+      {
+        "emoji": "📋",
+        "label": "Maintaining release notes",
+        "exposure": 90
+      },
+      {
+        "emoji": "✅",
+        "label": "Getting accuracy sign-off",
+        "exposure": 25
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Technical writer",
+    "aliases": [
+      "Documentation writer",
+      "Tech writer",
+      "Technical author",
+      "Docs writer"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📝",
+        "label": "Writing session notes",
+        "exposure": 85
+      },
+      {
+        "emoji": "📅",
+        "label": "Scheduling appointments",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧠",
+        "label": "Planning coping strategies",
+        "exposure": 55
+      },
+      {
+        "emoji": "👂",
+        "label": "Listening for what’s unsaid",
+        "exposure": 10
+      },
+      {
+        "emoji": "💬",
+        "label": "Helping someone name a feeling",
+        "exposure": 15
+      },
+      {
+        "emoji": "📄",
+        "label": "Drafting treatment plans",
+        "exposure": 75
+      },
+      {
+        "emoji": "📞",
+        "label": "Coordinating with a doctor",
+        "exposure": 45
+      },
+      {
+        "emoji": "🚨",
+        "label": "Assessing a crisis in real time",
+        "exposure": 20
+      },
+      {
+        "emoji": "📚",
+        "label": "Reading up on a diagnosis",
+        "exposure": 70
+      },
+      {
+        "emoji": "🧾",
+        "label": "Submitting insurance claims",
+        "exposure": 90
+      },
+      {
+        "emoji": "🤝",
+        "label": "Building trust over weeks",
+        "exposure": 10
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Making the hard call on safety",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Therapist",
+    "aliases": [
+      "psychotherapist",
+      "counselor",
+      "clinical therapist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📡",
+        "label": "Monitoring market feeds",
+        "exposure": 90
+      },
+      {
+        "emoji": "📈",
+        "label": "Spotting price patterns",
+        "exposure": 85
+      },
+      {
+        "emoji": "⚡",
+        "label": "Routing orders quickly",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧮",
+        "label": "Managing position limits",
+        "exposure": 80
+      },
+      {
+        "emoji": "🌪️",
+        "label": "Reacting to market shocks",
+        "exposure": 45
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating block trades",
+        "exposure": 25
+      },
+      {
+        "emoji": "📊",
+        "label": "Explaining daily P&L",
+        "exposure": 65
+      },
+      {
+        "emoji": "🔔",
+        "label": "Watching risk alerts",
+        "exposure": 75
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Tuning execution strategies",
+        "exposure": 65
+      },
+      {
+        "emoji": "📞",
+        "label": "Calming nervous clients",
+        "exposure": 20
+      },
+      {
+        "emoji": "🧯",
+        "label": "Owning a bad trade",
+        "exposure": 10
+      },
+      {
+        "emoji": "☕",
+        "label": "Staring at screens all day",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Trader",
+    "aliases": [
+      "financial trader",
+      "stock trader",
+      "traders",
+      "trading desk trader"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🌐",
+        "label": "Translating routine emails",
+        "exposure": 95
+      },
+      {
+        "emoji": "📄",
+        "label": "Turning manuals into another language",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧠",
+        "label": "Drafting a first-pass translation",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔤",
+        "label": "Checking terminology consistency",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧹",
+        "label": "Polishing machine-translated text",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎭",
+        "label": "Keeping jokes and tone alive",
+        "exposure": 55
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Adapting slogans for local culture",
+        "exposure": 45
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Translating legal wording accurately",
+        "exposure": 40
+      },
+      {
+        "emoji": "🩺",
+        "label": "Handling medical nuance",
+        "exposure": 35
+      },
+      {
+        "emoji": "🎤",
+        "label": "Interpreting a live conversation",
+        "exposure": 25
+      },
+      {
+        "emoji": "🤝",
+        "label": "Clarifying what a speaker meant",
+        "exposure": 20
+      },
+      {
+        "emoji": "✅",
+        "label": "Taking responsibility for final wording",
+        "exposure": 20
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Translator",
+    "aliases": [
+      "language translator",
+      "翻译",
+      "localizer",
+      "translation specialist"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔎",
+        "label": "Searching flights and hotel options",
+        "exposure": 90
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Building a trip itinerary",
+        "exposure": 85
+      },
+      {
+        "emoji": "📨",
+        "label": "Sending quotes and confirmations",
+        "exposure": 90
+      },
+      {
+        "emoji": "🧾",
+        "label": "Checking fare rules and fees",
+        "exposure": 70
+      },
+      {
+        "emoji": "🎟️",
+        "label": "Booking tickets and rooms",
+        "exposure": 85
+      },
+      {
+        "emoji": "🛂",
+        "label": "Explaining entry requirements",
+        "exposure": 50
+      },
+      {
+        "emoji": "🧳",
+        "label": "Tailoring a trip to a real person",
+        "exposure": 35
+      },
+      {
+        "emoji": "☎️",
+        "label": "Rebooking a stranded traveler",
+        "exposure": 20
+      },
+      {
+        "emoji": "💳",
+        "label": "Untangling a payment snag",
+        "exposure": 40
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Calming someone whose flight vanished",
+        "exposure": 10
+      },
+      {
+        "emoji": "🤝",
+        "label": "Working with local tour partners",
+        "exposure": 20
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Owning a costly booking mistake",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Travel agent",
+    "aliases": [
+      "travel advisor",
+      "travel consultant",
+      "holiday planner",
+      "travel counsellor"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🛣️",
+        "label": "Driving long-haul routes",
+        "exposure": 10
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Planning around road closures",
+        "exposure": 55
+      },
+      {
+        "emoji": "🧾",
+        "label": "Logging hours and mileage",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔍",
+        "label": "Inspecting tires and brakes",
+        "exposure": 5
+      },
+      {
+        "emoji": "📦",
+        "label": "Securing freight straps",
+        "exposure": 0
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Checking load weights",
+        "exposure": 40
+      },
+      {
+        "emoji": "📻",
+        "label": "Coordinating with dispatch",
+        "exposure": 50
+      },
+      {
+        "emoji": "🅿️",
+        "label": "Finding truck parking",
+        "exposure": 35
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Handling roadside breakdowns",
+        "exposure": 10
+      },
+      {
+        "emoji": "🚧",
+        "label": "Backing into tight docks",
+        "exposure": 5
+      },
+      {
+        "emoji": "⛽",
+        "label": "Tracking fuel stops",
+        "exposure": 75
+      },
+      {
+        "emoji": "😴",
+        "label": "Staying alert past midnight",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Truck driver",
+    "aliases": [
+      "Trucker",
+      "Lorry driver",
+      "Commercial truck driver",
+      "Truckers"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🚘",
+        "label": "Driving passengers around",
+        "exposure": 10
+      },
+      {
+        "emoji": "📍",
+        "label": "Following pickup pins",
+        "exposure": 60
+      },
+      {
+        "emoji": "💬",
+        "label": "Making awkward small talk",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧳",
+        "label": "Loading the mystery suitcase",
+        "exposure": 0
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Dodging surprise roadwork",
+        "exposure": 45
+      },
+      {
+        "emoji": "⭐",
+        "label": "Keeping ratings respectable",
+        "exposure": 35
+      },
+      {
+        "emoji": "📱",
+        "label": "Handling trip cancellations",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧾",
+        "label": "Tracking rides and earnings",
+        "exposure": 85
+      },
+      {
+        "emoji": "🎧",
+        "label": "Helping a lost passenger",
+        "exposure": 25
+      },
+      {
+        "emoji": "🚦",
+        "label": "Picking a faster route",
+        "exposure": 65
+      },
+      {
+        "emoji": "🧼",
+        "label": "Cleaning up after riders",
+        "exposure": 0
+      },
+      {
+        "emoji": "🛑",
+        "label": "De-escalating backseat drama",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Uber driver",
+    "aliases": [
+      "Rideshare driver",
+      "Ride-share driver",
+      "Uber drivers",
+      "App driver"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🔎",
+        "label": "Searching job listings",
+        "exposure": 90
+      },
+      {
+        "emoji": "📄",
+        "label": "Tailoring a résumé",
+        "exposure": 90
+      },
+      {
+        "emoji": "✉️",
+        "label": "Writing cover letters",
+        "exposure": 90
+      },
+      {
+        "emoji": "🗓️",
+        "label": "Tracking application deadlines",
+        "exposure": 90
+      },
+      {
+        "emoji": "🎤",
+        "label": "Practicing interview answers",
+        "exposure": 75
+      },
+      {
+        "emoji": "🤝",
+        "label": "Networking with actual humans",
+        "exposure": 15
+      },
+      {
+        "emoji": "📞",
+        "label": "Calling about an application",
+        "exposure": 25
+      },
+      {
+        "emoji": "🧾",
+        "label": "Filing for benefits",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧠",
+        "label": "Keeping morale from face-planting",
+        "exposure": 10
+      },
+      {
+        "emoji": "🚌",
+        "label": "Getting to an interview",
+        "exposure": 5
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining the résumé gap",
+        "exposure": 20
+      },
+      {
+        "emoji": "💸",
+        "label": "Stretching the last grocery money",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 0,
+    "job": "Unemployed",
+    "aliases": [
+      "job seeker",
+      "between jobs",
+      "out of work",
+      "unemployed person"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📥",
+        "label": "Sorting startup pitches",
+        "exposure": 85
+      },
+      {
+        "emoji": "🔍",
+        "label": "Screening founder decks",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧮",
+        "label": "Modeling startup outcomes",
+        "exposure": 75
+      },
+      {
+        "emoji": "📰",
+        "label": "Tracking market trends",
+        "exposure": 85
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Interviewing founders",
+        "exposure": 25
+      },
+      {
+        "emoji": "🤝",
+        "label": "Winning allocation in rounds",
+        "exposure": 15
+      },
+      {
+        "emoji": "📚",
+        "label": "Checking customer references",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧭",
+        "label": "Judging founder grit",
+        "exposure": 10
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing investment memos",
+        "exposure": 80
+      },
+      {
+        "emoji": "💸",
+        "label": "Negotiating term sheets",
+        "exposure": 20
+      },
+      {
+        "emoji": "🪑",
+        "label": "Taking board seats",
+        "exposure": 15
+      },
+      {
+        "emoji": "🚪",
+        "label": "Saying no nicely",
+        "exposure": 25
+      }
+    ],
+    "typicalPay": 3,
+    "job": "Venture capitalist",
+    "aliases": [
+      "VC",
+      "venture capital investor",
+      "VC investor",
+      "venture capitalists"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "🐾",
+        "label": "Examining wiggly patients",
+        "exposure": 10
+      },
+      {
+        "emoji": "🩻",
+        "label": "Reading animal X-rays",
+        "exposure": 55
+      },
+      {
+        "emoji": "💉",
+        "label": "Giving vaccines and shots",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧪",
+        "label": "Running diagnostic tests",
+        "exposure": 35
+      },
+      {
+        "emoji": "💊",
+        "label": "Choosing medication doses",
+        "exposure": 45
+      },
+      {
+        "emoji": "✂️",
+        "label": "Treating cuts and wounds",
+        "exposure": 5
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining options to owners",
+        "exposure": 15
+      },
+      {
+        "emoji": "📋",
+        "label": "Writing visit notes",
+        "exposure": 65
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling animal emergencies",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧾",
+        "label": "Filing insurance paperwork",
+        "exposure": 80
+      },
+      {
+        "emoji": "🐕",
+        "label": "Reassuring scared pets",
+        "exposure": 0
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Making end-of-life calls",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Veterinarian",
+    "aliases": [
+      "vet",
+      "animal doctor",
+      "DVM"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "✂️",
+        "label": "Cut footage into a story that makes sense",
+        "exposure": 80
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Sort clips named final_final_REALFINAL",
+        "exposure": 90
+      },
+      {
+        "emoji": "🎧",
+        "label": "Clean up audio and remove awkward silences",
+        "exposure": 85
+      },
+      {
+        "emoji": "📝",
+        "label": "Make captions and fix the names AI mangled",
+        "exposure": 90
+      },
+      {
+        "emoji": "🎨",
+        "label": "Color-correct shots from five different cameras",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎵",
+        "label": "Find music that fits and clears the brief",
+        "exposure": 55
+      },
+      {
+        "emoji": "📐",
+        "label": "Reframe a video for every platform shape",
+        "exposure": 85
+      },
+      {
+        "emoji": "💬",
+        "label": "Turn vague notes into precise edits",
+        "exposure": 60
+      },
+      {
+        "emoji": "🔄",
+        "label": "Export versions and survive feedback round six",
+        "exposure": 90
+      },
+      {
+        "emoji": "🔍",
+        "label": "Check sync, typos, and continuity before delivery",
+        "exposure": 60
+      },
+      {
+        "emoji": "🤝",
+        "label": "Align the cut with a client's actual intent",
+        "exposure": 25
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Untangle missing media and broken project files",
+        "exposure": 45
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Video editor",
+    "aliases": [
+      "film editor",
+      "post-production editor",
+      "video post editor",
+      "editor"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📝",
+        "label": "Taking an order with three substitutions",
+        "exposure": 20
+      },
+      {
+        "emoji": "🍽️",
+        "label": "Carrying a full tray through a crowded room",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Remembering the specials and allergen notes",
+        "exposure": 80
+      },
+      {
+        "emoji": "🧾",
+        "label": "Splitting a bill six ways",
+        "exposure": 90
+      },
+      {
+        "emoji": "📦",
+        "label": "Restocking napkins and silverware",
+        "exposure": 20
+      },
+      {
+        "emoji": "🗣️",
+        "label": "Explaining a dish to a skeptical diner",
+        "exposure": 15
+      },
+      {
+        "emoji": "⏱️",
+        "label": "Keeping a table's courses timed just right",
+        "exposure": 15
+      },
+      {
+        "emoji": "🙂",
+        "label": "Smoothing over a meal that started badly",
+        "exposure": 10
+      },
+      {
+        "emoji": "📱",
+        "label": "Entering orders into the POS",
+        "exposure": 85
+      },
+      {
+        "emoji": "🥤",
+        "label": "Refilling drinks without being asked",
+        "exposure": 5
+      },
+      {
+        "emoji": "🧠",
+        "label": "Remembering who ordered decaf",
+        "exposure": 10
+      },
+      {
+        "emoji": "⚠️",
+        "label": "Catching an allergy before food hits the table",
+        "exposure": 10
+      }
+    ],
+    "typicalPay": 1,
+    "job": "Waiter",
+    "aliases": [
+      "server",
+      "waitstaff",
+      "restaurant server",
+      "waitress"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "📦",
+        "label": "Picking orders from shelves",
+        "exposure": 10
+      },
+      {
+        "emoji": "📮",
+        "label": "Packing boxes for shipping",
+        "exposure": 20
+      },
+      {
+        "emoji": "🏷️",
+        "label": "Scanning inventory barcodes",
+        "exposure": 75
+      },
+      {
+        "emoji": "🚜",
+        "label": "Operating a forklift",
+        "exposure": 5
+      },
+      {
+        "emoji": "📋",
+        "label": "Checking inbound deliveries",
+        "exposure": 35
+      },
+      {
+        "emoji": "🧮",
+        "label": "Reconciling stock counts",
+        "exposure": 65
+      },
+      {
+        "emoji": "🪜",
+        "label": "Reaching high storage racks",
+        "exposure": 0
+      },
+      {
+        "emoji": "🛠️",
+        "label": "Clearing conveyor jams",
+        "exposure": 5
+      },
+      {
+        "emoji": "🦺",
+        "label": "Following safety procedures",
+        "exposure": 10
+      },
+      {
+        "emoji": "📦",
+        "label": "Labeling outgoing pallets",
+        "exposure": 45
+      },
+      {
+        "emoji": "📊",
+        "label": "Updating warehouse systems",
+        "exposure": 80
+      },
+      {
+        "emoji": "💪",
+        "label": "Moving awkward heavy boxes",
+        "exposure": 0
+      }
+    ],
+    "typicalPay": 2,
+    "job": "Warehouse worker",
+    "aliases": [
+      "warehouse associate",
+      "picker packer",
+      "stockroom worker",
+      "material handler"
+    ]
+  },
+  {
+    "chips": [
+      {
+        "emoji": "💡",
+        "label": "Pitching video ideas",
+        "exposure": 50
+      },
+      {
+        "emoji": "📝",
+        "label": "Writing scripts and hooks",
+        "exposure": 75
+      },
+      {
+        "emoji": "🔎",
+        "label": "Researching a video topic",
+        "exposure": 75
+      },
+      {
+        "emoji": "🎥",
+        "label": "Filming on camera",
+        "exposure": 15
+      },
+      {
+        "emoji": "🎙️",
+        "label": "Recording voiceovers",
+        "exposure": 45
+      },
+      {
+        "emoji": "✂️",
+        "label": "Editing clips and adding captions",
+        "exposure": 80
+      },
+      {
+        "emoji": "🖼️",
+        "label": "Making thumbnails",
+        "exposure": 85
+      },
+      {
+        "emoji": "📈",
+        "label": "Checking views and retention graphs",
+        "exposure": 75
+      },
+      {
+        "emoji": "💬",
+        "label": "Replying to spicy comments",
+        "exposure": 35
+      },
+      {
+        "emoji": "🤝",
+        "label": "Negotiating sponsor deals",
+        "exposure": 30
+      },
+      {
+        "emoji": "📅",
+        "label": "Keeping the upload schedule alive",
+        "exposure": 65
+      },
+      {
+        "emoji": "🚨",
+        "label": "Handling a sudden channel controversy",
+        "exposure": 15
+      }
+    ],
+    "typicalPay": 1,
+    "job": "YouTuber",
+    "aliases": [
+      "YouTube creator",
+      "video creator",
+      "YouTube influencer",
+      "YouTube personality"
+    ]
+  }
+]
