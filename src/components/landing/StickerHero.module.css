@@ -1,0 +1,280 @@
+/* "Sticker pan" landing hero. Its light palette lives here, on top of the app's charred theme tokens. */
+.hero {
+  --cream: #fff4e3;
+  --paper: #ffffff;
+  --ink: #1d120c;
+  --ink-soft: #4a3426;
+  --ink-muted: #6b4a35;
+  --rust: #a33a12;
+  --rule: #d9bfa3;
+  --yolk: #ffc93c;
+  --live: #e2361b;
+  --pan: #2b1d15;
+  --pan-inside: #3b2a20;
+  --sweat: #bfe6ff;
+  --radius-panel: 28px;
+  --radius-button: 16px;
+  --border: 3px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  overflow: hidden;
+  padding: 28px 22px 24px;
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius-panel);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--color-flame);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kicker {
+  color: var(--rust);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: ping 1.6s infinite;
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(52px, 13vw, 84px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.underlined {
+  position: relative;
+  white-space: nowrap;
+}
+
+.underlined svg {
+  position: absolute;
+  left: -4%;
+  bottom: -0.12em;
+  width: 108%;
+  height: 0.32em;
+}
+
+.underlined path {
+  fill: none;
+  stroke: var(--color-flame);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.sub {
+  max-width: 30ch;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.button {
+  min-height: 56px;
+  padding: 0 26px;
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius-button);
+  background: var(--color-flame);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+}
+
+.note {
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Mascot */
+.pan {
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.steam {
+  stroke: var(--ink);
+  opacity: 0.55;
+}
+
+.panMetal {
+  fill: var(--pan);
+  stroke: var(--ink);
+}
+
+.panInside {
+  fill: var(--pan-inside);
+}
+
+.egg {
+  transform-origin: 150px 190px;
+  animation: wobble 3.2s ease-in-out infinite;
+}
+
+.white {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+.yolk {
+  fill: var(--yolk);
+  stroke: var(--ink);
+}
+
+.face {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.sweat {
+  fill: var(--sweat);
+  stroke: var(--ink);
+}
+
+/* Tier ladder */
+.ladder {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--rule);
+}
+
+.ladder p {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ladder ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder li {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ladder li.middle {
+  background: var(--yolk);
+}
+
+.ladder li.worst {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: 40px 40px 32px;
+  }
+
+  .grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(-2.5deg) translateY(2px);
+  }
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg,
+  .dot {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}
