@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chart } from "./Chart";
 import { Leaderboard } from "./Leaderboard";
+import { RoomPill, useRoomStats, YouVsRoom } from "./YouVsRoom";
 import { StickerHero } from "./landing/StickerHero";
 import { Egg } from "./ui/Egg";
 import { DonenessBar, ErrorNote, FocusCard, StepDots, TopBar, ui } from "./ui/Flow";
@@ -301,10 +302,8 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
   const [error, setError] = useState<string | null>(null);
   const tier = TIERS.find((t) => t.name === me.tier) ?? TIERS[0];
   const tag = AI_TAGS[me.ai_tag];
-  const percentile = useMemo(() => {
-    const others = people.filter((p) => p.id !== me.id);
-    return others.length ? Math.round((others.filter((p) => p.score < me.score).length / others.length) * 100) : null;
-  }, [people, me.id, me.score]);
+  // Refetch the room's counts whenever someone new lands on the board.
+  const room = useRoomStats(me, people.length);
   const km = gooseKm(me.exposure, me.pay);
   const escape = escapeFor(me.escape_plan);
   const jason = me.answers.json === "iam";
@@ -338,7 +337,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         <DonenessBar score={me.score} tierName={me.tier} />
         <ul className={r.facts}>
           <li className={ui.pill}>{tag.emoji} {tag.label}</li>
-          {percentile !== null && <li className={ui.pill}>more cooked than {percentile}% of the room</li>}
+          <RoomPill state={room.state} me={me} />
           <li className={ui.pill}>🪿 {km} km to the goose farm</li>
           {jason && <li className={ui.pill}>🪪 Jason detected</li>}
         </ul>
@@ -356,6 +355,8 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
           </div>
         </div>
       </FocusCard>
+
+      <YouVsRoom state={room.state} retry={room.retry} me={me} />
 
       <section id="escape" className={`${ui.panel} scroll-mt-4`} aria-labelledby="escape-title">
         <h2 id="escape-title" className={ui.panelTitle}>Pick your escape plan</h2>

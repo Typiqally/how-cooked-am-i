@@ -219,10 +219,6 @@ const GENERIC: Chip[] = [
   c("fixing", "🧯", "Fixing things when they break", 45),
 ];
 
-export function normalizeJob(job: string): string {
-  return job.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
-}
-
 /** Built-in set for a job title, or null when no keyword matches. */
 export function builtInChips(job: string): ChipSet | null {
   const title = job.trim();
