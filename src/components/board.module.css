@@ -1,0 +1,270 @@
+/* The board: chart + X-style timeline. Tokens come from globals.css. */
+
+/* ---------- Chart ---------- */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.hot {
+  fill: var(--error-bg);
+}
+
+.axis line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  opacity: 0.3;
+}
+
+.corner text {
+  fill: var(--muted);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.axisLabel {
+  fill: var(--muted);
+  font-size: 17px;
+}
+
+.dot {
+  fill: var(--yolk);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.landmark {
+  fill: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.me {
+  fill: var(--flame);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.youTag {
+  fill: var(--ink);
+}
+
+.youText {
+  fill: var(--cream);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  left: 16px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--flame);
+}
+
+.tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.search {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream-deep);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.search input::placeholder {
+  color: var(--placeholder);
+}
+
+.feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post:last-child {
+  border-bottom: 0;
+}
+
+.me {
+  background: var(--me-bg);
+  box-shadow: inset 4px 0 0 var(--flame);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.avCool {
+  background: var(--heat-cool);
+}
+
+.avMid {
+  background: var(--yolk);
+}
+
+.avHot {
+  background: var(--heat-hot);
+}
+
+.avDead {
+  background: var(--ink-soft);
+}
+
+.body {
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.head b {
+  min-width: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.youBadge {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 12px;
+  vertical-align: 2px;
+}
+
+.rank {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.score {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--flame);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 36px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty b {
+  margin-top: 6px;
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 22px;
+}

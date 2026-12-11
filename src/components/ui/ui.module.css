@@ -1,0 +1,444 @@
+/* Shared building blocks for the "cream kitchen" flow. Colours, radii and shadows come from globals.css. */
+
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- App bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.wordmark {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.wordmark span {
+  color: var(--rust);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.liveDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+/* ---------- Focused card ---------- */
+.card {
+  margin-top: 12px;
+  padding: 28px 20px 22px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--skeleton);
+}
+
+.dots i.done {
+  background: var(--ink);
+}
+
+.dots i.now {
+  width: 26px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  background: var(--flame);
+}
+
+.question {
+  margin-top: 22px;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: clamp(32px, 8.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+/* ---------- Answers ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 124px;
+  padding: 14px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  box-shadow: var(--shadow-press);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: 88px;
+}
+
+.tileEmoji {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.tile:active,
+.button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* ---------- Buttons and fields ---------- */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 24px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--flame);
+  box-shadow: var(--shadow-press);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.button:disabled {
+  background: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-fg);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.buttonInk {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.buttonGhost {
+  min-height: 50px;
+  padding: 0 12px;
+  border-width: 2px;
+  background: var(--paper);
+  box-shadow: none;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.buttonAuto {
+  width: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 18px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+  font-weight: 500;
+}
+
+.input:focus-visible {
+  outline-offset: 2px;
+}
+
+.inputSmall {
+  min-height: 52px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.example {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px dashed var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Chips ---------- */
+.group {
+  margin-top: 20px;
+}
+
+.groupLabel {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chipsStart {
+  justify-content: flex-start;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--yolk);
+}
+
+.chip:disabled {
+  cursor: progress;
+}
+
+.skeleton {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.skeleton i {
+  height: 44px;
+  border-radius: 999px;
+  background: var(--skeleton);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.dock {
+  position: sticky;
+  bottom: 12px;
+  margin-top: 22px;
+}
+
+/* ---------- Feedback ---------- */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 2px solid var(--rust);
+  border-radius: var(--radius-sm);
+  background: var(--error-bg);
+  color: var(--error-fg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.toast {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--flame);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: toast-in 220ms var(--ease-out) both;
+}
+
+/* ---------- Secondary panels ---------- */
+.panel {
+  margin-top: 18px;
+  padding: 20px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.panelTitle {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.panelLead {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 40px 44px 30px;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .button:not(:disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .buttonGhost:hover {
+    box-shadow: none;
+    background: var(--cream-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .button {
+    transition: none;
+  }
+
+  .skeleton i,
+  .toast {
+    animation: none;
+  }
+}
