@@ -378,6 +378,13 @@
   color: var(--paper);
 }
 
+/* Typed task row under the checklist: input and its Add button on one line. */
+.addTask {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .skeleton {
   margin-top: 22px;
 }
