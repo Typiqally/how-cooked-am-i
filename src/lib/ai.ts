@@ -29,7 +29,7 @@ export const QUICK_ANSWER_OPTIONS = {
   anthropic: { thinking: { type: "disabled" } } satisfies AnthropicLanguageModelOptions,
 };
 
-export function logAiError(event: string, err: unknown) {
+export function logAiError(event: string, err: unknown, context: Record<string, unknown> = {}) {
   // Finish reason and token split tell a cap hit ("length", mostly reasoning tokens)
   // apart from a schema or parse failure.
   const detail = NoObjectGeneratedError.isInstance(err)
@@ -40,5 +40,5 @@ export function logAiError(event: string, err: unknown) {
         model: err.response?.modelId,
       }
     : {};
-  console.error(JSON.stringify({ event, message: err instanceof Error ? err.message : String(err), ...detail }));
+  console.error(JSON.stringify({ event, ...context, message: err instanceof Error ? err.message : String(err), ...detail }));
 }
