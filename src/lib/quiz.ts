@@ -2,7 +2,7 @@
 // so the server recomputes the score instead of trusting the client.
 
 export type Option = { id: string; emoji: string; label: string; mod?: number };
-export type QuestionId = "intern" | "blame" | "ai" | "json" | "pay";
+export type QuestionId = "intern" | "blame" | "json" | "pay";
 /** Questions no longer asked whose answers still sit in stored entries. */
 export type RetiredQuestionId = "beach";
 type ScoredQuestionId = QuestionId | RetiredQuestionId;
@@ -30,15 +30,6 @@ export const QUESTIONS: Question[] = [
     options: [
       { id: "notme", emoji: "😎", label: "Not me", mod: 10 },
       { id: "me", emoji: "⚖️", label: "Literally me", mod: -15 },
-    ],
-  },
-  {
-    id: "ai",
-    prompt: "How much of your day does ChatGPT already do?",
-    options: [
-      { id: "most", emoji: "🤖", label: "Most of it" },
-      { id: "some", emoji: "💌", label: "Some" },
-      { id: "none", emoji: "🙅", label: "None" },
     ],
   },
   {
@@ -90,6 +81,7 @@ export const ESCAPE_PLANS: Option[] = [
   { id: "assistant", emoji: "🫡", label: "Apply to be its assistant" },
 ];
 
+/** "denial" is no longer assigned (it came from the retired ChatGPT question) but stays for stored entries. */
 export type AiTag = "cooking" | "denial" | "meat_proxy";
 export type Tier = { name: string; min: number; emoji: string };
 
@@ -222,11 +214,8 @@ function titleCase(id: string): string {
   return id.charAt(0).toUpperCase() + id.slice(1);
 }
 
-export function aiTag(chips: Chip[], a: Answers): AiTag {
-  if (a.json === "guy") return "meat_proxy";
-  if (a.ai === "none") return "denial";
-  if (a.ai === "most" && taskExposure(chips) >= 75) return "meat_proxy";
-  return "cooking";
+export function aiTag(a: Answers): AiTag {
+  return a.json === "guy" ? "meat_proxy" : "cooking";
 }
 
 export function payLevel(a: Answers, typicalPay: number): { pay: number; hidden: boolean } {

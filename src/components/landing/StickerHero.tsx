@@ -37,7 +37,7 @@ export function StickerHero({ count, onStart }: Props) {
             <button type="button" className={styles.button} onClick={onStart}>
               Find out <span aria-hidden="true">🔥</span>
             </button>
-            <span className={styles.note}>7 questions · 25 seconds</span>
+            <span className={styles.note}>6 questions · 20 seconds</span>
           </div>
         </div>
         <WorriedEgg />
