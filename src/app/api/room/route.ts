@@ -8,7 +8,9 @@ import { browserSupabase } from "@/lib/supabase";
 const RPC_TIMEOUT_MS = 5000;
 
 // The counts don't depend on who asks, only on the job and pay band, so the CDN serves one copy
-// per URL to everyone. That bounds database work to about one query per URL per 15 s, whatever the traffic.
+// per URL to everyone: about one database query per distinct URL per 15 s. Callers choose the job
+// string, so many distinct jobs (or direct room_stats RPC calls with the public key) still reach the
+// database; past ~100k rows, move the counts to a trigger-maintained table.
 const CACHED = "public, max-age=0, s-maxage=15, stale-while-revalidate=60";
 
 const Query = z.object({

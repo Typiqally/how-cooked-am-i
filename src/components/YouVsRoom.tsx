@@ -17,8 +17,8 @@ import { ui } from "./ui/Flow";
 import styles from "./room.module.css";
 
 const FETCH_TIMEOUT_MS = 8000;
-// New entries arrive over Realtime in bursts; wait for a quiet moment before asking again.
-const REFRESH_DEBOUNCE_MS = 2500;
+// New entries can arrive every second in a packed room: refresh at most this often, never starve.
+const REFRESH_MIN_INTERVAL_MS = 2500;
 
 export type RoomState = { status: "loading" } | { status: "error" } | { status: "ready"; stats: RoomStats };
 
@@ -29,14 +29,19 @@ export type RoomState = { status: "loading" } | { status: "error" } | { status: 
 export function useRoomStats(me: Submission, refreshKey: number): { state: RoomState; retry: () => void } {
   const [state, setState] = useState<RoomState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const first = useRef(true);
+  const lastStart = useRef(0);
+  const lastAttempt = useRef(attempt);
   const url = `/api/room?${new URLSearchParams({ job: normalizeJob(me.job), pay: String(me.pay) })}`;
 
   useEffect(() => {
     const controller = new AbortController();
-    const delay = first.current ? 0 : REFRESH_DEBOUNCE_MS;
-    first.current = false;
+    // Throttle, not debounce: the wait counts from the last fetch, so a steady stream of new
+    // entries still refreshes every interval. The first load and "Try again" go right away.
+    const retried = lastAttempt.current !== attempt;
+    lastAttempt.current = attempt;
+    const delay = retried || lastStart.current === 0 ? 0 : Math.max(0, lastStart.current + REFRESH_MIN_INTERVAL_MS - Date.now());
     const timer = setTimeout(async () => {
+      lastStart.current = Date.now();
       try {
         const res = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]) });
         if (!res.ok) throw new Error(`room ${res.status}`);
