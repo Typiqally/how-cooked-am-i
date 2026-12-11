@@ -465,23 +465,27 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
 
 /** Where the score comes from: the tasks set the base, every answer adds or subtracts. */
 function ScoreBreakdownCard({ me }: { me: Submission }) {
-  const { parts, raw, score } = storedBreakdown({
+  const { parts, raw, score, judged } = storedBreakdown({
     exposure: me.exposure,
     score: me.score,
     taskCount: me.task_scores.length,
     answers: me.answers,
   });
   const rows = [
-    ...parts.map((p, i) => ({ key: p.id, emoji: p.emoji, label: p.label, detail: p.detail, value: i === 0 ? String(p.points) : signed(p.points), points: i === 0 ? 0 : p.points })),
+    ...parts.map((p, i) => ({ key: p.id, emoji: p.emoji, label: p.label, detail: p.detail, reason: p.reason, value: i === 0 ? String(p.points) : signed(p.points), points: i === 0 ? 0 : p.points })),
     ...(raw !== score
-      ? [{ key: "cap", emoji: raw > 100 ? "🧯" : "🧊", label: raw > 100 ? "Capped at 100" : "Floored at 0", detail: `You actually scored ${raw}`, value: signed(score - raw), points: 0 }]
+      ? [{ key: "cap", emoji: raw > 100 ? "🧯" : "🧊", label: raw > 100 ? "Capped at 100" : "Floored at 0", detail: `You actually scored ${raw}`, reason: undefined, value: signed(score - raw), points: 0 }]
       : []),
   ];
 
   return (
     <section className={ui.panel} aria-labelledby="breakdown-title">
       <h2 id="breakdown-title" className={ui.panelTitle}>Where your cooked comes from</h2>
-      <p className={ui.panelLead}>Your tasks set the base. Every answer adds or takes off points.</p>
+      <p className={ui.panelLead}>
+        {judged
+          ? "Your tasks set the base. The AI judged what each answer adds or takes off for your job."
+          : "Your tasks set the base. Every answer adds or takes off points."}
+      </p>
       <ul className="mt-2">
         {rows.map((row) => (
           <li key={row.key} className={r.part}>
@@ -489,6 +493,7 @@ function ScoreBreakdownCard({ me }: { me: Submission }) {
             <span className="min-w-0">
               <b className="block">{row.label}</b>
               <span className={r.partDetail}>{row.detail}</span>
+              {row.reason && <span className={r.partReason}>{row.reason}</span>}
             </span>
             <b className={`${r.partValue} ${ui.num} ${row.points > 0 ? r.up : ""}`}>{row.value}</b>
           </li>

@@ -5,8 +5,8 @@ export type Submission = {
   display_name: string;
   job: string;
   tasks: string[];
-  /** Quiz answers by question id, plus level, level_mod and specialty. */
-  answers: Record<string, string | number | null>;
+  /** Quiz answers by question id, plus level, level_mod, specialty and the AI's points. */
+  answers: Record<string, unknown>;
   exposure: number;
   pay: number;
   pay_hidden: boolean;

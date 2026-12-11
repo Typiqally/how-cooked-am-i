@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { PUBLIC_COLUMNS } from "@/lib/supabase";
-import { QUESTIONS, aiTag, cookedScore, isComplete, payLevel, taskExposure, tierFor, JSON_WHO_LINE } from "@/lib/quiz";
+import { QUESTIONS, aiTag, isComplete, payLevel, scoreBreakdown, taskExposure, tierFor, JSON_WHO_LINE } from "@/lib/quiz";
 import { MAX_CUSTOM_TASKS, mergeChips, splitCustomTasks } from "@/lib/custom-tasks";
 import { scoreCustomTasks } from "@/lib/custom-task-scores";
 import { aiMissLimits, withinLimits } from "@/lib/rate-limit";
@@ -68,13 +68,22 @@ export async function POST(req: Request) {
   const level = levelRow?.options.find((o) => o.id === body.level);
   const specialty = set.rows.find((r) => r.id === "specialty")?.options.find((o) => o.id === body.specialty);
 
-  const score = cookedScore(chips, answers, level?.mod ?? 0);
   const exposure = Math.round(taskExposure(chips));
   const tag = aiTag(answers);
-  const tier = tierFor(score);
   const { pay, hidden } = payLevel(answers, set.typicalPay);
 
-  const ai = await roastFor({ job, chips, answers, score, tier: tier.name });
+  // The AI judges the answers for this job; the server sums and clamps the points, and
+  // falls back to the fixed formula when the AI is missing, fails or times out.
+  const ai = await roastFor({ job, level: level?.label, chips, answers, exposure });
+  const points = ai?.points ?? null;
+  const { score } = scoreBreakdown({
+    exposure,
+    taskCount: chips.length,
+    answers,
+    level: level ? { id: level.id, mod: level.mod ?? 0 } : null,
+    points,
+  });
+  const tier = tierFor(score);
   const roast = ai ?? fallbackRoast(job, score, chips);
   const roastLine = answers.json === "who" ? `${roast.roast} ${JSON_WHO_LINE}` : roast.roast;
 
@@ -85,7 +94,14 @@ export async function POST(req: Request) {
       display_name: `Anonymous ${job}`.slice(0, 40),
       job,
       tasks: chips.map((c) => c.label),
-      answers: { ...answers, level: level?.id ?? null, level_mod: level?.mod ?? 0, specialty: specialty?.label ?? null },
+      answers: {
+        ...answers,
+        level: level?.id ?? null,
+        level_mod: level?.mod ?? 0,
+        specialty: specialty?.label ?? null,
+        // The breakdown on the result page reads these back, so its parts add up to the score.
+        ...(points ? { points } : {}),
+      },
       exposure: Math.min(100, Math.max(0, exposure)),
       pay,
       pay_hidden: hidden,
@@ -109,7 +125,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
   }
 
-  console.log(JSON.stringify({ event: "submitted", requestId, score, tier: tier.name, set: set.key, ai: ai !== null, customTasks: custom.chips.length, customAi: custom.ai }));
+  console.log(JSON.stringify({ event: "submitted", requestId, score, tier: tier.name, set: set.key, ai: ai !== null, scoredBy: points ? "ai" : "formula", customTasks: custom.chips.length, customAi: custom.ai }));
   const res = NextResponse.json({ submission: insert.data, alreadyCooked: false });
   res.cookies.set(VISITOR_COOKIE, me.id, visitorCookieOptions);
   return res;

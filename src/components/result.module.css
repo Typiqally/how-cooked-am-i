@@ -161,6 +161,14 @@
   white-space: nowrap;
 }
 
+.partReason {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
 .partValue {
   font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: 20px;
