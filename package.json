@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.119",
+    "@ai-sdk/openai": "^4.0.133",
     "@supabase/supabase-js": "^2.120.0",
     "ai": "^7.1.4",
     "next": "16.5.1",
