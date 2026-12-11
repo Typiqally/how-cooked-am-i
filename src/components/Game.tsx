@@ -13,6 +13,7 @@ import {
   cookedScore,
   escapeFor,
   gooseKm,
+  storedBreakdown,
   type Answers,
   type ChipSet,
   type QuestionId,
@@ -362,6 +363,8 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         </a>
       </div>
 
+      <ScoreBreakdownCard me={me} />
+
       {me.task_scores.length > 0 && (
         <div className="space-y-2">
           <h3 className="text-lg font-bold">Your tasks, judged</h3>
@@ -394,5 +397,47 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         )}
       </div>
     </section>
+  );
+}
+
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
+
+/** Where the score comes from: the tasks set the base, every answer adds or subtracts. */
+function ScoreBreakdownCard({ me }: { me: Submission }) {
+  const { parts, raw, score } = storedBreakdown({
+    exposure: me.exposure,
+    score: me.score,
+    taskCount: me.task_scores.length,
+    answers: me.answers,
+  });
+  const rows = [
+    ...parts.map((p, i) => ({ key: p.id, emoji: p.emoji, label: p.label, detail: p.detail, value: i === 0 ? String(p.points) : signed(p.points), points: i === 0 ? 0 : p.points })),
+    ...(raw !== score
+      ? [{ key: "cap", emoji: raw > 100 ? "🧯" : "🧊", label: raw > 100 ? "Capped at 100" : "Floored at 0", detail: `You actually scored ${raw}`, value: signed(score - raw), points: 0 }]
+      : []),
+  ];
+
+  return (
+    <div className="space-y-2">
+      <h3 className="text-lg font-bold">Where your cooked comes from</h3>
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+        {rows.map((r) => (
+          <li key={r.key} className="flex items-center gap-3 px-4 py-3">
+            <span className="text-2xl" aria-hidden>{r.emoji}</span>
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold">{r.label}</div>
+              <div className="truncate text-sm text-muted">{r.detail}</div>
+            </div>
+            <span className={`shrink-0 text-lg font-bold tabular-nums ${r.points > 0 ? "text-flame" : r.points < 0 ? "text-ember" : "text-foreground"}`}>
+              {r.value}
+            </span>
+          </li>
+        ))}
+        <li className="flex items-center justify-between bg-background/40 px-4 py-3 font-bold">
+          <span>Total</span>
+          <span className="text-xl tabular-nums text-flame">{score}% cooked</span>
+        </li>
+      </ul>
+    </div>
   );
 }
