@@ -32,7 +32,7 @@ export function StickerHero({ count, onStart }: Props) {
               </svg>
             </span>
           </h1>
-          <p className={styles.sub}>A few dumb questions about your job. AI rates how replaceable you are, then roasts you.</p>
+          <p className={styles.sub}>A few dumb questions about your job (or lack of one). AI rates how replaceable you are, then roasts you.</p>
           <div className={styles.cta}>
             <button type="button" className={styles.button} onClick={onStart}>
               Find out <span aria-hidden="true">🔥</span>

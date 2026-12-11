@@ -28,15 +28,17 @@ const elapsedSince = (t: number) => Date.now() - t;
 type Phase = "intro" | "job" | "tasks" | "quiz" | "cooking" | "result";
 
 const LOADING_LINES = [
-  "Asking Claude if it could do your job… it said \"easily\".",
+  "Asking Claude if it could replace you… it said \"easily\".",
   "Searching your answers for \"synergy\"…",
   "Measuring your distance to the goose farm…",
   "Preheating the oven…",
 ];
 
 const JOB_EXAMPLES = ["Excel whisperer", "Software engineer (for now)", "\"Founder\""];
-/** Tap-to-fill jobs; each matches a built-in chip set, so the next screen needs no AI call. */
+/** Tap-to-fill answers; each matches a built-in chip set, so the next screen needs no AI call. */
 const JOB_PICKS = ["Software engineer", "Designer", "Product manager", "Founder"];
+/** For players without a job title, so nobody is stuck on the first screen. */
+const NO_JOB_PICKS = ["Student", "Between jobs", "Retired", "Stay-at-home parent"];
 /** Job step + task step + one per question. */
 const TOTAL_STEPS = QUESTIONS.length + 2;
 
@@ -195,13 +197,13 @@ function Quiz({ phase, setPhase, onDone }: {
     return (
       <FocusCard labelledBy="q-job">
         <StepDots current={1} total={TOTAL_STEPS} label="Step" />
-        <h1 id="q-job" className={ui.question}>What do they pay you to do?</h1>
+        <h1 id="q-job" className={ui.question}>What do you do?</h1>
         <form className="mt-6" onSubmit={(e) => { e.preventDefault(); if (job.trim()) { loadChips(); setPhase("tasks"); } }}>
           <input autoFocus value={job} maxLength={60} onChange={(e) => setJob(e.target.value)} onBlur={loadChips}
             aria-labelledby="q-job" placeholder={JOB_EXAMPLES[example]} className={ui.input} />
           <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div className={ui.examples}>
-            {JOB_PICKS.map((p) => (
+            {[...JOB_PICKS, ...NO_JOB_PICKS].map((p) => (
               <button key={p} type="button" className={ui.example} onClick={() => setJob(p)}>{p}</button>
             ))}
           </div>
@@ -216,7 +218,7 @@ function Quiz({ phase, setPhase, onDone }: {
       <FocusCard labelledBy="q-tasks">
         <StepDots current={2} total={TOTAL_STEPS} label="Step" />
         <h1 id="q-tasks" className={ui.question}>What do you actually do all day?</h1>
-        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for a ${job}…`}</p>
+        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for "${job}"…`}</p>
         {!set ? (
           <div className={`${ui.taskList} ${ui.skeleton}`} aria-hidden="true">
             {Array.from({ length: 8 }, (_, i) => <i key={i} />)}

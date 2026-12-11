@@ -1,6 +1,6 @@
 // Built-in task chip sets, matched by keywords in the job title. These work without AI,
 // and their scores are the reference the AI is asked to stay consistent with.
-import { GOOSE_CHIP, type Chip, type ChipRow, type ChipSet } from "./quiz";
+import { GOOSE_CHIP, type Chip, type ChipRow, type ChipSet } from "./quiz.ts";
 
 const c = (id: string, emoji: string, label: string, exposure: number): Chip => ({ id, emoji, label, exposure });
 
@@ -28,7 +28,97 @@ const ENGINEER_ROWS: ChipRow[] = [
   },
 ];
 
-const SETS: { key: string; match: RegExp; typicalPay: number; rows: ChipRow[]; chips: Chip[] }[] = [
+type BuiltInSet = { key: string; match: RegExp; typicalPay: number; rows: ChipRow[]; chips: Chip[] };
+
+/**
+ * For players without a job title. Checked before the job sets, so "retired engineer"
+ * or "CS student" gets the life they have now, not the job they had or will have.
+ * Anchored where a real job shares the word ("student advisor", "parent coach").
+ */
+const NO_JOB_SETS: BuiltInSet[] = [
+  {
+    key: "student",
+    match: /student$|^studying\b|^phd( candidate)?$|^undergrad/i,
+    typicalPay: 0,
+    rows: [],
+    chips: [
+      c("essays", "📝", "Writing essays", 95),
+      c("readings", "📚", "Doing the readings", 85),
+      c("problemsets", "🧮", "Problem sets", 85),
+      c("slides", "📊", "Group project slides", 85),
+      c("extensions", "📧", "Emailing for extensions", 95),
+      c("citations", "🔍", "Research and citations", 85),
+      c("cramming", "🧠", "Cramming for exams", 60),
+      c("presenting", "🗣️", "Presenting to the class", 35),
+      c("exams", "✍️", "Sitting exams in a hall", 15),
+      c("lab", "🧪", "Lab work", 25),
+      c("sidejob", "☕", "Part-time job at a café", 15),
+      c("social", "🍻", "Student society nights", 5),
+    ],
+  },
+  {
+    key: "between-jobs",
+    match: /\bunemployed\b|between jobs|^job.?(hunting|seeking|seeker|searching)$|looking for (a )?(job|work)|^laid off|out of work|jobless/i,
+    typicalPay: 0,
+    rows: [],
+    chips: [
+      c("coverletters", "📄", "Writing cover letters", 95),
+      c("cv", "🧾", "Tailoring my CV for the 40th time", 90),
+      c("applying", "🔁", "Mass-applying on LinkedIn", 95),
+      c("boards", "📱", "Refreshing job boards", 85),
+      c("assignments", "🧠", "Take-home assignments", 80),
+      c("paperwork", "🏛️", "Benefits paperwork", 80),
+      c("learning", "📚", "Learning a new skill", 60),
+      c("freelance", "💼", "Freelance gigs on the side", 60),
+      c("recruiters", "📞", "Calling recruiters back", 40),
+      c("interviews", "🎤", "Job interviews", 35),
+      c("networking", "🤝", "Networking coffees", 25),
+      c("oddjobs", "🔧", "Odd jobs and fixing things", 10),
+    ],
+  },
+  {
+    key: "retired",
+    match: /\bretired?\b|retiree|pensioner/i,
+    typicalPay: 1,
+    rows: [],
+    chips: [
+      c("forwarding", "📧", "Forwarding chain emails", 95),
+      c("reviews", "💬", "Writing strongly worded reviews", 95),
+      c("news", "📰", "Reading the news, having opinions", 85),
+      c("trips", "✈️", "Planning trips", 85),
+      c("admin", "🧾", "Taxes and pension admin", 80),
+      c("techsupport", "📱", "Asking family to fix the phone", 70),
+      c("volunteering", "🙋", "Volunteering", 20),
+      c("doctor", "🩺", "Doctor's appointments", 20),
+      c("diy", "🔨", "DIY projects", 10),
+      c("sports", "⛳", "Golf, padel or the gym", 5),
+      c("gardening", "🌱", "Gardening", 5),
+      c("grandkids", "👶", "Watching the grandkids", 5),
+    ],
+  },
+  {
+    key: "parent",
+    match: /^parent$|^(stay.?at.?home|full.?time) (parent|mom|mum|dad)$|homemaker|house(wife|husband)/i,
+    typicalPay: 0,
+    rows: [],
+    chips: [
+      c("mealplans", "🛒", "Meal plans and shopping lists", 90),
+      c("calendar", "🗓️", "Family calendar and admin", 85),
+      c("groupchat", "💬", "The class group chat", 85),
+      c("homework", "📚", "Homework help", 80),
+      c("budget", "🧾", "Household budget", 80),
+      c("parties", "🎂", "Planning birthday parties", 70),
+      c("taxi", "🚗", "Taxi service to every activity", 25),
+      c("pretend", "🧸", "Playing pretend for hours", 15),
+      c("cleaning", "🧹", "Cleaning, again", 15),
+      c("cooking", "🍝", "Cooking dinner", 10),
+      c("laundry", "🧺", "Laundry mountains", 10),
+      c("meltdowns", "🩹", "Handling meltdowns", 5),
+    ],
+  },
+];
+
+const JOB_SETS: BuiltInSet[] = [
   {
     key: "engineer",
     match: /engineer|developer|\bdev\b|programmer|coder|swe|software|frontend|backend|full.?stack|devops|sre/i,
@@ -135,7 +225,8 @@ export function normalizeJob(job: string): string {
 
 /** Built-in set for a job title, or null when no keyword matches. */
 export function builtInChips(job: string): ChipSet | null {
-  const set = SETS.find((s) => s.match.test(job));
+  const title = job.trim();
+  const set = [...NO_JOB_SETS, ...JOB_SETS].find((s) => s.match.test(title));
   if (!set) return null;
   return { key: set.key, chips: [...set.chips, GOOSE_CHIP], rows: set.rows, typicalPay: set.typicalPay };
 }
@@ -144,4 +235,4 @@ export function genericChips(): ChipSet {
   return { key: "generic", chips: [...GENERIC, GOOSE_CHIP], rows: [], typicalPay: 1 };
 }
 
-export const ENGINEER_REFERENCE = SETS[0].chips.map((x) => `${x.label} ${x.exposure}`).join(", ");
+export const ENGINEER_REFERENCE = JOB_SETS[0].chips.map((x) => `${x.label} ${x.exposure}`).join(", ");

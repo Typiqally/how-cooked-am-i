@@ -17,6 +17,7 @@ export type Roast = z.infer<typeof RoastSchema>;
 const AI_TIMEOUT_MS = 8000;
 
 const SYSTEM = `You roast people for a party game called "How Cooked Am I?" about how replaceable their job is by AI.
+Not everyone has a job: for a student, someone between jobs, a retiree or a stay-at-home parent, roast what they do all day instead, and never mock being unemployed itself.
 Roast: one or two sentences, funny, edgy, a little mean. Mock the job, the pay, AI and their answers. Never mock identity (race, gender, religion, disability, nationality, sexuality, age, looks). No slurs, no real people's names.
 You may reference: goose farming as the escape plan, plumbers being undefeated, "you have two years to start a podcast", meat proxies (people who forward AI answers and add nothing but latency), JSON as a person.
 intern: one concrete line on which of their tasks to hand to AI.
@@ -71,13 +72,13 @@ export function fallbackRoast(job: string, score: number, chips: Chip[]): Roast 
   const safe = [...chips].sort((a, b) => a.exposure - b.exposure).find((c) => c.id !== "goose");
   const roast =
     score >= 80
-      ? `${job}? You have two years to start a podcast. Maybe one.`
+      ? `"${job}"? You have two years to start a podcast. Maybe one.`
       : score >= 60
-        ? `A ${job} is a job AI does on its lunch break. Have you considered learning to plumb?`
+        ? `AI does "${job}" on its lunch break. Have you considered learning to plumb?`
         : score >= 40
-          ? `Half of being a ${job} is safe. The other half is already a prompt.`
+          ? `Half of "${job}" is safe. The other half is already a prompt.`
           : score >= 20
-            ? `AI looked at being a ${job} and said "nah". For now.`
+            ? `AI looked at "${job}" and said "nah". For now.`
             : `Fully uncooked. The plumber respects you.`;
   return {
     roast,

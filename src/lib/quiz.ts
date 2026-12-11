@@ -17,7 +17,7 @@ export type ChipSet = { key: string; chips: Chip[]; rows: ChipRow[]; typicalPay:
 export const QUESTIONS: Question[] = [
   {
     id: "intern",
-    prompt: "Could an intern do your job after a week of watching you?",
+    prompt: "Could an intern do what you do after a week of watching you?",
     options: [
       { id: "easily", emoji: "🫠", label: "Easily", mod: 15 },
       { id: "crying", emoji: "😭", label: "With a lot of crying", mod: 0 },
@@ -34,7 +34,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "ai",
-    prompt: "How much of your job does ChatGPT already do?",
+    prompt: "How much of your day does ChatGPT already do?",
     options: [
       { id: "most", emoji: "🤖", label: "Most of it" },
       { id: "some", emoji: "💌", label: "Some" },
@@ -53,7 +53,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "pay",
-    prompt: "How paid are you?",
+    prompt: "How's the money?",
     options: [
       { id: "0", emoji: "💸", label: "Broke" },
       { id: "1", emoji: "🏠", label: "Fine" },
