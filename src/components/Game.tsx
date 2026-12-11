@@ -218,8 +218,8 @@ function Quiz({ phase, setPhase, onDone }: {
         <h1 id="q-tasks" className={ui.question}>What do you actually do all day?</h1>
         <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for a ${job}…`}</p>
         {!set ? (
-          <div className={ui.skeleton} aria-hidden="true">
-            {[120, 160, 100, 180, 140, 110, 170, 130].map((w, i) => <i key={i} style={{ width: w }} />)}
+          <div className={`${ui.taskList} ${ui.skeleton}`} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => <i key={i} />)}
           </div>
         ) : (
           <>
@@ -238,13 +238,19 @@ function Quiz({ phase, setPhase, onDone }: {
             ))}
             <div className={ui.group} role="group" aria-labelledby="row-tasks">
               <span id="row-tasks" className={`${ui.mono} ${ui.groupLabel}`}>Tasks{picked.length > 0 && ` · ${picked.length} picked`}</span>
-              <div className={ui.chips}>
+              <div className={ui.taskList}>
                 {set.chips.map((ch) => {
                   const on = picked.includes(ch.id);
                   return (
-                    <button key={ch.id} type="button" aria-pressed={on} className={ui.chip}
+                    <button key={ch.id} type="button" aria-pressed={on} className={ui.task}
                       onClick={() => setPicked((p) => (on ? p.filter((x) => x !== ch.id) : [...p, ch.id]))}>
-                      {ch.emoji} {ch.label}
+                      <span className={ui.taskEmoji} aria-hidden="true">{ch.emoji}</span>
+                      <span>{ch.label}</span>
+                      <span className={ui.taskCheck} aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path d="M2.5 6.2 5 8.6l4.5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
                     </button>
                   );
                 })}
