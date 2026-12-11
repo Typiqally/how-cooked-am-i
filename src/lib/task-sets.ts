@@ -1,5 +1,5 @@
 import "server-only";
-import { generateObject, type LanguageModel } from "ai";
+import { generateObject, NoObjectGeneratedError, type LanguageModel } from "ai";
 import { aiModel, logAiError, QUICK_ANSWER_OPTIONS } from "./ai";
 import { AiChips, toAiChipSet } from "./ai-chips";
 import { builtInChips, ENGINEER_REFERENCE, genericChips } from "./chips";
@@ -12,7 +12,7 @@ const TASKS_TIMEOUT_MS = 9000;
 const ATTEMPTS = 2;
 
 const SYSTEM = `You write task chips for a party quiz called "How Cooked Am I?" that scores how exposed someone's work is to AI.
-Players type anything into "what do you do": a real title, a niche or made-up one, slang, a joke ("Excel whisperer", "\\"Founder\\""), a typo, another language, emoji, or no job at all (student, retired, between jobs, stay-at-home parent, "nothing").
+Players type anything into "what do you do": a real title, a niche or made-up one, slang, a joke ("Excel whisperer", "Founder" in quotes), a typo, another language, emoji, or no job at all (student, retired, between jobs, stay-at-home parent, "nothing").
 Always answer. Read the entry generously as what this person really spends their days doing; for a joke or vague entry, pick the most likely real work behind it, and for no job, what they do all day.
 Return about 12 short, specific, slightly funny tasks in English, each with one emoji and an AI-exposure score:
 90-100 AI does it fully today; 60-89 AI does it with a human reviewing; 30-59 AI helps; 0-29 AI can't (physical, in-person, accountability).
@@ -79,6 +79,8 @@ async function writeChipSet(model: LanguageModel, key: string, job: string): Pro
       console.error(JSON.stringify({ event: "chips_too_few", attempt, count: object.chips.length }));
     } catch (err) {
       logAiError("chips_failed", err, { attempt });
+      // API errors were already retried by the SDK; only an unusable answer is worth asking again.
+      if (!NoObjectGeneratedError.isInstance(err)) return null;
     }
   }
   return null;

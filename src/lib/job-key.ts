@@ -9,13 +9,13 @@ export function normalizeJob(job: string): string {
 
 /**
  * Cache key for a job's AI task chips. Same as normalizeJob for plain ASCII titles, so
- * existing task_sets rows keep matching, but keeps letters from any script ("médecin",
- * "医生") and falls back to the trimmed title for entries with no letters at all ("🧑‍🍳"),
- * so every entry gets its own chips instead of collapsing to an empty key.
+ * existing task_sets rows keep matching, but keeps letters and their combining marks from
+ * any script ("médecin", "医生", "डॉक्टर") and falls back to the trimmed title for entries
+ * with no letters at all ("🧑‍🍳"), so every entry gets its own chips instead of an empty key.
  * Not used for room grouping: that rule lives in SQL too (see normalizeJob).
  */
 export function taskSetKey(job: string): string {
   const lower = job.normalize("NFC").toLowerCase();
-  const words = lower.replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+  const words = lower.replace(/[^\p{L}\p{M}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
   return [...(words || lower.replace(/\s+/g, " ").trim())].slice(0, 60).join("");
 }

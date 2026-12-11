@@ -19,6 +19,8 @@ test("taskSetKey matches normalizeJob for plain ASCII titles, so cached rows kee
 test("taskSetKey keeps letters from any script instead of collapsing to empty", () => {
   assert.equal(taskSetKey("Médecin généraliste"), "médecin généraliste");
   assert.equal(taskSetKey("医生"), "医生");
+  assert.equal(taskSetKey("डॉक्टर"), "डॉक्टर");
+  assert.equal(taskSetKey("พยาบาล"), "พยาบาล");
   assert.equal(taskSetKey("Bäcker/in"), "bäcker in");
   assert.notEqual(taskSetKey("café owner"), taskSetKey("caf owner"));
 });

@@ -23,7 +23,7 @@ export function aiModel(): LanguageModel | null {
  * so a tight cap could be spent entirely on thinking, leaving no JSON ("the model did
  * not return a response"). These answers need no reasoning, so thinking is off. On a
  * model that cannot turn it off, the provider drops this setting with a warning, which
- * is why callers still leave headroom in maxOutputTokens. The gateway forwards it as is.
+ * is why callers still leave headroom in maxOutputTokens.
  */
 export const QUICK_ANSWER_OPTIONS = {
   anthropic: { thinking: { type: "disabled" } } satisfies AnthropicLanguageModelOptions,
