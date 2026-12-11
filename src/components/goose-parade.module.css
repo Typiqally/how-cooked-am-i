@@ -1,0 +1,66 @@
+/* A goose crossing the screen. Tokens come from globals.css. */
+.parade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.goose {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Starts fully off the left edge, ends fully off the right one. */
+  animation: cross 6000ms linear both;
+}
+
+.sign {
+  max-width: 22ch;
+  overflow: hidden;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bird {
+  display: inline-block;
+  font-size: 40px;
+  line-height: 1;
+  /* The emoji faces left; flip it so it walks the way it is going. */
+  transform: scaleX(-1);
+  animation: waddle 360ms ease-in-out infinite alternate;
+}
+
+@keyframes cross {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes waddle {
+  from {
+    transform: scaleX(-1) rotate(-8deg) translateY(0);
+  }
+  to {
+    transform: scaleX(-1) rotate(8deg) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parade {
+    display: none;
+  }
+}

@@ -1,6 +1,8 @@
 // Quiz content and scoring. Pure functions only: shared by the browser and the server,
 // so the server recomputes the score instead of trusting the client.
 
+import { storedAppeal, type Appeal } from "./appeal-rules.ts";
+
 export type Option = { id: string; emoji: string; label: string; mod?: number };
 export type QuestionId = "intern" | "blame" | "json" | "pay";
 /** Questions no longer asked whose answers still sit in stored entries. */
@@ -128,7 +130,7 @@ export function taskExposure(chips: Chip[]): number {
 }
 
 export type ScorePart = {
-  id: "tasks" | ScoredQuestionId | "level";
+  id: "tasks" | ScoredQuestionId | "level" | "appeal";
   emoji: string;
   label: string;
   detail: string;
@@ -182,6 +184,8 @@ export type BreakdownInput = {
   level: { id: string; mod: number } | null;
   /** AI points per answer; an answer without them gets the option's fixed `mod`. */
   points?: JudgedPoints | null;
+  /** A denied appeal adds its penalty on top. */
+  appeal?: Appeal | null;
 };
 
 // An entry holds either "intern" or the retired "beach", never both.
@@ -198,7 +202,7 @@ const MOD_PARTS: { id: ScoredQuestionId; emoji: string; label: string }[] = [
  * formula. All points are whole numbers, so rounding the base first gives the same total
  * as rounding the sum.
  */
-export function scoreBreakdown({ exposure, taskCount, answers, level, points }: BreakdownInput): ScoreBreakdown {
+export function scoreBreakdown({ exposure, taskCount, answers, level, points, appeal }: BreakdownInput): ScoreBreakdown {
   const parts: ScorePart[] = [
     {
       id: "tasks",
@@ -218,6 +222,9 @@ export function scoreBreakdown({ exposure, taskCount, answers, level, points }: 
   }
   if (level) {
     parts.push({ id: "level", emoji: "🎓", label: "Seniority", detail: titleCase(level.id), points: level.mod });
+  }
+  if (appeal) {
+    parts.push({ id: "appeal", emoji: "🧑‍⚖️", label: "Appeal denied", detail: `“${appeal.plea}”`, points: appeal.penalty });
   }
   const raw = parts.reduce((s, p) => s + p.points, 0);
   return { parts, raw, score: clamp(raw, 0, 100), judged };
@@ -252,7 +259,7 @@ export function storedBreakdown(s: {
     const v = s.answers[q.id];
     if (typeof v === "string") answers[q.id] = v;
   }
-  const base = { exposure: s.exposure, taskCount: s.taskCount, answers, points: judgedPoints(s.answers.points) };
+  const base = { exposure: s.exposure, taskCount: s.taskCount, answers, points: judgedPoints(s.answers.points), appeal: storedAppeal(s.answers) };
   const levelId = typeof s.answers.level === "string" ? s.answers.level : null;
   if (!levelId) return scoreBreakdown({ ...base, level: null });
   const stored = s.answers.level_mod;
