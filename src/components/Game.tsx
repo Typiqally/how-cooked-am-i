@@ -5,7 +5,7 @@ import { Chart } from "./Chart";
 import { Leaderboard } from "./Leaderboard";
 import { RoomPill, useRoomStats, YouVsRoom } from "./YouVsRoom";
 import { StickerHero } from "./landing/StickerHero";
-import { Egg, type EggMood } from "./ui/Egg";
+import { Egg } from "./ui/Egg";
 import { DonenessBar, ErrorNote, FocusCard, StepDots, TopBar, ui } from "./ui/Flow";
 import r from "./result.module.css";
 import { browserSupabase, PUBLIC_COLUMNS, type Submission } from "@/lib/supabase";
@@ -29,15 +29,17 @@ const elapsedSince = (t: number) => Date.now() - t;
 type Phase = "intro" | "job" | "tasks" | "quiz" | "cooking" | "result";
 
 const LOADING_LINES = [
-  "Asking Claude if it could do your job… it said \"easily\".",
+  "Asking Claude if it could replace you… it said \"easily\".",
   "Searching your answers for \"synergy\"…",
   "Measuring your distance to the goose farm…",
   "Preheating the oven…",
 ];
 
 const JOB_EXAMPLES = ["Excel whisperer", "Software engineer (for now)", "\"Founder\""];
-/** Tap-to-fill jobs; each matches a built-in chip set, so the next screen needs no AI call. */
+/** Tap-to-fill answers; each matches a built-in chip set, so the next screen needs no AI call. */
 const JOB_PICKS = ["Software engineer", "Designer", "Product manager", "Founder"];
+/** For players without a job title, so nobody is stuck on the first screen. */
+const NO_JOB_PICKS = ["Student", "Between jobs", "Retired", "Stay-at-home parent"];
 /** Job step + task step + one per question. */
 const TOTAL_STEPS = QUESTIONS.length + 2;
 
@@ -48,7 +50,6 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-const moodFor = (score: number): EggMood => (score >= 80 ? "dead" : score < 20 ? "calm" : "worried");
 
 export function Game() {
   const [phase, setPhase] = useState<Phase>("intro");
@@ -197,13 +198,13 @@ function Quiz({ phase, setPhase, onDone }: {
     return (
       <FocusCard labelledBy="q-job">
         <StepDots current={1} total={TOTAL_STEPS} label="Step" />
-        <h1 id="q-job" className={ui.question}>What do they pay you to do?</h1>
+        <h1 id="q-job" className={ui.question}>What do you do?</h1>
         <form className="mt-6" onSubmit={(e) => { e.preventDefault(); if (job.trim()) { loadChips(); setPhase("tasks"); } }}>
           <input autoFocus value={job} maxLength={60} onChange={(e) => setJob(e.target.value)} onBlur={loadChips}
             aria-labelledby="q-job" placeholder={JOB_EXAMPLES[example]} className={ui.input} />
           <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div className={ui.examples}>
-            {JOB_PICKS.map((p) => (
+            {[...JOB_PICKS, ...NO_JOB_PICKS].map((p) => (
               <button key={p} type="button" className={ui.example} onClick={() => setJob(p)}>{p}</button>
             ))}
           </div>
@@ -218,10 +219,10 @@ function Quiz({ phase, setPhase, onDone }: {
       <FocusCard labelledBy="q-tasks">
         <StepDots current={2} total={TOTAL_STEPS} label="Step" />
         <h1 id="q-tasks" className={ui.question}>What do you actually do all day?</h1>
-        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for a ${job}…`}</p>
+        <p className={ui.hint} aria-live="polite">{set ? "Tap everything that applies." : `Writing tasks for "${job}"…`}</p>
         {!set ? (
-          <div className={ui.skeleton} aria-hidden="true">
-            {[120, 160, 100, 180, 140, 110, 170, 130].map((w, i) => <i key={i} style={{ width: w }} />)}
+          <div className={`${ui.taskList} ${ui.skeleton}`} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => <i key={i} />)}
           </div>
         ) : (
           <>
@@ -240,13 +241,19 @@ function Quiz({ phase, setPhase, onDone }: {
             ))}
             <div className={ui.group} role="group" aria-labelledby="row-tasks">
               <span id="row-tasks" className={`${ui.mono} ${ui.groupLabel}`}>Tasks{picked.length > 0 && ` · ${picked.length} picked`}</span>
-              <div className={ui.chips}>
+              <div className={ui.taskList}>
                 {set.chips.map((ch) => {
                   const on = picked.includes(ch.id);
                   return (
-                    <button key={ch.id} type="button" aria-pressed={on} className={ui.chip}
+                    <button key={ch.id} type="button" aria-pressed={on} className={ui.task}
                       onClick={() => setPicked((p) => (on ? p.filter((x) => x !== ch.id) : [...p, ch.id]))}>
-                      {ch.emoji} {ch.label}
+                      <span className={ui.taskEmoji} aria-hidden="true">{ch.emoji}</span>
+                      <span>{ch.label}</span>
+                      <span className={ui.taskCheck} aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path d="M2.5 6.2 5 8.6l4.5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
                     </button>
                   );
                 })}
@@ -293,8 +300,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const tierIndex = Math.max(0, TIERS.findIndex((t) => t.name === me.tier));
-  const tier = TIERS[tierIndex];
+  const tier = TIERS.find((t) => t.name === me.tier) ?? TIERS[0];
   const tag = AI_TAGS[me.ai_tag];
   // Refetch the room's counts whenever someone new lands on the board.
   const room = useRoomStats(me, people.length);
@@ -319,20 +325,16 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
     }
   }
 
-  const uncook = [
-    ...me.uncook,
-    { title: "Quit. 🪿", line: "The nuclear option. Projected score: 0%. Geese: hostile." },
-    ...(me.tier === "Permanent Underclass" ? [{ title: "Start the podcast.", line: "You have two years." }] : []),
-  ];
+  // The tips are written per player at submit time; quitting is the one option everyone gets.
+  const uncook = [...me.uncook, { title: "Quit. 🪿", line: "The nuclear option. Projected score: 0%. Geese: hostile." }];
 
   return (
     <>
       <FocusCard labelledBy="verdict">
-        <span className={`${ui.mono} ${r.tierPill}`}>{tier.emoji} Tier {tierIndex + 1}: {me.tier}</span>
         <p className={r.who}>{me.display_name}</p>
         <h1 id="verdict" className={`${r.big} ${ui.num}`}>{me.score}% cooked<span aria-hidden="true">.</span></h1>
         <p className={r.roast}>“{me.roast}”</p>
-        <DonenessBar score={me.score} tierName={me.tier} mood={moodFor(me.score)} />
+        <DonenessBar score={me.score} tierName={me.tier} />
         <ul className={r.facts}>
           <li className={ui.pill}>{tag.emoji} {tag.label}</li>
           <RoomPill state={room.state} me={me} />
@@ -400,7 +402,7 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         <h2 id="uncook-title" className={ui.panelTitle}>Uncook yourself</h2>
         <ol className="mt-2">
           {uncook.map((u, i) => (
-            <li key={u.title} className={r.uncook}>
+            <li key={`${i}-${u.title}`} className={r.uncook}>
               <span className={r.uncookNum} aria-hidden="true">{i + 1}</span>
               <b>{u.title}</b>
               <span>{u.line}</span>

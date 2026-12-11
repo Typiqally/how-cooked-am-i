@@ -321,17 +321,70 @@
   cursor: progress;
 }
 
-.skeleton {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+/* Multi-select checklist: one column, one left edge, a fixed emoji slot and a check slot, so the list scans top to bottom. */
+.taskList {
+  display: grid;
   gap: 8px;
+  text-align: left;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 1.4em 1fr 22px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task[aria-pressed="true"] {
+  background: var(--yolk);
+}
+
+@media (hover: hover) {
+  .task[aria-pressed="false"]:hover {
+    background: var(--cream-deep);
+  }
+}
+
+.taskEmoji {
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+}
+
+.taskCheck {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: transparent;
+}
+
+.task[aria-pressed="true"] .taskCheck {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skeleton {
   margin-top: 22px;
 }
 
 .skeleton i {
-  height: 44px;
-  border-radius: 999px;
+  height: 48px;
+  border-radius: var(--radius-sm);
   background: var(--skeleton);
   animation: pulse 1.4s ease-in-out infinite;
 }

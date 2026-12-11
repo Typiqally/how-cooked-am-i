@@ -86,11 +86,7 @@ export async function POST(req: Request) {
       escape_plan: null,
       roast: roastLine.slice(0, 300),
       task_scores: chips.map((c) => ({ task: `${c.emoji} ${c.label}`, exposure: c.exposure, reason: "" })),
-      uncook: [
-        { title: "Make AI your intern.", line: roast.intern },
-        { title: "Touch grass. Professionally.", line: roast.grass },
-        { title: "Learn one thing.", line: roast.learn },
-      ],
+      uncook: roast.uncook,
     })
     .select(PUBLIC_COLUMNS)
     .single();
