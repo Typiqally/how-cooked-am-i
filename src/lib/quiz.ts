@@ -13,7 +13,7 @@ export type ChipSet = { key: string; chips: Chip[]; rows: ChipRow[]; typicalPay:
 export const QUESTIONS: Question[] = [
   {
     id: "beach",
-    prompt: "Could you do your job from a beach with a laptop?",
+    prompt: "Could you do it all from a beach with a laptop?",
     options: [
       { id: "yes", emoji: "🏖️", label: "Yes", mod: 15 },
       { id: "half", emoji: "🤷", label: "Half", mod: 0 },
@@ -30,7 +30,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "ai",
-    prompt: "How much of your job does ChatGPT already do?",
+    prompt: "How much of your day does ChatGPT already do?",
     options: [
       { id: "most", emoji: "🤖", label: "Most of it" },
       { id: "some", emoji: "💌", label: "Some" },
@@ -49,7 +49,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "pay",
-    prompt: "How paid are you?",
+    prompt: "How's the money?",
     options: [
       { id: "0", emoji: "💸", label: "Broke" },
       { id: "1", emoji: "🏠", label: "Fine" },
@@ -127,7 +127,7 @@ export type BreakdownInput = {
 };
 
 const MOD_PARTS: { id: QuestionId; emoji: string; label: string }[] = [
-  { id: "beach", emoji: "🏖️", label: "Laptop job" },
+  { id: "beach", emoji: "🏖️", label: "Laptop life" },
   { id: "blame", emoji: "⚖️", label: "Blame shield" },
   { id: "json", emoji: "🤝", label: "JSON" },
 ];
