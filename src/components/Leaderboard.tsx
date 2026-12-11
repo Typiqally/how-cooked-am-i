@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AI_TAGS, optionFor, TIERS } from "@/lib/quiz";
+import { AI_TAGS, escapeFor, TIERS } from "@/lib/quiz";
 import type { Submission } from "@/lib/supabase";
 
 type Category = { id: string; label: string; pick: (all: Submission[]) => Submission[] };
@@ -25,7 +25,10 @@ export function Leaderboard({ people, meId }: { people: Submission[]; meId?: str
   const [cat, setCat] = useState(CATEGORIES[0].id);
   const [job, setJob] = useState("");
   const rows = useMemo(() => {
-    const filtered = job ? people.filter((p) => p.job.toLowerCase().includes(job.toLowerCase())) : people;
+    const q = job.toLowerCase();
+    const filtered = q
+      ? people.filter((p) => `${p.job} ${p.answers.specialty ?? ""} ${p.answers.level ?? ""}`.toLowerCase().includes(q))
+      : people;
     return CATEGORIES.find((c) => c.id === cat)!.pick(filtered).slice(0, 50);
   }, [people, cat, job]);
 
@@ -39,7 +42,7 @@ export function Leaderboard({ people, meId }: { people: Submission[]; meId?: str
           </button>
         ))}
       </div>
-      <input value={job} onChange={(e) => setJob(e.target.value)} placeholder="Filter by job: designer, lawyer, engineer…"
+      <input value={job} onChange={(e) => setJob(e.target.value)} placeholder="Filter: engineer, frontend, senior, designer…"
         className="w-full rounded-xl border border-line bg-card px-4 py-2.5 text-sm outline-none focus:border-flame" />
 
       <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
@@ -47,7 +50,7 @@ export function Leaderboard({ people, meId }: { people: Submission[]; meId?: str
         {rows.map((s, i) => {
           const tier = TIERS.find((t) => t.name === s.tier);
           const tag = AI_TAGS[s.ai_tag];
-          const escape = optionFor("escape", s.escape_plan);
+          const escape = escapeFor(s.escape_plan);
           return (
             <li key={s.id} className={`flex gap-3 p-4 ${s.id === meId ? "bg-flame/10" : ""}`}>
               <span className="w-7 shrink-0 pt-0.5 font-mono text-muted tabular-nums">{i + 1}</span>
