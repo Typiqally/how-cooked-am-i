@@ -42,6 +42,12 @@ const NO_JOB_PICKS = ["Student", "Between jobs", "Retired", "Stay-at-home parent
 /** Job step + task step + one per question. */
 const TOTAL_STEPS = QUESTIONS.length + 2;
 
+/**
+ * Builder Day voting page. Override with NEXT_PUBLIC_VOTE_URL; set it to an empty string
+ * to hide the button once voting closes.
+ */
+const VOTE_URL = process.env.NEXT_PUBLIC_VOTE_URL ?? "https://supabase.com/builderday/city/san-francisco#ranking";
+
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
@@ -114,7 +120,7 @@ export function Game() {
       </section>
 
       <footer className="mt-10 text-center text-[13px] text-muted">
-        Built at Supabase Builder Day. Scores are vibes plus a bit of AI. Not career advice. The geese are real.
+        Built at Supabase Builder Day.{VOTE_URL && <> <a href={VOTE_URL} target="_blank" rel="noreferrer" className="underline">Vote for us</a>.</>} Scores are vibes plus a bit of AI. Not career advice. The geese are real.
       </footer>
     </main>
   );
@@ -350,6 +356,11 @@ function Result({ me, people, onUpdate }: { me: Submission; people: Submission[]
         )}
         <div className={r.acts}>
           <a href={tweet} target="_blank" rel="noreferrer" className={`${ui.button} ${ui.buttonInk}`}>𝕏 Post my verdict</a>
+          {VOTE_URL && (
+            <a href={VOTE_URL} target="_blank" rel="noreferrer" className={ui.button}>
+              🔥 Cooked? Vote for us on Builder Day
+            </a>
+          )}
           <div className={r.two}>
             <a href="#escape" className={`${ui.button} ${ui.buttonGhost}`}>🪿 Escape plan</a>
             <a href="#board" className={`${ui.button} ${ui.buttonGhost}`}>The board ↓</a>
