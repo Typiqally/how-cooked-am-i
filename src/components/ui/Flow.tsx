@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { TIERS } from "@/lib/quiz";
-import { Yolk, type EggMood } from "./Egg";
+import { Yolk } from "./Egg";
 import styles from "./ui.module.css";
 import bar from "./doneness.module.css";
 
@@ -58,8 +58,11 @@ export function ErrorNote({ children }: { children: ReactNode }) {
   );
 }
 
-/** Final doneness bar: the yolk rides the fill, tier marks underneath. */
-export function DonenessBar({ score, tierName, mood }: { score: number; tierName: string; mood: EggMood }) {
+/** Half the yolk's width, minus its overhang past the track's rounded end. */
+const RIDER_INSET = 22;
+
+/** Final doneness bar: the cooking yolk rides the fill, tier marks underneath. */
+export function DonenessBar({ score, tierName }: { score: number; tierName: string }) {
   const pct = Math.max(0, Math.min(100, score));
   return (
     <div className={bar.box}>
@@ -69,7 +72,8 @@ export function DonenessBar({ score, tierName, mood }: { score: number; tierName
       </div>
       <div className={bar.track} role="img" aria-label={`${pct}% cooked: ${tierName}`}>
         <div className={bar.fill} style={{ width: `${pct}%` }} />
-        <div className={bar.rider} style={{ left: `${pct}%` }}><Yolk mood={mood} /></div>
+        {/* Clamped so the yolk never hangs over the card edge at 0 or 100. */}
+        <div className={bar.rider} style={{ left: `clamp(${RIDER_INSET}px, ${pct}%, calc(100% - ${RIDER_INSET}px))` }}><Yolk score={pct} /></div>
       </div>
       <div className={bar.ticks} aria-hidden="true">
         {TIERS.map((t) => (

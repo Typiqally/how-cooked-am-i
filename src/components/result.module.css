@@ -1,17 +1,5 @@
 /* Result screen. Tokens come from globals.css; shared pieces from ui/ui.module.css. */
-.tierPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 2px solid var(--rust);
-  border-radius: 999px;
-  background: var(--error-bg);
-  color: var(--rust);
-}
-
 .who {
-  margin-top: 14px;
   color: var(--muted);
   font-weight: 600;
   overflow-wrap: anywhere;
