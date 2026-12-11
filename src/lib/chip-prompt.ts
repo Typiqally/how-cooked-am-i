@@ -1,8 +1,8 @@
 // What an AI-written chip set must look like, and how to ask for one. Pure (no
 // server-only), so the live lookup and the Codex seed script share one definition.
 import { z } from "zod";
-import { ENGINEER_REFERENCE } from "./chips";
-import type { Chip } from "./quiz";
+import { ENGINEER_REFERENCE } from "./chips.ts";
+import type { Chip } from "./quiz.ts";
 
 export const AiChipsSchema = z.object({
   chips: z
