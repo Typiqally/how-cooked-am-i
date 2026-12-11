@@ -3,11 +3,14 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { PUBLIC_COLUMNS } from "@/lib/supabase";
-import { QUESTIONS, aiTag, cookedScore, isComplete, payLevel, tierFor, JSON_WHO_LINE } from "@/lib/quiz";
+import { QUESTIONS, aiTag, cookedScore, isComplete, payLevel, taskExposure, tierFor, JSON_WHO_LINE } from "@/lib/quiz";
+import { MAX_CUSTOM_TASKS, mergeChips, splitCustomTasks } from "@/lib/custom-tasks";
+import { scoreCustomTasks } from "@/lib/custom-task-scores";
 import { aiMissLimits, withinLimits } from "@/lib/rate-limit";
 import { chipSetFor } from "@/lib/task-sets";
 import { fallbackRoast, roastFor } from "@/lib/roast";
-import { clean, visitor, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
+import { clean } from "@/lib/clean";
+import { visitor, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
 
 export const maxDuration = 30;
 
@@ -16,6 +19,8 @@ const MIN_QUIZ_MS = 5000;
 const Body = z.object({
   job: z.string().max(120),
   chipIds: z.array(z.string().max(40)).max(20),
+  // Optional so tabs opened before typed tasks existed can still submit.
+  customTasks: z.array(z.string().max(120)).max(MAX_CUSTOM_TASKS).default([]),
   level: z.string().max(20).optional(),
   specialty: z.string().max(20).optional(),
   answers: z.record(z.string(), z.string()),
@@ -54,13 +59,17 @@ export async function POST(req: Request) {
   // The quiz already fetched this set, so this is normally a cache read; a miss here
   // shares the same AI budget as /api/tasks.
   const set = await chipSetFor(job, () => withinLimits(aiMissLimits(req, "tasks")));
-  const chips = set.chips.filter((c) => body.chipIds.includes(c.id));
+  // Typed tasks that match a chip count as that chip; the rest are scored by AI here,
+  // so every score still comes from the server.
+  const typed = splitCustomTasks(body.customTasks, set.chips);
+  const custom = await scoreCustomTasks(job, typed.fresh, () => withinLimits(aiMissLimits(req, "custom-tasks")));
+  const chips = [...mergeChips(set.chips.filter((c) => body.chipIds.includes(c.id)), typed.matched), ...custom.chips];
   const levelRow = set.rows.find((r) => r.id === "level");
   const level = levelRow?.options.find((o) => o.id === body.level);
   const specialty = set.rows.find((r) => r.id === "specialty")?.options.find((o) => o.id === body.specialty);
 
   const score = cookedScore(chips, answers, level?.mod ?? 0);
-  const exposure = Math.round(chips.length ? chips.reduce((s, c) => s + c.exposure, 0) / chips.length : 50);
+  const exposure = Math.round(taskExposure(chips));
   const tag = aiTag(chips, answers);
   const tier = tierFor(score);
   const { pay, hidden } = payLevel(answers, set.typicalPay);
@@ -100,7 +109,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The kitchen is on fire. Try again." }, { status: 503 });
   }
 
-  console.log(JSON.stringify({ event: "submitted", requestId, score, tier: tier.name, set: set.key, ai: ai !== null }));
+  console.log(JSON.stringify({ event: "submitted", requestId, score, tier: tier.name, set: set.key, ai: ai !== null, customTasks: custom.chips.length, customAi: custom.ai }));
   const res = NextResponse.json({ submission: insert.data, alreadyCooked: false });
   res.cookies.set(VISITOR_COOKIE, me.id, visitorCookieOptions);
   return res;

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { aiMissLimits, withinLimits } from "@/lib/rate-limit";
 import { chipSetFor } from "@/lib/task-sets";
-import { clean } from "@/lib/visitor";
+import { clean } from "@/lib/clean";
 
 export const maxDuration = 15;
 

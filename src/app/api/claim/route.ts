@@ -3,7 +3,8 @@ import { z } from "zod";
 import { ESCAPE_PLANS } from "@/lib/quiz";
 import { PUBLIC_COLUMNS } from "@/lib/supabase";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { clean, visitor } from "@/lib/visitor";
+import { clean } from "@/lib/clean";
+import { visitor } from "@/lib/visitor";
 
 const Body = z.object({
   name: z.string().max(80).optional(),
